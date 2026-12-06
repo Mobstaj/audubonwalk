@@ -526,6 +526,78 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             font-weight: bold;
             border: 1px dashed #7a6200;
         }
+        .cust-section-header {
+            flex: 1 1 100%;
+            width: 100%;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.45px;
+            color: #007BFF;
+            border-bottom: 1px solid rgba(0, 123, 255, 0.22);
+            padding: 7px 0 3px;
+            margin-top: 6px;
+        }
+        body.dark .cust-section-header {
+            color: #63b3ed;
+            border-bottom-color: rgba(99, 179, 237, 0.28);
+        }
+        .cust-grid-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+            gap: 6px;
+            margin-top: 4px;
+        }
+        .cust-grid-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+        .cust-grid-row.has-selection {
+            border-color: #007BFF;
+            background: rgba(0, 123, 255, 0.06);
+        }
+        body.dark .cust-grid-row.has-selection {
+            border-color: #3182ce;
+            background: rgba(49, 130, 206, 0.14);
+        }
+        .cust-lrb-group {
+            display: inline-flex;
+            gap: 3px;
+            flex-shrink: 0;
+        }
+        .cust-lrb-btn {
+            min-width: 24px;
+            padding: 2px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            background: var(--card-bg);
+            color: var(--text);
+            font-size: 10.5px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cust-lrb-btn.active {
+            background: #007BFF;
+            color: #fff;
+            border-color: #0056b3;
+        }
+        .cust-inline-drawer {
+            flex: 1 1 100%;
+            width: 100%;
+            padding: 7px 10px;
+            border-radius: 6px;
+            background: rgba(0, 123, 255, 0.04);
+            border: 1px dashed rgba(0, 123, 255, 0.35);
+            box-sizing: border-box;
+        }
 
         /* RESPONSIVE CUSTOMIZER MODAL LAYOUT */
         .cust-modal-body {
@@ -537,8 +609,8 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             margin: 8px 0;
         }
         .cust-left-col {
-            width: 440px;
-            max-width: 45%;
+            width: 560px;
+            max-width: 48%;
             flex-shrink: 0;
             display: flex;
             flex-direction: column;
@@ -1306,6 +1378,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                 <button type="button" class="subtle-pill-btn" onclick="insertVariableIntoText('{Brand / Manufacturer: Breg / DonJoy / Ossur / DJO}')" title="Insert Brand Option Picker">+ Brand</button>
                 <button type="button" class="subtle-pill-btn" onclick="promptCustomPickerInsert()" title="Create custom selectable option picker">+ Custom Dropdown...</button>
                 <button type="button" class="subtle-pill-btn" onclick="promptMultiPickerInsert()" title="Create custom multi-select option picker" style="border-color:#007BFF; color:#007BFF; font-weight:bold;">+ Multi-Select Picker...</button>
+                <button type="button" class="subtle-pill-btn" onclick="promptGridMatrixInsert()" title="Create Left/Right/Bilateral anatomical site grid" style="border-color:#6f42c1; color:#6f42c1; font-weight:bold;">+ Site Grid (L/R/B)...</button>
                 <button type="button" class="subtle-pill-btn" onclick="promptOptionalPhraseInsert()" title="Create optional phrase toggle button" style="border-color:#28a745; color:#28a745; font-weight:bold;">+ Optional Phrase...</button>
                 <button type="button" class="subtle-pill-btn" onclick="insertVariableIntoText('{+ Parent Present: Parent was present during the appointment.}')" title="Insert Parent Present toggle phrase">+ Parent Present</button>
                 <button type="button" class="subtle-pill-btn" onclick="insertVariableIntoText('{+ Achilles Wedge: Achilles wedge was fit to inner liner of boot for gradual reduction of contracture following surgery.}')" title="Insert Achilles Wedge toggle phrase">+ Achilles Wedge</button>
@@ -1366,9 +1439,10 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                 Example: <code>{+ Parent Present: Parent was present during the appointment.}</code><br>
                 <small style="color:var(--muted); display:block; margin-top:2px;">Generates a 1-click toggle pill button in the customizer. When ON, the phrase is included in the note.</small>
             </div>
-            <div style="margin-bottom:6px;"><strong>5. Office Location:</strong> <code>North/South</code> (Toggles North or South office)</div>
-            <div style="margin-bottom:6px;"><strong>6. Side / Laterality:</strong> <code>Left/Right</code> or <code>L/R</code> (Toggles Left, Right, or Bilateral)</div>
-            <div><strong>7. Pronoun Conversions:</strong> <code>he/she</code>, <code>his/her</code>, <code>him/her</code> (Converts based on patient sex)</div>
+            <div style="margin-bottom:6px;"><strong>5. Left / Right / Bilateral Site Grid:</strong> <code>{grid: Label | Site 1 / Site 2}</code> (with optional conditional <code>{sub: keyword | Sub-Label | Opt 1 / Opt 2}</code>)</div>
+            <div style="margin-bottom:6px;"><strong>6. Office Location:</strong> <code>North/South</code> (Toggles North or South office)</div>
+            <div style="margin-bottom:6px;"><strong>7. Side / Laterality:</strong> <code>Left/Right</code> or <code>L/R</code> (Toggles Left, Right, or Bilateral)</div>
+            <div><strong>8. Pronoun Conversions:</strong> <code>he/she</code>, <code>his/her</code>, <code>him/her</code> (Converts based on patient sex)</div>
         </div>
         <div style="display:flex; justify-content:flex-end; margin-top:14px;">
           <button class="action-btn" style="background:#007BFF; font-size:12px;" onclick="closePopup('syntax-guide-popup')">Got It</button>
@@ -5774,7 +5848,7 @@ const PERMANENT_TEMPLATES = [
   {"id":"generic-delivery","lcodes":[],"title":"Generic Delivery","category":"General","price":0,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of Left/Right ______________ . Fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} orthotic device with custom adjustments made. Device is reasonable and necessary to stabilize the affected joint, prevent further injury, and support functional recovery.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"hinged-knee-brace","lcodes":["L1820"],"title":"Hinged knee brace","category":"Knee","price":162.95,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, fitting, and delivery of a prefabricated Left/Right {Long/short: long/short} hinged knee orthosis.\n\nSubjective \u0026 Clinical Rationale:\nPatient presents with Left/Right knee {Indication: medial joint laxity / lateral joint laxity / mild MCL sprain / mild LCL sprain / knee pain with mild instability / meniscal tear/ degenerative joint disease}, affecting his/her ability to ambulate and complete daily functional activities safely.\n\nObjective Assessment \u0026 Device Fitting:\nSize Selected: {Size: XS / Small / Medium / Large / XL / 2XL / 3XL / 4XL}\n\nDevice Adjustments: The Ossur Rebound hinged wraparound brace was aligned to the anatomical axis of the Left/Right knee. The dual aluminum uprights and hinges were contoured and adjusted for intimate fit. Straps and wraparound closures were tensioned to provide medial-lateral stability, resist hyperextension, and prevent distal migration during ambulation without impinging popliteal structures or neurovascular bundles.\n\nFunctional Assessment \u0026 Patient Education:\nGait Evaluation: Ambulation was evaluated in clinic; patient demonstrated improved coronal plane stability, reduced subjective knee giving-way, and an improved gait pattern.\n\nDonning / Doffing: Patient was instructed on proper application, strap sequencing, and positioning. he/she successfully completed an independent return demonstration of donning and doffing.\n\nCare \u0026 Safety: Patient was educated on wearing schedule, skin inspection protocols (redness lasting \u003e20 min), hygiene/care instructions, and warranty terms. {+ Caregiver Present: Caregiver was present and also instructed on proper donning/doffing and skin checks.}\n\nAll questions were answered, and the patient verbalized full understanding. Device was delivered in proper working order.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize the knee joint across target planes of motion, control ligamentous instability or unicompartmental load, protect healing tissues, and reduce mechanical knee pain.\nFunctional Outcomes: Orthosis achieved secure anatomical fit and suspension without neurovascular or skin impingement; patient demonstrated improved knee stability, reduced pain, and safe functional ambulation for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"abduction-sling","lcodes":["L3670"],"title":"Abduction Sling","category":"Upper Extremity","price":127.15,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a left/right {Sling Model: Breg Atlas/ Breg Arc with pillow/ Breg Slingshot 2/ Donjoy ultrasling pro} shoulder orthosis for {Indication: Post-Operative Rotator Cuff Repair / Bankart Labral Repair / Glenohumeral Subluxation / Proximal Humerus Fracture / Shoulder Arthroplasty / Osteoarthritis}.\n\nClinical \u0026 Post-Surgical Indication:\nPatient requires external glenohumeral joint immobilization and abduction positioning to protect surgically repaired tendinous/labral tissues and prevent tension across the healing rotator cuff.\n\nBiomechanical Fitting \u0026 Position Verification:\nHe/she was fit with a left/right {Sling Model: Breg Atlas/ Breg Arc with pillow/ Breg Slingshot 2/ Donjoy ultrasling pro} shoulder abduction orthosis. The contoured high-density foam abduction pillow was positioned at the patient\u0027s iliac crest to maintain 20-30 degrees abduction with neutral rotation. Padded neck/shoulder strap and waist belt were adjusted to evenly distribute upper extremity weight across the contralateral shoulder and pelvis, eliminating cervical strain. Padded wrist/thumb cuff supported the forearm in neutral alignment.\n\nMedical Necessity:\nThe shoulder abduction orthosis is reasonable and medically necessary to immobilize the glenohumeral joint in the prescribed plane of abduction, prevent adduction/internal rotation stress on the repaired rotator cuff, offload the shoulder girdle, and promote soft tissue union.\n\nSafety \u0026 Patient Education:\nHe/she was instructed on proper sling donning/doffing with assistance, maintaining pillow positioning during sitting and sleeping, performing pendulum exercises as permitted by MD, and inspecting axillary and neck skin. Follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Immobilize or stabilize the affected upper extremity joint(s) in functional anatomical alignment, protect healing bone and soft-tissue structures, reduce mechanical strain/edema, and alleviate pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit with preserved distal circulation and sensation; patient demonstrated improved joint support, pain reduction, and safe functional use during Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
-  {"id":"diabetic-shoe-delivery","lcodes":["A5500","A5500","A5513","A5513","A5513","A5513","A5513","A5513"],"title":"Diabetic Shoe Delivery","category":"Foot \u0026 Ankle","price":503.2,"fabricationType":"prefab","text":"Patient was seen at the North/South office for bilateral therapeutic diabetic shoes and custom molded multiple-density inserts delivery. Inserts trimmed to fit diabetic footwear size {Shoe Size: 5/5.5/6/6.5/7/7.5/8/8.5/9/9.5/10/10.5/11/11.5/12/12.5/13/14/15} {Width: Medium/Wide/Extra Wide/XX-Wide} ({Shoe Style/Detail: Dr. Comfort / Anodyne / Orthofeet}). Therapeutic diabetic shoes and heat-molded multi-density inserts are reasonable and necessary due to diabetes mellitus with peripheral neuropathy, foot deformity, and callus formation. Inserts relieve pressure points and prevent plantar ulceration. Daily foot inspection instructed. Patient was educated to check skin regularly and ween into full-time use.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs)."},
+  {"id":"diabetic-shoe-delivery","lcodes":["A5500","A5500","A5513","A5513","A5513","A5513","A5513","A5513"],"title":"Diabetic Shoe Delivery","category":"Foot \u0026 Ankle","price":512.22,"fabricationType":"prefab","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796580000000,"text":"*Delivered Items \u0026 Specifications:\nPatient was seen at the North/South office for in-person fitting and delivery of {Shoes Delivered: bilateral therapeutic extra-depth diabetic shoes (A5500 x 2) / left therapeutic extra-depth diabetic shoe (A5500 x 1) / right therapeutic extra-depth diabetic shoe (A5500 x 1) / bilateral custom-molded therapeutic diabetic shoes (A5501 x 2) / inserts or toe filler only (None)} with {Inserts Delivered: custom-molded multi-density inserts (A5513) / direct-carved custom multi-density inserts (A5514) / prefabricated direct-formed multi-density inserts (A5512) / None}{Insert Quantity: Auto / 6 units (3 pairs) / 4 units (2 pairs) / 3 units / 2 units (1 pair) / 1 unit / 0 units (None)}{Partial Foot Toe Filler: None / Left partial-foot shoe insert with custom toe filler (L5000 x 1) / Right partial-foot shoe insert with custom toe filler (L5000 x 1) / Bilateral partial-foot shoe inserts with custom toe fillers (L5000 x 2)}{sub: toe filler | Amputation Level Accommodated | Hallux / 2nd toe / 3rd toe / 4th toe / 5th toe / Transmetatarsal / Lisfranc}, fit to {Shoe Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Drew / Xcelero / Apis / Mt. Emey} [Model or Style] (Size {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15}, Width {Width: Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E}).\n\n*Medical Necessity \u0026 Fitting Verification:\nTherapeutic footwear and prescribed components are medically necessary due to {*Qualifying Rationale: diabetes mellitus with peripheral neuropathy / structural foot deformity / history of pre-ulcerative callus formation / history of previous foot ulceration / poor peripheral circulation / history of partial foot amputation}. Devices redistribute plantar pressures off bony prominences, reduce shear and friction, and prevent skin breakdown.\n\nFitting \u0026 Verification:\n- Footwear Fit: Verified adequate distal toe box clearance (approx. 3/8\" to 1/2\"), snug heel seat without slippage, and non-binding width across metatarsal heads.\n- Inserts \u0026 Accommodation: Multi-density inserts were trimmed, heat-molded, and seated flush within footwear providing total contact longitudinal arch support and accommodation of foot anatomy.\n{+ In-Office Pressure Reliefs: - In-Office Modifications: Localized plantar pressure reliefs and accommodation adjustments performed at [Relief Location].}\n{+ Functional Gait Check: - Gait Verification: Weight-bearing gait and balance evaluated in clinic demonstrating uniform pressure distribution without focal impingement.}\n\n*Patient Education \u0026 Sign-Off:\nHe/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written diabetic foot care instructions covering progressive break-in schedule (1-2 hours on day one), daily visual foot inspection using a mirror, wearing clean seamless diabetic socks, never walking barefoot, and reporting any redness lasting longer than 15-20 minutes.\n{+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n\nDevices delivered complete, properly adjusted, and accepted in satisfactory condition. Follow-up as needed.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Optimize biomechanical alignment and total-contact fit, redistribute plantar pressures off bony prominences, protect soft tissue and any partial-foot residual limb integrity, and support safe ambulation.\nExpected Functional Outcomes: Footwear and prescribed components achieved intimate fit without focal pressure areas; patient demonstrated improved comfort, postural stability, and functional tolerance during Activities of Daily Living."},
   {"id":"bk-suction-prosthesis-w-all-pro-foot-delivery","lcodes":[],"title":"BK suction prosthesis w flex walk foot","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"The patient was seen at the North/South office for definitive Left/Right transtibial (BK) prosthesis delivery. Fit with a custom laminated socket, flexible inner liner, suction suspension system, and dynamic response foot. Socket demonstrated total surface bearing contact and secure suction suspension without pistoning. Static and dynamic gait alignment evaluated over 300 feet ambulation. Issued prosthetic socks, liner sheaths, and care instructions. Scheduled follow-up in 2 weeks.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"afo-articulated-del","lcodes":["L1970","L2820","L2210","L2210"],"title":"AFO Articulated delivery","category":"Foot \u0026 Ankle","price":1198.05,"fabricationType":"custom","text":"Patient was seen at the North/South location for delivery of a custom-molded Left/Right articulated Ankle-Foot Orthosis (AFO) custom fabricated from a patient anatomical model for {Indication: Drop Foot secondary to Peroneal Nerve Palsy / Post-Stroke Hemiplegia / Lumbar Radiculopathy (L4/L5) / Multiple Sclerosis / Cerebral Palsy/ Lower Extremity Muscle Weakness}.\n\nBiomechanical Specifications \u0026 In-Office Modifications:\nThe custom AFO features a lightweight molded polypropylene/carbon shell, soft inner interface, and bilateral articulated {Joint Type: Tamarack Flexure Dorsiflexion Assist / Free Motion Hinges with Plantarflexion Stop / Adjustable Spring-Loaded Assist} ankle joints. Proximal calf band, anterior tibial strap, and footplate were inspected. Minor distal trimline adjustments performed to optimize shoe fit and toe clearance. Gait analysis demonstrated immediate correction of foot drop, smooth heel-to-toe progression, and restored swing phase clearance without joint buckle or hyperextension.\n\nMedical Necessity:\nThe custom articulated AFO is reasonable and medically necessary to assist ankle dorsiflexion during swing phase, prevent foot drop, resist hazardous plantarflexion, maintain coronal subtalar stability, improve gait symmetry, and prevent fall-related trauma during community ambulation.\n\nPatient Education \u0026 Compliance:\nHe/she was educated on proper donning with shoe horn, progressive break-in protocol (1 hour increments daily), footwear matching, and daily skin checks over bony landmarks. Follow-up scheduled in 2 weeks.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"afo-az-eval","lcodes":[],"title":"AFO/AZ evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Pt. was seen at the North/South office for custom Left/Right Arizona AFO evaluation. He/she has a history of severe ankle/hindfoot arthritis and instability. Complains of severe pain and inability to ambulate functional distances. Examination reveals subtalar joint pain, arch collapse along medial longitudinal arch, and hindfoot valgus position. Conservative non-custom bracing has failed. A custom Arizona AFO is medically necessary to eliminate subtalar joint motion and stabilize foot/ankle. A cast was taken today in subtalar neutral position with bony landmarks identified. Cast sent for custom fabrication. Patient will be scheduled for delivery upon receipt.","excludeAutoPrice":false,"isTemplate":true},
@@ -5794,16 +5868,14 @@ const PERMANENT_TEMPLATES = [
   {"id":"forms","lcodes":["L3040"],"title":"Forms","category":"Foot \u0026 Ankle","price":50,"fabricationType":"prefab","text":"Patient was seen in our North/South office for fitting and delivery of a Left/Right size {Size: A (W 4.5-5) / B (W5.5-6) / C (W6.5-7, M5-5.5) / D (W7.5-8, M6-6.5) / E (W8.5-9, M7-7.5) / F (W9.5-10, M8-8.5) / G (W10.5-11, M9-9.5) / H (W11.5-12, M10-10.5) / I (W12.5-13, M11-11.5) / J (M12-12.5) / K (M13-13.5) / L (M14-14.5) / M (M15-15.5)} prefabricated heat-moldable foot orthotics (Forms).\n\nFoot orthotics will support feet in alignment, offload pressure points, help to prevent {Alignment Problem: supination/ pronation/arch collapse/heel pain/metatarsal pain}, and increase stability. He/she was educated on use/care of devices. F/up PRN.","excludeAutoPrice":true,"isTemplate":true},
   {"id":"forms-modified","lcodes":["L3030"],"title":"Forms, Modified","category":"Foot \u0026 Ankle","price":100,"fabricationType":"prefab","text":"Patient was seen in our North/South office for fitting and delivery of a Left/Right size {Size: A (W 4.5-5) / B (W5.5-6) / C (W6.5-7, M5-5.5) / D (W7.5-8, M6-6.5) / E (W8.5-9, M7-7.5) / F (W9.5-10, M8-8.5) / G (W10.5-11, M9-9.5) / H (W11.5-12, M10-10.5) / I (W12.5-13, M11-11.5) / J (M12-12.5) / K (M13-13.5) / L (M14-14.5) / M (M15-15.5)} customized prefabricated heat-moldable foot orthotics (Forms).\n\nIn-office modifications performed:\n- Metatarsal modification: {Metatarsal Modification: None / adding metatarsal bars / adding metatarsal pads} for {Met Modification Side: Left / Right / Bilateral}\n- Pressure relief: {Pressure Relief: None / [Relieved Met Heads] metatarsal heads / 5th metatarsal base / 1st met head / 2nd-4th met heads}\n- Posting: {Posting: None / 1/8\" medial post / 1/4\" medial post / 3/8\" medial post / 1/8\" lateral post / 1/4\" lateral post / 3/8\" lateral post}\n- Shoe lift: {Shoe Lift: None / 1/8\" shoe lift / 1/4\" shoe lift / 3/8\" shoe lift / 1/2\" shoe lift}\n\nFoot orthotics will support feet in alignment, offload pressure points, help to prevent {Alignment Problem: supination / pronation / arch collapse / heel pain / metatarsal pain}, and increase stability. He/she was educated on use/care of devices. F/up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":true,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"humeral-fracture-brace","lcodes":["L3980"],"title":"Humeral Fracture Brace","category":"Upper Extremity","price":347.63,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right prefabricated rigid humeral fracture brace (Sarmiento) from {Brand / Manufacturer: Breg / DonJoy / Ossur / DJO / Corflex} for diaphyseal humerus fracture management. He/she was fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} humeral orthosis with shoulder suspension cap and circumferential compression straps. Circumferential soft tissue compression and rigid anterior/posterior shells provide hydrodynamic support to stabilize the humeral shaft fracture, maintain anatomical alignment, and permit active shoulder/elbow motion. He/she was instructed on strap tensioning, skin inspection, and progressive wearing schedule. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"toe-filler-delivery","lcodes":["A5500","A5500","A5513","A5513","A5513","A5513","A5513","A5513"],"title":"Diabetic shoe/toe filler delivery","category":"Lower Prosthetics","price":512.22,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of bilateral therapeutic diabetic shoes and {Inserts / Prosthesis: Custom inserts / Custom inserts with integrated Left toe filler / Custom inserts with integrated Right toe filler / Custom inserts with integrated Bilateral toe fillers / Prefabricated inserts / Prefabricated inserts with integrated Left toe filler / Prefabricated inserts with integrated Right toe filler / Prefabricated inserts with integrated Bilateral toe fillers}. Trimmed and fit to diabetic footwear size {Shoe Size: 5/5.5/6/6.5/7/7.5/8/8.5/9/9.5/10/10.5/11/11.5/12/12.5/13/14/15} {Width: Medium/Wide/Extra Wide/XX-Wide/B/D/2E/4E/6E/9E} ({Shoe brand: Dr. Comfort / Anodyne / Orthofeet/Apex/Drew/Xcelero/Apis/Mt. Emey} [Model or Style]).\n\nIndication \u0026 Biomechanical Function:\nFootwear and multi-density inserts provide offloading, total contact support along the longitudinal arch, and uniform plantar pressure redistribution{+ Toe Filler Biomechanics: while filling dead space, preventing shoe collapse, and preserving proper roll-over gait mechanics}.\n\nFitting \u0026 Verification:\nFootwear and inserts were evaluated in-person:\n- Shoe: Verified adequate distal clearance (approx. 3/8\" to 1/2\" beyond the longest aspect), snug heel seat without slippage, and non-binding width across the metatarsal heads.\n- Inserts \u0026 Prosthesis: Multi-density inserts were trimmed, relieved, and placed into footwear. Full contact with the plantar arch and accommodation of foot anatomy and any partial foot amputation were confirmed.\n\nPatient Education \u0026 Compliance:\nHe/she {+ Caregiver Present: and caregiver present} received comprehensive verbal and written diabetic foot care instructions:\n1. Break-in Schedule: Advised to initiate wear gradually (1–2 hours on day one, checking feet immediately upon removal) and progressively increase daily wear time over 1–2 weeks as long as skin remains intact.\n2. Daily Skin Checks: Instructed to inspect all aspects of both feet daily (plantar surface, heels, interdigital spaces, and any residual limb/amputation sites) using a mirror or caregiver assistance.\n3. Precautions: Directed to always wear clean diabetic/seamless socks and never walk barefoot. Instructed to discontinue wear immediately and contact our clinic or their managing podiatrist/MD if redness persisting \u003e15–20 minutes, blisters, hot spots, or skin breakdown occur.\n4. Care \u0026 Maintenance: Instructed on proper insert/shoe cleaning, airing out footwear, and the importance of routine footwear replacement.\n\nThe shoes, inserts, and any associated prosthetics were delivered complete, fully functional, and accepted in satisfactory condition. Follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis/components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"gel-heel-cups","lcodes":["L2999"],"title":"Gel heel cups","category":"Foot \u0026 Ankle","price":27,"fabricationType":"prefab","text":"Pt. was seen at the North/South office for delivery of gel heel cups.  Pt. was fit with size {Size: Small/Med/Large/XL} gel heel cups.  Devices will help to reduce heel pressure and prevent pain associated with {Diagnosis: plantar fasciitis/heel spur/arthritis}.  He/She was educated on use/care of gel heel cups.  Devices fit appropriately in shoes today.  F/up PRN.","excludeAutoPrice":true,"isTemplate":true},
   {"id":"hammertoe-strap-budin","lcodes":[],"title":"Hammertoe strap Budin","category":"Foot \u0026 Ankle","price":26,"fabricationType":"prefab","text":"Patient was seen at the North/South office for delivery of Budin/hammertoe splint.  He/She has hammertoe deformity of the {Affected Digits: 2nd/3rd/4th/5th/2nd and 3rd/2nd, 3rd, and 4th/3rd and 4th} digits.  Pt. was fit with {Single, double, triple: single/double/triple} hammertoe splint.  Device will help to reduce hammertoe deformity, prevent progression of this deformity, and reduce associated pain.  \n\nPt. was educated on donning, doffing, use, and care of hammertoe splint.  He/She was also given written instructions.  F/up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":true},
   {"id":"knee-immobilizer","lcodes":["L1830"],"title":"Knee Immobilizer","category":"Knee","price":64.38,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right tri-panel rigid knee immobilizer from {Brand / Manufacturer: Breg / DonJoy / Ossur / DJO / Medline} for acute knee injury / post-surgical stabilization. He/she was fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} knee immobilizer ({Length: 12 inch / 16 inch / 20 inch / 22 inch / 24 inch}). Posterior and medial/lateral contoured aluminum stays adjusted to hold knee in full extension. Device is reasonable and necessary to immobilize the knee in the sagittal plane, protect healing ligamentous/tendinous repairs, and prevent weightbearing collapse during early recovery. Instructed on proper donning/doffing and skin checks.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"afo-carbon-del","lcodes":["L1951"],"title":"AFO/Carbon Delivery","category":"Foot \u0026 Ankle","price":1043.45,"fabricationType":"prefab","text":"Patient was seen at the North/South location for fitting and delivery of a Left/Right energy-storing carbon fiber Ankle-Foot Orthosis {HCPCS Code: L1932 (Custom Fitted Carbon Fiber) / L1951 (Spiral Prefab Custom Fitted) / L1945 (Custom Molded Rigid Anterior Tibial Section)}).\n\nSubjective \u0026 Clinical Rationale:\nPatient presents with Left/Right lower extremity weakness secondary to {Indication: Drop Foot secondary to Peroneal Nerve Palsy / Post-Stroke Hemiplegia / Lumbar Radiculopathy (L4,L5) / Multiple Sclerosis / Incomplete Spinal Cord Injury / Charcot-Marie-Tooth / Severe Dorsiflexion Weakness}. The carbon fiber AFO is medically necessary and reasonable to provide dynamic energy return, assist swing-phase toe clearance, prevent foot drop tripping falls, control sagittal plane progression, and stabilize the ankle complex during community ambulation.\n\nBiomechanical Specifications \u0026 In-Office Modifications:\nDevice Characteristics: Lightweight prepreg carbon fiber composite strut with {Strut Design: dynamic posterior strut / anterior lateral strut / rigid anterior tibial cuff / full-length dynamic footplate / sulcus-length flexible footplate}.\nCustom Modifications \u0026 Fit:\nProximal calf/tibial cuff interface aligned to anatomical contours with soft padding lining (L2820).\n\nFootplate positioned within patient’s standard footwear; minor footplate adjustments and insole seating completed to ensure intimate contact without edge digging or forefoot impingement.\n\nProximal hook-and-loop closure tensioned securely to maintain uncompromised tibial positioning without proximal fibular head or peroneal nerve pressure.\n{+ Added Soft Interface: Soft interface lining added to rigid carbon section for bony prominence relief.}\n\nFunctional Assessment \u0026 Patient Education:\nGait Evaluation: Dynamic gait analysis demonstrated immediate restoration of swing-phase dorsiflexion clearance, smooth heel strike to toe-off energy transfer, elimination of steppage gait / hip hiking, and improved step symmetry across uneven clinic surfaces.\n\nDonning / Doffing: Patient was educated on proper shoe insertion, donning techniques, and strap tensioning. he/she independently and accurately applied the device.\n\nCare \u0026 Safety Protocols: Patient was instructed on a progressive break-in schedule (increasing 1–2 hours daily), wearing over a clean moisture-wicking sock, footwear heel-height restrictions, and daily visual skin inspection over the anterior tibia, malleoli, and plantar surface. {+ Caregiver Present: Caregiver was present and instructed on proper application and skin safety.}\n\nAll questions were answered, and the patient verbalized complete understanding. Device delivered in proper working order. Follow-up scheduled in {Follow-up: 2 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"afo-carbon-eval","lcodes":[],"title":"AFO/Carbon Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"prefab","text":"Patient presents at North/South office for evaluation of progressive gait instability, lower extremity weakness, and frequent tripping/falls impacting daily activities. He/She has been diagnosed with foot drop Left/Right due to {Diagnosis: Spinal stenosis/Muscular Dystrophy/Peripheral Neuropathy/Post-Stroke Hemiplegia/Multiple Sclerosis/Charcot-Marie-Tooth/CP}. Patient experiences persistent foot drop during the swing phase of gait and muscle fatigue after walking short distances. Current off-the-shelf bracing or lack of bracing provides inadequate energy return and insufficient stability to control dynamic gait deviations. Ambulation is limited to {Ambulation Distance: \u003c100 feet/100-300 feet/300+ feet/community distances} {Assistance: unassisted/with a cane/with a walker} before requiring rest due to fatigue.\n\nPt. was examined and Left/Right lower extremity assessment revealed dorsiflexion MMT strength of {MMT Dorsiflexion: 0/1/2/2+/3/3+/4/5}. Plantarflexion MMT strength was {MMT Plantarflexion: 0/1/2/2+/3/3+/4/5/WNL}. Knee extensor strength was {MMT Knee Extensors: 3/3+/4/4+/5}. Passive range of motion to neutral (0° dorsiflexion) is {ROM Neutral: achievable with knee extended/achievable with knee flexed/limited}. Severe fixed equinus deformity is {Fixed Deformity: absent/present} and dynamic fluctuating edema is {Edema: absent/present}. Skin integrity is {Skin Integrity: intact/intact with mild erythema/compromised}.\n\nGait evaluation reveals {Gait Pattern: steppage gait/slap foot at initial contact/knee hyperextension during stance phase/lack of heel-strike} affecting the Left/Right lower extremity during swing and stance phases.\n\nDue to lower extremity weakness and foot drop with high fall risk, patient requires a dynamic carbon fiber AFO (L1951). Standard polypropylene AFOs are inadequate due to the patient\u0027s need for dynamic energy storage and return during stance-to-swing transition to reduce fatigue and stabilize gait. Patient meets all Medicare LCD coverage criteria, including ambulatory status, absence of severe fixed deformity or severe edema, and adequate knee/hip strength to manage dynamic propulsion.\n\nPlan: Fit and adjust HCPCS L1951 (carbon fiber dynamic response AFO) to affected Left/Right lower extremity(ies). Custom modifications to include footplate trimming, heel height alignment, and shoe interface fitting. Patient instructed on donning/doffing, skin monitoring, and footwear requirements. Follow-up scheduled in {Follow-up: 2 weeks/4 weeks}.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"cervical-collar","lcodes":["L0174"],"title":"Cervical/Trend/Vista","category":"Spine / LSO","price":369.22,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, fitting, and delivery of a prefabricated rigid cervical orthosis.\n\nSubjective \u0026 Medical Rationale:\nPatient presents with severe cervical pain and cervical spine instability secondary to {Diagnosis: Cervical Spondylosis / Cervical Radiculopathy / Post-Traumatic Cervical Sprain/Strain / Cervical Disc Displacement / Post-Operative Cervical Fusion / Cervical Fracture / Degenerative Disc Disease of Cervical Spine}. The orthosis is medically necessary to provide rigid multi-planar immobilization (flexion, extension, rotation, and lateral bending), unload cervical vertebrae, facilitate tissue healing, and control movement-induced pain during daily functional activities.\n\nObjective Assessment \u0026 Fitting:\nDevice Fit: Fit with {Brand: Aspen Vista / Trend Medical Rigid Cervical Collar}.\n\nCustom Sizing \u0026 Adjustments:\nHeight adjustment dial/mechanism set to proper anatomical height to maintain the cervical spine in neutral alignment without hyper-extending the chin.  Occipital and mandibular supports contoured and centered to prevent pressure points.  Anterior and posterior sections secured with bilateral hook-and-loop closures to eliminate sagittal/rotational displacement while ensuring uncompromised airway, unobstructed tracheostomy access (if needed), and full swallowing capability.\n\nFunctional Assessment \u0026 Patient Education:\nImmobilization \u0026 Fit Verification: Verified cervical motion restriction in sitting and standing positions without excessive impingement on clavicles or mandible.\n\nDonning / Doffing: Patient was instructed on proper neutral alignment, strap sequencing, and donning/doffing procedures. he/she successfully demonstrated independent donning/doffing.\n\nCare \u0026 Safety Protocols: Patient was educated  on prescribed wear schedule, pad hygiene/replacement instructions, and skin inspection over bony contact areas (mandible, occiput, sternum, clavicles). {+ Caregiver Present: Caregiver was present and instructed on proper application, neutral positioning during collar changes, and skin checks.}\n\nAll questions were answered, and the patient verbalized complete understanding. The orthosis was delivered in proper working condition. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"diabetic-shoe-eval","lcodes":["A5500","A5500","A5513","A5513","A5513","A5513","A5513","A5513"],"title":"Diabetic Shoe Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"prefab","text":"Patient presents to the North/South office for evaluation and anatomical measurement for therapeutic diabetic footwear and total contact inserts. He/She is under active diabetic management by his/her certifying physician. Patient arrived to the office today {Ambulatory state: ambulating unaided / ambulating with cane / ambulating with walker / in wheelchair}.\n\n*Qualifying Medical History:\nPatient has a documented diagnosis of Diabetes Mellitus and meets Medicare/LCD qualifying criteria presenting with: {*Qualifying Condition: Peripheral neuropathy with evidence of callus formation / Foot deformity / History of pre-ulcerative callus / History of previous ulceration / Poor peripheral circulation / History of partial or complete amputation of the foot}. Therapeutic extra-depth footwear (A5500) and total contact inserts are medically necessary to accommodate deformities, relieve shear/friction, redistribute peak plantar pressures off bony prominences, and prevent ulceration or progressive skin breakdown.\n\n*Physical Examination \u0026 Biomechanical Assessment:\nSkin Integrity \u0026 Callus Formation:\nSkin condition is {Skin Condition: intact with localized callus formation / intact without active calluses or lesions / intact with pre-ulcerative callus formation / dry with heavy calluses}.\nCallus / Issue Location: {*Callus Location: None / Bilateral 1st met heads / Bilateral 2nd-4th met heads / Bilateral 5th met heads / Left 1st met head / Left 2nd-3rd met heads / Left 5th met head / Right 1st met head / Right 2nd-3rd met heads / Right 5th met head / Bilateral great toes (hallux IPJ) / Left great toe / Right great toe / Dorsal lesser toes (hammertoes) / Bilateral plantar heels / Medial 1st met head (bunion) / Lateral 5th met head (bunionette)}; no active open ulcerations or signs of acute infection present.\n{+ Prior Ulcer: History of healed prior ulcer located at [Prior Ulcer Location]; skin is intact.}\n{+ Active Ulcer Accommodated: Superficial ulceration noted at [Active Ulcer Location]; currently receiving physician wound care and accommodated within insert.}\n\n*Structural Deformities:\nBilateral foot exam reveals: {*Deformities: no significant rigid deformities / hallux valgus (bunions) / hammer or claw toes / prominent metatarsal heads / severe pes planus / Charcot arthropathy / partial foot amputation}.\nDeformity Location: {*Deformity Location: None / Bilateral 1st MTPJs (bunions) / Left 1st MTPJ / Right 1st MTPJ / Bilateral lesser toes (digits 2-5) / Left toes / Right toes / Bilateral 1st-5th met heads / Plantar 2nd-3rd met heads / Midfoot / Amputation site}. Deformities require extra-depth footwear to relieve pressure and prevent skin breakdown.\n\n*Neurological \u0026 Vascular:\nPt. was tested for sensation and found to have {Sensation: Loss of Protective Sensation / Loss of protective sensation of toes but intact from ankle up / intact protective sensation / diminished sensation}. Peripheral circulation is {Circulation: intact with adequate perfusion / poor peripheral circulation / intact with mild edema}.\n\n*Foot Sizing \u0026 Measurements:\nBrannock Assessment (Weight-Bearing): Size: {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width:  {Shoe Width: M / W / XW / XXW/D/2E/4E/6E/9E}.\nShoe Selected for Order: {Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Mt. Emey} [Type/style] — Size: {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width: {Shoe Width: M / W / XW / XXW/D/2E/4E/6E/9E}. Footwear features extra depth to accommodate prescribed inserts without dorsal friction.\n\n{+ Custom Impressions Taken: Direct 3D volumetric impressions / foam impression boxes taken bilaterally in subtalar neutral position for custom-fabricated multi-density inserts (A5513/A5514).}\n\nPlan \u0026 Patient Education:\nOrder Placed: HCPCS A5500 (Pair) and HCPCS {Insert Code: A5513 (Custom-molded multi-density, 3 pairs) / A5512 (Prefab heat-molded, 3 pairs)}.\n{+ Toe Filler: HCPCS L5000 Left/Right partial foot prosthesis with custom toe filler.}\n\nCertifying Physician Coordination:\nPatient is under active diabetes management by his/her certifying physician. Prior to delivery, supplier will ensure required certifying physician notes and a signed Statement of Certifying Physician are on file.\n\nNext Steps: Patient will return for fitting, in-shoe evaluation, heat-molding/customization, and weight-bearing pressure distribution check upon receipt of order.\n\nEducation Provided: Patient was counseled on the break-in schedule (1–2 hours daily with gradual progression), daily visual foot inspections with a mirror, seamless diabetic socks, and immediate reporting of any erythema lasting \u003e20 minutes. {+ Caregiver Present: Caregiver was present and instructed on daily foot inspection and footwear safety.}\n\nFollow-up scheduled in {Follow-up: 2-3 weeks for delivery / PRN upon order arrival}.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot/ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
+  {"id":"diabetic-shoe-eval","lcodes":[],"title":"Diabetic Shoe Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"prefab","excludeAutoPrice":true,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796600000000,"text":"Patient presents to the North/South office for a Comprehensive Diabetic Foot Exam and anatomical measurement for therapeutic diabetic footwear and total contact inserts. He/she is under active diabetic management by his/her certifying physician. Patient arrived to the office today {Ambulatory Status: ambulating unaided / ambulating with cane / ambulating with walker / in wheelchair}.\n\n*Qualifying Medical History:\nPatient has a documented diagnosis of {Diabetes Diagnosis: Type II Diabetes Mellitus / Type I Diabetes Mellitus} and meets Medicare therapeutic shoe qualifying criteria presenting with: {*Qualifying Condition: Peripheral neuropathy with evidence of callus formation / Foot deformity / History of pre-ulcerative callus / History of previous foot ulceration / Poor peripheral circulation / History of partial or complete amputation of the foot}. Diabetic foot risk classification: {Risk Category: Category 2 - Neuropathy with deformity or poor circulation / Category 1 - Peripheral neuropathy / Category 3 - History of ulceration or amputation / Category 0 - No neuropathy, poor circulation, or deformity}. Therapeutic extra-depth footwear and accommodative multi-density inserts are medically necessary to accommodate deformities, relieve shear and plantar pressures over bony prominences, and prevent ulceration.\n\n*Skin Integrity, Calluses \u0026 Ulcers:\nSkin condition is {Skin Condition: intact with localized callus formation / intact with moderate calluses / intact with pre-ulcerative callus formation / dry with heavy calluses / intact without active calluses or lesions / not intact due to superficial ulceration}{grid: Callus Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}; {Infection / Wound Status: no signs of acute infection present / signs of infection noted requiring physician evaluation / acute wound(s) requiring medical intervention}{subgrid: Infection / Wound Status | Infection / Urgent Wound Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}{sub: Infection / Wound Status | Physician Referral / Action | Referred to primary care or certifying physician / Referred to podiatry / Referred to wound care clinic / Urgent referral faxed to doctor / Footwear order held pending medical clearance}.\n{+ Prior Healed Ulcer: History of healed prior ulceration noted at [Prior Ulcer Location]; overlying skin is intact.}\n{+ Active Ulcer Accommodated: Superficial ulceration noted at [Active Ulcer Location]; currently receiving physician wound care and accommodated within footwear and insert design.}{subgrid: Active Ulcer | Active Ulcer Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}\n\n*Structural Foot Deformities:\nBilateral foot examination reveals {grid: Structural Deformities | Hallux valgus (bunion) / Hammer or claw toes / Prominent or plantarflexed metatarsal heads / Severe pes planus / Pes cavus / Charcot arthropathy / Partial foot or toe amputation}{sub: amputation | Partial Foot Amputation Level | Hallux / 2nd toe / 3rd toe / 4th toe / 5th toe / Transmetatarsal / Lisfranc}. Prescribed extra-depth footwear and accommodative inserts are required to relieve bony pressure and prevent skin breakdown.\n\n*Vascular \u0026 Neurological Exam:\nMonofilament testing demonstrated {Protective Sensation: loss of protective sensation / loss of protective sensation at toes, intact ankle up / diminished protective sensation / intact protective sensation} affecting the {*Affected Sensory Areas: toes and metatarsal heads / toes / metatarsal heads / heels}. Vascular examination reveals dorsalis pedis pulses {Dorsalis Pedis Pulse: normal bilaterally / diminished bilaterally / diminished right / diminished left / absent}, edema {Edema: none bilaterally / mild / moderate}, and skin discoloration {Skin Discoloration: none noted / mild discoloration / purple in color / pink in color / red in color}.\n\n*Foot Sizing, Impressions \u0026 Order Plan:\nBrannock Assessment (Weight-Bearing): Size {Brannock Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width {Brannock Width: Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E}.\nFootwear Selected for Order: {Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Drew / Mt. Emey / Apis / Xcelero} [Model or Style] — Size {Ordered Shoe Size: Same as Brannock / 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width {Ordered Shoe Width: Same as Brannock / Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E} (extra-depth construction to accommodate inserts without dorsal friction).\nFoot Impression Method: {Impression Method: Foam impression boxes in subtalar neutral / Direct 3D volumetric scanner impressions / Plaster casting in subtalar neutral / None required}.\nOrder Placed: {Shoes Ordered: Pair of extra-depth therapeutic diabetic shoes / Single extra-depth therapeutic diabetic shoe / Pair of custom-molded therapeutic diabetic shoes / Inserts or toe filler only}; {Inserts Ordered: 3 pairs of custom-molded multi-density inserts / 3 pairs of prefabricated heat-molded multi-density inserts / None}{Partial Foot / Toe Filler: None / Left partial foot prosthesis with custom toe filler / Right partial foot prosthesis with custom toe filler / Bilateral partial foot prostheses with custom toe fillers}.\n\n*Coordination, Education \u0026 Follow-Up:\nCertifying Physician Coordination: Prior to delivery, supplier will ensure required certifying physician notes and a signed Statement of Certifying Physician are on file.\nEducation Provided: Patient was counseled on progressive break-in schedule (1-2 hours daily), daily visual foot inspection with a mirror, clean seamless diabetic socks, and reporting any redness lasting more than 20 minutes.\n{+ Caregiver Present: Caregiver was present and instructed on daily foot inspection and footwear safety.}\nFollow-up scheduled {Follow-Up: in 3-4 weeks for fitting and delivery / upon order arrival for fitting and delivery / after Statement of Certifying Physician is received}.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot and ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living."},
   {"id":"elbow-gel","lcodes":["L3762"],"title":"Elbow Gel Rod","category":"Upper Extremity","price":121.55,"fabricationType":"prefab","text":"Patient was seen at our North / South office for evaluation, custom fitting, and delivery of a left/right static rigid elbow orthosis (L3762, Gel Rod - Elbow Immobilizer).\n\nMedical Necessity \u0026 Clinical Indications:\nThe orthosis is reasonable and medically necessary for the left/right upper extremity to provide rigid immobilization, joint alignment, and symptom relief.  Pt. has {Diagnosis: Cubital Tunnel Syndrome/ Carpal Tunnel Syndrome/ Tennis Elbow/ Elbow Fracture}. Conservative measures were evaluated and rigid positioning is indicated to prevent harmful flexion, decompress the nerves, and facilitate tissue healing.\n\nFitting, Customization \u0026 Delivery:\nDevice: Hely and Weber Gel rod elbow orthosis with rigid stays and gel conditioning pad.\nSize: {Size:  Small-Medium / Large - XL}\n\nThe device was contoured, applied, and adjusted to the patient\u0027s left/right upper extremity.\n\nStraps and rigid structural stays were modified to ensure proper joint alignment and total contact without neurovascular impingement.\n\nSkin was inspected following trial fitting; no excessive redness or pressure points were noted over bony prominences.\n\nPatient Education \u0026 Follow-Up:\nPatient demonstrated independent ability to safely don, doff, and adjust the brace.\nEducation provided regarding wearing schedule ({Schedule: Nighttime use only / Continuous except hygiene / As needed for pain \u0026 activity}), skin inspection, hygiene, and care instructions.\n\n{+ Caregiver: Caregiver / parent was present and trained on proper application and skin check protocol.}\n\nPatient expressed understanding of all instructions, and all questions were addressed. Follow-up scheduled as needed.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"diabetic-shoe-toe-filler-eval","lcodes":[],"title":"Diabetic shoe/Toe filler evaluation","category":"Lower Prosthetics","price":0,"fabricationType":"prefab","text":"Patient presents to the North/South office for clinical evaluation, anatomical measurement, and volumetric impressions for a custom Left/Right/Bilateral partial foot prosthesis with toe filler (L5000), therapeutic diabetic depth footwear (A5500 x 2), and multi-density total contact inserts (A5513). he/she is under active diabetic management by his/her certifying physician. Patient arrived {Ambulatory state: ambulating unaided / ambulating with cane / ambulating with walker / in wheelchair}.\n\nQualifying Medical History \u0026 Rationale:\nPatient has a documented history of Diabetes Mellitus and presents with: Left/Right {Amputation History: partial foot amputation / Transmetatarsal amputation (TMA) / Lisfranc amputation / Chopart amputation / Great toe amputation with ray resection / Multi-digit amputation / Bilateral partial foot amputations}. Medical necessity is established to provide a custom partial foot prosthesis with rigid/flexible toe filler to replace missing skeletal leverage, fill footwear void, prevent forward sliding/shear within the shoe, protect the residual limb from skin breakdown, and restore functional rollover during the stance phase of gait.\n\nPhysical Examination \u0026 Biomechanical Assessment:\n\nResidual Limb \u0026 Skin Integrity: Skin is {Skin Status: completely intact without lesions / fully healed surgical site / healed with localized hyperkeratosis / adherent distal scar tissue}. {Callus: No hyperkeratotic callus noted. / Callus noted on Left 1st Met Head. / Callus noted on Right 1st Met Head. / Callus noted on Bilateral 1st Met Heads. / Callus noted on Left 2nd-4th Met Heads. / Callus noted on Right 2nd-4th Met Heads. / Callus noted on Bilateral 2nd-4th Met Heads. / Callus noted on Left 5th Met Head. / Callus noted on Right 5th Met Head. / Callus noted on Bilateral 5th Met Heads. / Callus noted on Left Plantar Heel. / Callus noted on Right Plantar Heel. / Callus noted on Bilateral Plantar Heels.}\n{+ Prior Ulcer Site: Healed prior ulcer site noted on [Prior Ulcer Location].}\nNo active open ulcerations, drainage, or signs of acute infection noted.\n\nStructural Assessment \u0026 Contralateral Foot: Physical examination reveals {*Contralateral Deformities: intact contralateral foot with no rigid deformities / hallux valgus (bunions) / hammer or claw toes / Charcot arthropathy / severe pes planus / prominent metatarsal heads / bilateral amputation sites}.\n\nNeurological Assessment: Sensation testing demonstrates {Sensation: Loss of Protective Sensation / Loss of protective sensation distally but intact proximal to mets / Loss of protective sensation but intact proximal to ankle / intact protective sensation}.\n\nFoot Sizing, Custom Impressions \u0026 Device Selection:\n\nBrannock Sizing (Weight-Bearing): Determined shoe size: {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width: {Shoe Width: M / W / XW / XXW}.\n\nTherapeutic Footwear Selected: {Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Mt. Emey} — Size: {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width: {Shoe Width: M / W / XW / XXW}.\n\nImpressions Obtained: Direct 3D volumetric impressions / foam impression boxes taken today of bilateral feet for custom multi-density insert fabrication. The custom insert incorporates a longitudinal arch support and Left/Right custom toe filler (L5000) molded to match the anatomical contour of the residual limb.\n\nPlan \u0026 Patient Education:\n\nOrder Placed: HCPCS A5500 x 2 (Therapeutic depth shoes), HCPCS L5000 Left/Right (Partial foot prosthesis with toe filler), and HCPCS A5513 (Custom-molded multi-density inserts).\n\nNext Steps: Patient will return for prosthetic delivery, shoe fitting, total contact pressure check, and dynamic gait trial upon completion of custom fabrication.\n\nEducation Provided: Patient was educated on a progressive break-in schedule (1–2 hours daily), daily visual skin checks using a mirror, diabetic seamless socks, and immediate reporting of any erythema lasting \u003e20 minutes. {+ Caregiver Present: Caregiver was present and instructed on daily residual limb inspection and footwear safety.}\n\nFollow-up scheduled in {Follow-up: 3-4 weeks for custom fitting and delivery / PRN upon order arrival}.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot/ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living (ADLs)."},
   {"id":"general-orthosis-adjustment","lcodes":[],"title":"General orthosis adjustment","category":"General","price":0,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, clinical assessment, and adjustment/repair of his/her existing Left/Right {Device Type: Walking Boot/Abduction Sling/Ankle-Foot Orthosis / AFO / Night splint / Knee Orthosis (KO) / Lumbar-Sacral Orthosis (LSO) / Cervical Collar / Form Foot Orthotics / Custom Foot Orthotics/ Arch Rivals / Wrist-Hand Orthosis (WHO) / Knee-Ankle-Foot Orthosis (KAFO)}.\n\nSubjective Complaints \u0026 Clinical History:\nPatient reports {Issue: Pt. needs help re-adjusting strapping and fit / localized pressure and rubbing / straps losing adherence and failing to maintain compression / device migration during activity / skin redness over bony prominence / edge impingement during sitting/ambulation / anatomical volume changes affecting fit}. Adjustments are medically necessary to eliminate skin irritation, restore proper anatomical alignment, ensure structural integrity, and maintain prescribed joint stabilization/offloading during daily functional activities.\n\nObjective Assessment \u0026 Adjustments Performed:\nInspection of Existing Device: Evaluation of device reveals {Device Status: Fit is non optimal/worn/delaminated hook-and-loop straps / localized point pressure over bony prominence / edge digging / minor structural fatigue / padding compression}.\n\nModifications Performed Today:\n{Modification: Re-fit device and re-adjusted all strapping / Heat flared and remolded thermoplastic trimlines to relieve focal pressure / Replaced worn Velcro straps and re-anchored tension closures / Added relief padding over bony prominence / Realigned and contoured metal uprights / Ground down and smoothed plastic edge impingements / Added posting/wedging to optimize biomechanical alignment / Replaced worn closure hardware and re-tensioned pulleys}.\n\nLabor \u0026 Service Time: Repair and clinical adjustment completed requiring {Labor Units: 1 unit (15 min) / 2 units (30 min) / 3 units (45 min) / 4 units (60 min)} of custom bench modification and refitting labor (HCPCS L4205).\n{+ Replacement Straps/Materials: Replacement materials and closures installed to restore original function.}\n\nOutcome \u0026 Patient Verification:\nTrial \u0026 Fit Check: Device was re-donned; verified intimate total contact, restored structural security, and complete relief of prior pressure areas with zero active impingement during functional trials.\n\nSkin \u0026 Safety Assessment: Visual skin inspection after weight-bearing/motion trial confirmed no persistent erythema or tissue compromise.\n\nPatient Education: Patient was re-instructed on proper strap tensioning, donning alignment, and continued daily skin checks. {+ Caregiver Present: Caregiver was present and reviewed on adjusted fit and application.}\n\nPatient verbalized significant improvement in comfort and stability. Device returned in safe working order. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1794352005780},
   {"id":"met-pad-bar","lcodes":["L2999"],"title":"Met pad/bar","category":"Foot \u0026 Ankle","price":25,"fabricationType":"custom","text":"Pt. seen at North/South office for delivery of left/right {Metpad/bar: met bar(s)/met pad(s)} modification. Device custom positioned on foot {existing orthotic: existing factory/arch rivals/forms/custom} orthotic insert proximal to 2nd-4th metatarsal heads. Metatarsal modification is reasonable and necessary to offload painful metatarsal heads and redistribute forefoot plantar pressure during ambulation.  \n\nHe/She was educated on use and care of {Metpad/bar: met bar(s)/met pad(s)}.  Followup PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":true,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"compression-glove","lcodes":["L2999"],"title":"Compression glove","category":"Upper Extremity","price":15,"fabricationType":"prefab","text":"Pt. seen at North/South office for fitting and delivery of Left/Right compression glove. Fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} compression glove. Device is reasonable and necessary to provide therapeutic edema control, manage swelling, and reduce pain in hand/digits.","excludeAutoPrice":true,"isTemplate":true},
@@ -6447,9 +6519,10 @@ const PERMANENT_TEMPLATES = [
                 delete cn['elbow-rom'];
                 localStorage.setItem('customNotes', JSON.stringify(cn));
             }
-            if (cn['diabetic-shoe-eval'] && (!cn['diabetic-shoe-eval'].text || !cn['diabetic-shoe-eval'].text.includes('Shoe Selected for Order'))) {
-                delete cn['diabetic-shoe-eval'];
+            if (localStorage.getItem('migrated_diabetic_unified_v4') !== '1') {
+                ['diabetic-shoe-eval', 'diabetic-shoe-delivery', 'toe-filler-delivery', 'diabetic-shoe-toe-filler-eval'].forEach(k => delete cn[k]);
                 localStorage.setItem('customNotes', JSON.stringify(cn));
+                localStorage.setItem('migrated_diabetic_unified_v4', '1');
             }
             if (cn['abduction-sling'] && cn['abduction-sling'].text && (cn['abduction-sling'].text.includes('Breg Atlas, Breg Arc') || cn['abduction-sling'].text.includes('left/right'))) {
                 const permSling = PERMANENT_TEMPLATES.find(p => p.id === 'abduction-sling');
@@ -6485,7 +6558,9 @@ const PERMANENT_TEMPLATES = [
                     'custom-1787583412902', // Diabetic shoe/Toe filler evaluation (kept diabetic-shoe-toe-filler-eval)
                     'custom-1787665453088', // General orthosis adjustment (kept general-orthosis-adjustment)
                     'forms-orthotics',       // Forms (kept forms)
-                    'diabetic-shoe-del'      // Diabetic Shoe Delivery (kept diabetic-shoe-delivery)
+                    'diabetic-shoe-del',     // Diabetic Shoe Delivery (kept diabetic-shoe-delivery)
+                    'toe-filler-delivery',   // Merged into diabetic-shoe-delivery
+                    'diabetic-shoe-toe-filler-eval' // Merged into diabetic-shoe-eval
                 ];
                 obsoleteDuplicateIds.forEach(obsId => {
                     if (customNotes[obsId]) {
@@ -6496,17 +6571,6 @@ const PERMANENT_TEMPLATES = [
                 PERMANENT_TEMPLATES.forEach(p => {
                     const normPerm = normalizeLcodes({ ...p, excludeAutoPrice: !!(p.excludeAutoPrice || (Array.isArray(p.lcodes) && p.lcodes.includes('L2999'))), isTemplate: true });
                     const existing = customNotes[p.id];
-                    if (existing && p.id === 'diabetic-shoe-delivery') {
-                        if (existing.price === 346.74 || existing.price === 340.18 || !existing.lcodes || existing.lcodes.length < 8) {
-                            existing.price = 503.20;
-                            existing.lcodes = ['A5500', 'A5500', 'A5513', 'A5513', 'A5513', 'A5513', 'A5513', 'A5513'];
-                        }
-                    }
-                    if (existing && p.id === 'diabetic-shoe-eval') {
-                        if (!existing.lcodes || existing.lcodes.length < 8) {
-                            existing.lcodes = ['A5500', 'A5500', 'A5513', 'A5513', 'A5513', 'A5513', 'A5513', 'A5513'];
-                        }
-                    }
                     if (existing && existing.text && (p.id === 'smo-delivery' || p.id === 'afo-arizona-del')) {
                         existing.text = existing.text
                             .replace(/medial\/lateral malleoli/gi, 'medial and lateral malleoli')
@@ -6564,7 +6628,9 @@ const PERMANENT_TEMPLATES = [
             'custom-1787583412902',
             'custom-1787665453088',
             'forms-orthotics',
-            'diabetic-shoe-del'
+            'diabetic-shoe-del',
+            'toe-filler-delivery',
+            'diabetic-shoe-toe-filler-eval'
         ];
 
         obsoleteDuplicateIds.forEach(k => {
@@ -6869,15 +6935,6 @@ const PERMANENT_TEMPLATES = [
                             delete existing.isCustomEdited;
                         }
                     }
-                    if (template.id === 'diabetic-shoe-eval' && (!finalText || !finalText.includes('Shoe Selected for Order'))) {
-                        finalText = template.text;
-                        if (existing) {
-                            existing.text = template.text;
-                            existing.lcodes = ['A5500', 'A5500', 'A5513', 'A5513', 'A5513'];
-                            delete existing.userCustomizedText;
-                            delete existing.isCustomEdited;
-                        }
-                    }
                     if (finalText && finalText.includes('{Size: Ped./XXS/XS/S/M/L/XL/2XL/3XL}')) {
                         finalText = finalText.replace(/\{Size:\s*Ped\.\/XXS\/XS\/S\/M\/L\/XL\/2XL\/3XL\}/g, '{Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL}');
                     }
@@ -7117,6 +7174,15 @@ const PERMANENT_TEMPLATES = [
         insertVariableIntoText(tag);
     }
 
+    function promptGridMatrixInsert() {
+        const label = prompt('Enter a label for your Left/Right/Bilateral site grid (e.g. Callus Locations, Structural Deformities):', 'Callus Locations');
+        if (!label) return;
+        const optionsStr = prompt('Enter slash-separated anatomical sites (e.g. 1st metatarsal head / 2nd-4th metatarsal heads / Plantar heel):', '1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Plantar heel');
+        if (!optionsStr) return;
+        const tag = `{grid: ${label.trim()} | ${optionsStr.trim()}}`;
+        insertVariableIntoText(tag);
+    }
+
     function setCustOption(group, val, btn) {
         currentCustOptions[group] = val;
         if (group === 'location') {
@@ -7138,6 +7204,10 @@ const PERMANENT_TEMPLATES = [
             parent.querySelectorAll('.cust-pill-btn').forEach(b => b.classList.remove('active'));
         }
         btn.classList.add('active');
+        const rawText = getCurrentCustRawText();
+        if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler/i.test(rawText)) {
+            renderCustomPickersContainer(rawText);
+        }
         updateCustNotePreview();
     }
 
@@ -7179,6 +7249,10 @@ const PERMANENT_TEMPLATES = [
         currentCustOptions.optionalPhrases[fullTag] = !curr;
         if (!curr) btn.classList.add('active');
         else btn.classList.remove('active');
+        const rawText = getCurrentCustRawText();
+        if (detectSectionHeaders(rawText).length > 0) {
+            renderCustomPickersContainer(rawText);
+        }
         updateCustNotePreview();
     }
 
@@ -7262,7 +7336,7 @@ const PERMANENT_TEMPLATES = [
         while ((match = regex.exec(rawText)) !== null) {
             const fullTag = match[0];
             const inner = match[1].trim();
-            if (inner.startsWith('+')) continue; // Optional phrase tag handled separately
+            if (inner.startsWith('+') || /^(?:grid|sub|subgrid)\s*:/i.test(inner)) continue; // Handled separately
             if (/^(?:side:\s*)?(?:left\/right|right\/left|left\s*\/\s*right|right\s*\/\s*left|l\/r)$/i.test(inner)) continue;
             if (inner.includes('/') || (inner.includes(':') && inner.includes(','))) {
                 let label = 'Option Picker';
@@ -7308,6 +7382,99 @@ const PERMANENT_TEMPLATES = [
         return pickers;
     }
 
+    function detectSiteGrids(rawText) {
+        if (!rawText) return [];
+        const grids = [];
+        const regex = /\{(grid|subgrid):\s*([^}]+)\}/gi;
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+            const kind = match[1].toLowerCase();
+            const fullTag = match[0];
+            const parts = match[2].split('|');
+            if (kind === 'subgrid' && parts.length >= 3) {
+                const trigger = parts[0].trim();
+                const label = parts[1].trim();
+                const sites = parts.slice(2).join('|').split('/').map(s => s.trim()).filter(Boolean);
+                if (sites.length > 0 && !grids.some(g => g.fullTag === fullTag)) {
+                    grids.push({ index: match.index, fullTag, trigger, label, sites });
+                }
+            } else if (kind === 'grid' && parts.length >= 2) {
+                const label = parts[0].trim();
+                const sites = parts.slice(1).join('|').split('/').map(s => s.trim()).filter(Boolean);
+                if (sites.length > 0 && !grids.some(g => g.fullTag === fullTag)) {
+                    grids.push({ index: match.index, fullTag, trigger: null, label, sites });
+                }
+            }
+        }
+        return grids;
+    }
+
+    function detectConditionalSubs(rawText) {
+        if (!rawText) return [];
+        const subs = [];
+        const regex = /\{sub:\s*([^|}]+)\|([^|}]+)\|([^}]+)\}/gi;
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+            const fullTag = match[0];
+            const trigger = match[1].trim();
+            const label = match[2].trim();
+            const options = match[3].split('/').map(s => s.trim()).filter(Boolean);
+            if (options.length > 0 && !subs.some(s => s.fullTag === fullTag)) {
+                subs.push({ index: match.index, fullTag, trigger, label, options });
+            }
+        }
+        return subs;
+    }
+
+    function detectSectionHeaders(rawText) {
+        if (!rawText) return [];
+        const sections = [];
+        const regex = /^\*([A-Z][^\r\n:]{1,60}):[ \t]*$/gm;
+        let match;
+        while ((match = regex.exec(rawText)) !== null) {
+            sections.push({ index: match.index, fullMatch: match[0], label: match[1].trim() });
+        }
+        return sections;
+    }
+
+    function isTriggerActiveForSub(trigger, rawText) {
+        if (!trigger) return false;
+        const trigLower = trigger.toLowerCase();
+        // Check grids first
+        const grids = detectSiteGrids(rawText);
+        for (const g of grids) {
+            const gs = (currentCustOptions.gridSelections && currentCustOptions.gridSelections[g.fullTag]) || {};
+            if (gs.none) continue;
+            for (const site of g.sites) {
+                if (site.toLowerCase().includes(trigLower)) {
+                    const sel = gs.items && gs.items[site];
+                    if (sel && (sel.L || sel.R)) return true;
+                }
+            }
+        }
+        // Check active optional phrase toggles
+        const phraseToggles = detectOptionalPhrases(rawText);
+        for (const pt of phraseToggles) {
+            if (currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[pt.fullTag]) {
+                if (pt.label.toLowerCase().includes(trigLower) || pt.text.toLowerCase().includes(trigLower)) {
+                    return true;
+                }
+            }
+        }
+        // Check pickers
+        const pickers = detectCustomPickers(rawText);
+        for (const p of pickers) {
+            const val = (currentCustOptions.customPickers && currentCustOptions.customPickers[p.fullTag]) !== undefined
+                ? currentCustOptions.customPickers[p.fullTag]
+                : p.options[0];
+            const strVal = Array.isArray(val) ? val.join(', ') : String(val || '');
+            if ((p.label.toLowerCase().includes(trigLower) || strVal.toLowerCase().includes(trigLower)) && !isNegativeNoneOption(strVal)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     function detectDynamicFields(rawText) {
         if (!rawText) return [];
         const customPickers = detectCustomPickers(rawText);
@@ -7345,11 +7512,150 @@ const PERMANENT_TEMPLATES = [
 
     function detectTemplateInputControls(rawText) {
         if (!rawText) return [];
+        const sections = detectSectionHeaders(rawText).map(s => ({ kind: 'section', index: s.index, data: s }));
+        const hasSections = sections.length > 0;
         const pickers = detectCustomPickers(rawText).map(p => ({ kind: 'picker', index: p.index, data: p }));
         const fields = detectDynamicFields(rawText).map(f => ({ kind: 'field', index: f.index, data: f }));
-        const all = [...pickers, ...fields];
+        const grids = detectSiteGrids(rawText).map(g => ({ kind: 'grid', index: g.index, data: g }));
+        const subs = detectConditionalSubs(rawText).map(s => ({ kind: 'sub', index: s.index, data: s }));
+        const all = [...sections, ...pickers, ...fields, ...grids, ...subs];
+
+        if (hasSections) {
+            const regex = /\{\+\s*([^:]+):\s*([^}]+)\}/g;
+            let m;
+            const seen = new Set();
+            while ((m = regex.exec(rawText)) !== null) {
+                const fullTag = m[0];
+                if (seen.has(fullTag)) continue;
+                seen.add(fullTag);
+                all.push({ kind: 'optphrase', index: m.index, data: { fullTag, label: m[1].trim(), text: m[2].trim() } });
+            }
+        }
+
         all.sort((a, b) => a.index - b.index);
         return all;
+    }
+
+    function getCurrentCustRawText() {
+        const customNotes = initializeTemplateNotes();
+        const note = customNotes[currentCustNoteId];
+        const perm = PERMANENT_TEMPLATES.find(p => p.id === currentCustNoteId);
+        return (note && note.text && note.text.trim()) ? note.text : (perm ? perm.text : '');
+    }
+
+    function computeDynamicCustBilling(noteId, note) {
+        const basePrice = (note && note.price !== undefined) ? Number(note.price) : 0;
+        const baseLcodes = (note && Array.isArray(note.lcodes)) ? [...note.lcodes] : [];
+
+        if (noteId === 'diabetic-shoe-eval') {
+            return { lcodes: [], price: 0, isEval: true, summary: 'Evaluation' };
+        }
+        if (noteId !== 'diabetic-shoe-delivery' && noteId !== 'toe-filler-delivery') {
+            return { lcodes: baseLcodes, price: basePrice, isEval: false, summary: '' };
+        }
+
+        const customNotes = initializeTemplateNotes();
+        const rawText = (note && note.text && note.text.trim()) ? note.text : getCurrentCustRawText();
+        const pickers = detectCustomPickers(rawText);
+        const getPickerVal = (labelRegex) => {
+            const p = pickers.find(x => labelRegex.test(x.label));
+            if (!p) return '';
+            const val = (currentCustOptions.customPickers && currentCustOptions.customPickers[p.fullTag] !== undefined)
+                ? currentCustOptions.customPickers[p.fullTag]
+                : p.options[0];
+            return Array.isArray(val) ? (val[0] || '') : String(val || '');
+        };
+
+        let cmsPriceMap = {};
+        try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
+        const getUnitPrice = (code, fallback) => {
+            if (cmsPriceMap[code] !== undefined && !isNaN(cmsPriceMap[code])) return Number(cmsPriceMap[code]);
+            if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[code] !== undefined) return Number(BUILTIN_CMS_PRICE_MAP[code]);
+            return fallback;
+        };
+
+        const shoesVal = getPickerVal(/^shoes\s*delivered$/i);
+        const insertsVal = getPickerVal(/^inserts\s*delivered$/i);
+        const qtyVal = getPickerVal(/^insert\s*quantity$/i);
+        const fillerVal = getPickerVal(/toe\s*filler/i);
+
+        // Legacy fallback check
+        if (!shoesVal && !insertsVal) {
+            return { lcodes: baseLcodes, price: basePrice, isEval: false, summary: '' };
+        }
+
+        const lcodes = [];
+        let shoeCount = 0;
+        if (/A5501/i.test(shoesVal)) {
+            const cnt = /x\s*1|left|right/i.test(shoesVal) && !/bilateral|x\s*2/i.test(shoesVal) ? 1 : 2;
+            for (let i = 0; i < cnt; i++) lcodes.push('A5501');
+            shoeCount = cnt;
+        } else if (/A5500/i.test(shoesVal)) {
+            const cnt = /x\s*1|\bleft\b|\bright\b/i.test(shoesVal) && !/bilateral|x\s*2/i.test(shoesVal) ? 1 : 2;
+            for (let i = 0; i < cnt; i++) lcodes.push('A5500');
+            shoeCount = cnt;
+        }
+
+        let insertCode = null;
+        if (/A5514/i.test(insertsVal)) insertCode = 'A5514';
+        else if (/A5512/i.test(insertsVal)) insertCode = 'A5512';
+        else if (/A5513/i.test(insertsVal)) insertCode = 'A5513';
+
+        let toeFillerCount = 0;
+        if (!isNegativeNoneOption(fillerVal) && fillerVal.trim()) {
+            if (/bilateral|x\s*2/i.test(fillerVal)) toeFillerCount = 2;
+            else if (/L5000|toe\s*filler|left|right/i.test(fillerVal)) toeFillerCount = 1;
+        }
+
+        let insertQty = 0;
+        if (insertCode) {
+            if (/^auto/i.test(qtyVal.trim()) || !qtyVal.trim()) {
+                if (toeFillerCount === 2) insertQty = 0;
+                else if (toeFillerCount === 1 || shoeCount === 1) insertQty = 3;
+                else insertQty = 6;
+            } else {
+                const mNum = qtyVal.match(/\d+/);
+                insertQty = mNum ? Math.max(0, Math.min(12, parseInt(mNum[0], 10))) : 0;
+            }
+        }
+
+        for (let i = 0; i < insertQty; i++) lcodes.push(insertCode);
+        for (let i = 0; i < toeFillerCount; i++) lcodes.push('L5000');
+
+        let price = basePrice;
+        if (!note || !note.excludeAutoPrice) {
+            price = lcodes.reduce((sum, code) => {
+                const fallbacks = { A5500: 90.63, A5501: 271.80, A5512: 36.96, A5513: 55.16, A5514: 55.16, L5000: 618.56 };
+                return sum + getUnitPrice(code, fallbacks[code] || 0);
+            }, 0);
+            price = Math.round(price * 100) / 100;
+        }
+
+        const counts = {};
+        lcodes.forEach(c => { counts[c] = (counts[c] || 0) + 1; });
+        const summary = Object.entries(counts).map(([c, q]) => `${c}×${q}`).join(' + ');
+
+        return { lcodes, price, isEval: false, summary, insertCode, insertQty, toeFillerCount, shoeCount };
+    }
+
+    function refreshCustPriceBadge() {
+        const priceElem = document.getElementById('cust-popup-price');
+        if (!priceElem || !currentCustNoteId) return;
+        const customNotes = initializeTemplateNotes();
+        const note = customNotes[currentCustNoteId];
+        if (!note) return;
+
+        const billing = computeDynamicCustBilling(currentCustNoteId, note);
+        if (billing.isEval) {
+            priceElem.style.display = 'none';
+            return;
+        }
+        priceElem.style.display = 'inline-block';
+        if (billing.summary) {
+            priceElem.textContent = `$${billing.price.toFixed(2)} (${billing.summary})`;
+        } else {
+            priceElem.textContent = `$${billing.price || 0}`;
+        }
     }
 
     function openCustomizeNotePopup(id) {
@@ -7362,7 +7668,10 @@ const PERMANENT_TEMPLATES = [
         currentCustOptions.customPickers = {};
         currentCustOptions.multiPickerModes = {};
         currentCustOptions.customWriteIns = {};
+        currentCustOptions.gridSelections = {};
+        currentCustOptions.subSelections = {};
         currentCustOptions.optionalPhrases = {};
+        currentCustOptions.optPhraseFields = {};
         currentCustOptions.adHocPhrases = [];
 
         // Reset quick phrases bar buttons active state and keep collapsed by default
@@ -7396,20 +7705,21 @@ const PERMANENT_TEMPLATES = [
             note.userCustomizedText = false;
             note.isCustomEdited = false;
         }
-        if (id === 'diabetic-shoe-eval' && perm && (!note.text || !note.text.includes('Shoe Selected for Order'))) {
-            note.text = perm.text;
-            note.lcodes = ['A5500', 'A5500', 'A5513', 'A5513', 'A5513'];
-            note.userCustomizedText = false;
-            note.isCustomEdited = false;
-        }
         const isUserCustomized = note && (note.userCustomizedText === true || note.isCustomEdited === true);
         const rawText = (isUserCustomized && note.text && note.text.trim()) ? note.text : (perm ? perm.text : (note ? note.text : ''));
 
-        // Render Optional Phrase Toggles if defined in template text {+ Label: Text}
+        // Seed default values for all pickers before rendering so conditional visibility works accurately on first paint
+        detectCustomPickers(rawText).forEach(p => {
+            if (currentCustOptions.customPickers[p.fullTag] === undefined) {
+                currentCustOptions.customPickers[p.fullTag] = p.options[0];
+            }
+        });
+
+        const hasSections = detectSectionHeaders(rawText).length > 0;
         const optionalPhrasesContainer = document.getElementById('cust-optional-phrases-container');
         const optPhrases = detectOptionalPhrases(rawText);
         if (optionalPhrasesContainer) {
-            if (optPhrases.length > 0) {
+            if (optPhrases.length > 0 && !hasSections) {
                 optionalPhrasesContainer.style.display = 'block';
                 optionalPhrasesContainer.innerHTML = `
                     <label style="font-size:10.5px; font-weight:bold; color:#28a745; text-transform:uppercase; display:block; margin-bottom:3px;">Optional Phrase Toggles / Add-Ons</label>
@@ -7430,8 +7740,7 @@ const PERMANENT_TEMPLATES = [
         const titleElem = document.getElementById('cust-popup-title');
         if (titleElem) titleElem.textContent = `Customize Note: ${note.title}`;
 
-        const priceElem = document.getElementById('cust-popup-price');
-        if (priceElem) priceElem.textContent = `$${note.price || 0}`;
+        refreshCustPriceBadge();
 
         const isKneeNote = (note.category === 'Knee') || (perm && perm.category === 'Knee') || /knee|unloader|acl/i.test(note.title || '');
         const needsCompartment = (isKneeNote && /medial\/lateral|med\/lat/i.test(rawText)) || /\[compartment\]|\{compartment/i.test(rawText);
@@ -7490,9 +7799,30 @@ const PERMANENT_TEMPLATES = [
         openPopup('customize-note-popup');
     }
 
+    function isSkinWithoutCallusActive(rawText) {
+        const skinPicker = detectCustomPickers(rawText).find(p => /skin\s*condition/i.test(p.label));
+        if (!skinPicker) return false;
+        const val = currentCustOptions.customPickers[skinPicker.fullTag] !== undefined
+            ? currentCustOptions.customPickers[skinPicker.fullTag]
+            : skinPicker.options[0];
+        return isNegativeNoneOption(Array.isArray(val) ? val[0] : val);
+    }
+
+    function isProtectiveSensationIntactActive(rawText) {
+        const sensPicker = detectCustomPickers(rawText).find(p => /protective\s*sensation/i.test(p.label));
+        if (!sensPicker) return false;
+        const val = currentCustOptions.customPickers[sensPicker.fullTag] !== undefined
+            ? currentCustOptions.customPickers[sensPicker.fullTag]
+            : sensPicker.options[0];
+        return /intact\s+protective/i.test(String(val || ''));
+    }
+
     function renderCustomPickersContainer(rawText) {
         const customPickersContainer = document.getElementById('cust-custom-pickers-container');
         if (!customPickersContainer) return;
+        const leftCol = customPickersContainer.closest('.cust-left-col');
+        const prevScroll = leftCol ? leftCol.scrollTop : 0;
+
         const controls = detectTemplateInputControls(rawText);
         if (controls.length === 0) {
             customPickersContainer.innerHTML = '';
@@ -7500,20 +7830,141 @@ const PERMANENT_TEMPLATES = [
         }
 
         let pickerIdx = 0;
+        let gridIdx = 0;
+        let subIdx = 0;
+        const hideSensoryAreas = isProtectiveSensationIntactActive(rawText);
+        const hideCallusGrid = isSkinWithoutCallusActive(rawText);
+
         customPickersContainer.innerHTML = controls.map((ctrl) => {
+            if (ctrl.kind === 'section') {
+                return `<div class="cust-section-header">${ctrl.data.label}</div>`;
+            }
+
+            if (ctrl.kind === 'optphrase') {
+                const p = ctrl.data;
+                const safeTag = p.fullTag.replace(/'/g, "\\'");
+                const isActive = !!(currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
+                const hasLinkedSubgrid = detectSiteGrids(rawText).some(g => g.trigger && (p.label.toLowerCase().includes(g.trigger.toLowerCase()) || p.text.toLowerCase().includes(g.trigger.toLowerCase())));
+                const subFields = [];
+                if (!hasLinkedSubgrid) {
+                    const sfRegex = /\[([^\]]+)\]/g;
+                    let sfMatch;
+                    while ((sfMatch = sfRegex.exec(p.text)) !== null) {
+                        subFields.push(sfMatch[1].trim());
+                    }
+                }
+                return `
+                    <div style="flex: 0 0 auto; max-width:100%;">
+                        <button type="button" class="cust-pill-btn ${isActive ? 'active' : ''}" onclick="toggleOptionalPhraseVal('${safeTag}', this)" title="${p.text.replace(/"/g, '&quot;')}" style="border-color:rgba(40,167,69,0.45);">+ ${p.label}</button>
+                        ${(isActive && subFields.length > 0) ? `
+                            <div class="cust-inline-drawer" style="margin-top:4px; min-width:240px;">
+                                ${subFields.map(fk => {
+                                    const val = (currentCustOptions.optPhraseFields && currentCustOptions.optPhraseFields[fk]) || '';
+                                    return `
+                                        <label style="font-size:10px; font-weight:bold; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:2px;">${fk}</label>
+                                        <input type="text" placeholder="Type ${fk.toLowerCase()}..." value="${val.replace(/"/g, '&quot;')}" oninput="onOptPhraseFieldInput(this, '${fk.replace(/'/g, "\\'")}')" style="width:100%; padding:5px 8px; border-radius:5px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:12px; box-sizing:border-box;">
+                                    `;
+                                }).join('')}
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }
+
+            if (ctrl.kind === 'grid') {
+                const g = ctrl.data;
+                if (g.trigger && !isTriggerActiveForSub(g.trigger, rawText)) {
+                    return '';
+                }
+                const gIdx = gridIdx++;
+                const safeTag = g.fullTag.replace(/'/g, "\\'");
+                currentCustOptions.gridSelections = currentCustOptions.gridSelections || {};
+                const gs = currentCustOptions.gridSelections[g.fullTag] || { items: {}, none: false, extra: '' };
+                const isCallusGrid = !g.trigger && /callus/i.test(g.label);
+                const isDeformityGrid = !g.trigger && /deformit/i.test(g.label);
+
+                if (isCallusGrid && hideCallusGrid) {
+                    return `
+                        <div class="cust-picker-block" style="opacity:0.75;">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <label style="font-size:10.5px; font-weight:bold; color:var(--muted); text-transform:uppercase; margin:0;">${g.label}</label>
+                                <span style="font-size:11px; color:var(--muted);">Hidden (skin intact without active calluses)</span>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="cust-picker-block" id="cust-grid-block-${gIdx}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px; flex-wrap:wrap; gap:6px;">
+                            <label style="font-size:10.5px; font-weight:bold; color:var(--text); text-transform:uppercase; margin:0;">${g.label} (Left / Right / Bilateral)</label>
+                            <div style="display:flex; gap:5px; align-items:center;">
+                                ${isDeformityGrid ? `<button type="button" class="cust-pill-btn ${gs.none ? 'active' : ''}" onclick="toggleGridMatrixNone('${safeTag}')" style="font-size:10.5px; padding:2px 9px;">No Significant Rigid Deformities</button>` : ''}
+                                <button type="button" class="cust-discreet-toggle" onclick="clearGridMatrix('${safeTag}')">clear</button>
+                            </div>
+                        </div>
+                        <div class="cust-grid-matrix">
+                            ${g.sites.map(site => {
+                                const sel = (gs.items && gs.items[site]) || { L: false, R: false };
+                                const any = sel.L || sel.R;
+                                const both = sel.L && sel.R;
+                                const safeSite = site.replace(/'/g, "\\'");
+                                return `
+                                    <div class="cust-grid-row ${any ? 'has-selection' : ''}">
+                                        <span>${site}</span>
+                                        <div class="cust-lrb-group">
+                                            <button type="button" class="cust-lrb-btn ${sel.L ? 'active' : ''}" onclick="toggleGridMatrixSite('${safeTag}','${safeSite}','L')" title="Left">L</button>
+                                            <button type="button" class="cust-lrb-btn ${sel.R ? 'active' : ''}" onclick="toggleGridMatrixSite('${safeTag}','${safeSite}','R')" title="Right">R</button>
+                                            <button type="button" class="cust-lrb-btn ${both ? 'active' : ''}" onclick="toggleGridMatrixSite('${safeTag}','${safeSite}','B')" title="Bilateral">B</button>
+                                        </div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                        <div style="margin-top:6px;">
+                            <input type="text" class="cust-write-in-input" placeholder="Additional ${g.label.toLowerCase()} note / clarification (comma-separated)..." value="${(gs.extra || '').replace(/"/g, '&quot;')}" oninput="onGridMatrixExtraInput(this, '${safeTag}')" style="width:100%; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px; box-sizing:border-box;">
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (ctrl.kind === 'sub') {
+                const s = ctrl.data;
+                const sIdx = subIdx++;
+                if (!isTriggerActiveForSub(s.trigger, rawText)) return '';
+                const safeTag = s.fullTag.replace(/'/g, "\\'");
+                currentCustOptions.subSelections = currentCustOptions.subSelections || {};
+                const subState = currentCustOptions.subSelections[s.fullTag] || { items: [], writeIn: '' };
+                return `
+                    <div class="cust-inline-drawer" id="cust-sub-block-${sIdx}">
+                        <label style="font-size:10.5px; font-weight:bold; color:#007BFF; text-transform:uppercase; display:block; margin-bottom:4px;">${s.label} (Select All That Apply)</label>
+                        <div style="display:flex; gap:4px; flex-wrap:wrap; align-items:center;">
+                            ${s.options.map(opt => {
+                                const isSel = subState.items.includes(opt);
+                                return `<button type="button" class="cust-pill-btn ${isSel ? 'active' : ''}" onclick="toggleSubOption('${safeTag}','${opt.replace(/'/g, "\\'")}')" style="font-size:11px; padding:3px 9px;">${opt}</button>`;
+                            }).join('')}
+                        </div>
+                        <input type="text" placeholder="Additional ${s.label.toLowerCase()} write-in..." value="${(subState.writeIn || '').replace(/"/g, '&quot;')}" oninput="onSubWriteInInput(this, '${safeTag}')" style="width:100%; margin-top:6px; padding:5px 8px; border-radius:5px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px; box-sizing:border-box;">
+                    </div>
+                `;
+            }
+
             if (ctrl.kind === 'field') {
                 const f = ctrl.data;
                 const userVal = currentCustFieldValues[f.key] || '';
                 return `
-                    <div style="width:100%; margin-top:2px; margin-bottom:2px;">
+                    <div style="flex: 0 1 220px; min-width: 160px; margin-top:2px; margin-bottom:2px;">
                         <label style="font-size:10px; font-weight:bold; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:2px;">${f.label}</label>
-                        <input type="text" data-field-key="${f.key}" placeholder="e.g. measurement / value..." class="cust-field-input" value="${userVal.replace(/"/g, '&quot;')}" oninput="onCustFieldInput(this)" style="width:100%; padding:6px 10px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:12.5px; font-weight:600; box-sizing:border-box;">
+                        <input type="text" data-field-key="${f.key}" placeholder="Type ${f.label.toLowerCase()}..." class="cust-field-input" value="${userVal.replace(/"/g, '&quot;')}" oninput="onCustFieldInput(this)" style="width:100%; padding:6px 10px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:12.5px; font-weight:600; box-sizing:border-box;">
                     </div>
                 `;
             }
 
             const p = ctrl.data;
             const idx = pickerIdx++;
+            if (/affected\s*sensory\s*areas/i.test(p.label) && hideSensoryAreas) {
+                return '';
+            }
             currentCustOptions.multiPickerModes = currentCustOptions.multiPickerModes || {};
             const isMulti = currentCustOptions.multiPickerModes[p.fullTag] !== undefined
                 ? currentCustOptions.multiPickerModes[p.fullTag]
@@ -7612,6 +8063,82 @@ const PERMANENT_TEMPLATES = [
                 }
             }
         }).join('');
+
+        if (leftCol) leftCol.scrollTop = prevScroll;
+    }
+
+    function toggleGridMatrixSite(fullTag, site, sideBtn) {
+        currentCustOptions.gridSelections = currentCustOptions.gridSelections || {};
+        const gs = currentCustOptions.gridSelections[fullTag] || { items: {}, none: false, extra: '' };
+        gs.items = gs.items || {};
+        const curr = gs.items[site] ? { ...gs.items[site] } : { L: false, R: false };
+        if (sideBtn === 'B') {
+            const nextBoth = !(curr.L && curr.R);
+            curr.L = nextBoth;
+            curr.R = nextBoth;
+        } else {
+            curr[sideBtn] = !curr[sideBtn];
+        }
+        if (!curr.L && !curr.R) delete gs.items[site];
+        else gs.items[site] = curr;
+        if (curr.L || curr.R) gs.none = false;
+        currentCustOptions.gridSelections[fullTag] = gs;
+        renderCustomPickersContainer(getCurrentCustRawText());
+        updateCustNotePreview();
+    }
+
+    function toggleGridMatrixNone(fullTag) {
+        currentCustOptions.gridSelections = currentCustOptions.gridSelections || {};
+        const gs = currentCustOptions.gridSelections[fullTag] || { items: {}, none: false, extra: '' };
+        gs.none = !gs.none;
+        if (gs.none) {
+            gs.items = {};
+            gs.extra = '';
+        }
+        currentCustOptions.gridSelections[fullTag] = gs;
+        renderCustomPickersContainer(getCurrentCustRawText());
+        updateCustNotePreview();
+    }
+
+    function clearGridMatrix(fullTag) {
+        currentCustOptions.gridSelections = currentCustOptions.gridSelections || {};
+        currentCustOptions.gridSelections[fullTag] = { items: {}, none: false, extra: '' };
+        renderCustomPickersContainer(getCurrentCustRawText());
+        updateCustNotePreview();
+    }
+
+    function onGridMatrixExtraInput(input, fullTag) {
+        currentCustOptions.gridSelections = currentCustOptions.gridSelections || {};
+        const gs = currentCustOptions.gridSelections[fullTag] || { items: {}, none: false, extra: '' };
+        gs.extra = input.value;
+        if (gs.extra && gs.extra.trim()) gs.none = false;
+        currentCustOptions.gridSelections[fullTag] = gs;
+        updateCustNotePreview();
+    }
+
+    function toggleSubOption(fullTag, opt) {
+        currentCustOptions.subSelections = currentCustOptions.subSelections || {};
+        const ss = currentCustOptions.subSelections[fullTag] || { items: [], writeIn: '' };
+        const idx = ss.items.indexOf(opt);
+        if (idx >= 0) ss.items.splice(idx, 1);
+        else ss.items.push(opt);
+        currentCustOptions.subSelections[fullTag] = ss;
+        renderCustomPickersContainer(getCurrentCustRawText());
+        updateCustNotePreview();
+    }
+
+    function onSubWriteInInput(input, fullTag) {
+        currentCustOptions.subSelections = currentCustOptions.subSelections || {};
+        const ss = currentCustOptions.subSelections[fullTag] || { items: [], writeIn: '' };
+        ss.writeIn = input.value;
+        currentCustOptions.subSelections[fullTag] = ss;
+        updateCustNotePreview();
+    }
+
+    function onOptPhraseFieldInput(input, fieldKey) {
+        currentCustOptions.optPhraseFields = currentCustOptions.optPhraseFields || {};
+        currentCustOptions.optPhraseFields[fieldKey] = input.value;
+        updateCustNotePreview();
     }
 
     function togglePickerMultiMode(fullTag, idx) {
@@ -7725,6 +8252,10 @@ const PERMANENT_TEMPLATES = [
         } else {
             if (writeInInput) writeInInput.style.display = 'none';
             currentCustOptions.customPickers[fullTag] = val;
+            const rawText = getCurrentCustRawText();
+            if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler/i.test(rawText)) {
+                renderCustomPickersContainer(rawText);
+            }
         }
         updateCustNotePreview();
     }
@@ -8201,6 +8732,19 @@ const PERMANENT_TEMPLATES = [
         return res;
     }
 
+    function pluralizeAnatomicalSite(site) {
+        const s = site.trim();
+        if (/1st metatarsal head$/i.test(s)) return s + 's';
+        if (/5th metatarsal head$/i.test(s)) return s + 's';
+        if (/great toe$/i.test(s)) return s + 's';
+        if (/plantar heel$/i.test(s)) return s + 's';
+        if (/hallux valgus \(bunion\)$/i.test(s)) return 'hallux valgus deformities (bunions)';
+        if (/partial foot or toe amputation$/i.test(s)) return 'partial foot or toe amputations';
+        if (/medial arch and navicular$/i.test(s)) return 'medial arches and navicular areas';
+        if (/lateral midfoot$/i.test(s)) return 'lateral midfoot borders';
+        return s;
+    }
+
     function generateTailoredNoteText(rawText, forHtmlDisplay = false) {
         if (!rawText) return '';
         let result = rawText;
@@ -8211,16 +8755,83 @@ const PERMANENT_TEMPLATES = [
 
         const wrapHighlight = (str) => forHtmlDisplay ? `<mark class="cust-highlight">${str}</mark>` : str;
 
-        // 0. Process Optional Phrase Toggles {+ Button Label: Phrase text}
+        // Strip cosmetic leading '*' on *Section Title: header lines (not bulleted '* item' lines)
+        result = result.replace(/^\*([A-Z][^\r\n:]{1,60}:)[ \t]*$/gm, '$1');
+
+        // 0. Process {grid: ...} and {subgrid: ...} formatted text helper first so subgrid can feed into optional phrase placeholders
+        const allSubs = detectConditionalSubs(rawText);
+        const consumedSubTags = new Set();
+        const getSubDetails = (subObj) => {
+            const ss = (currentCustOptions.subSelections && currentCustOptions.subSelections[subObj.fullTag]) || { items: [], writeIn: '' };
+            const list = [...(ss.items || [])];
+            if (ss.writeIn && ss.writeIn.trim()) list.push(ss.writeIn.trim());
+            return list.join(', ');
+        };
+        const formatGridText = (g) => {
+            const gs = (currentCustOptions.gridSelections && currentCustOptions.gridSelections[g.fullTag]) || { items: {}, none: false, extra: '' };
+            const bilat = [];
+            const rightOnly = [];
+            const leftOnly = [];
+            if (!gs.none && gs.items) {
+                g.sites.forEach(site => {
+                    const sel = gs.items[site];
+                    if (!sel || (!sel.L && !sel.R)) return;
+                    let subSuffix = '';
+                    allSubs.forEach(subObj => {
+                        if (site.toLowerCase().includes(subObj.trigger.toLowerCase())) {
+                            consumedSubTags.add(subObj.fullTag);
+                            const det = getSubDetails(subObj);
+                            if (det) subSuffix = ` (${det})`;
+                        }
+                    });
+                    if (sel.L && sel.R) bilat.push(`bilateral ${pluralizeAnatomicalSite(site).toLowerCase()}${subSuffix}`);
+                    else if (sel.R) rightOnly.push(`right ${site.toLowerCase()}${subSuffix}`);
+                    else if (sel.L) leftOnly.push(`left ${site.toLowerCase()}${subSuffix}`);
+                });
+            }
+            const siteParts = [...bilat, ...rightOnly, ...leftOnly];
+            let siteStr = '';
+            if (siteParts.length === 1) siteStr = siteParts[0];
+            else if (siteParts.length === 2) siteStr = `${siteParts[0]} and ${siteParts[1]}`;
+            else if (siteParts.length > 2) siteStr = `${siteParts.slice(0, -1).join(', ')}, and ${siteParts[siteParts.length - 1]}`;
+            const extraStr = (gs.extra || '').trim();
+            const combined = (siteStr && extraStr) ? `${siteStr}, ${extraStr}` : (siteStr || extraStr);
+            return { combined, isNone: !!gs.none };
+        };
+
+        const grids = detectSiteGrids(rawText);
+        const consumedSubgridTags = new Set();
+
+        // Process Optional Phrase Toggles {+ Button Label: Phrase text} (linking {subgrid} or [SubField])
         const phraseToggles = detectOptionalPhrases(result);
         phraseToggles.forEach(p => {
             const isSelected = !!(currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
             const escapedTag = p.fullTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             if (isSelected) {
+                let phraseOut = p.text;
+                let hasPendingSub = false;
+                const linkedSubgrid = grids.find(g => g.trigger && (p.label.toLowerCase().includes(g.trigger.toLowerCase()) || p.text.toLowerCase().includes(g.trigger.toLowerCase())));
+                phraseOut = phraseOut.replace(/\[([^\]]+)\]/g, (m, k) => {
+                    const fk = k.trim();
+                    if (linkedSubgrid) {
+                        consumedSubgridTags.add(linkedSubgrid.fullTag);
+                        const { combined } = formatGridText(linkedSubgrid);
+                        if (combined) return wrapHighlight(combined);
+                        hasPendingSub = true;
+                        return forHtmlDisplay ? `<mark class="cust-pending">[${fk}]</mark>` : `[${fk}]`;
+                    }
+                    const typed = (currentCustOptions.optPhraseFields && currentCustOptions.optPhraseFields[fk]) || '';
+                    if (typed.trim()) return wrapHighlight(typed.trim());
+                    hasPendingSub = true;
+                    return forHtmlDisplay ? `<mark class="cust-pending">[${fk}]</mark>` : `[${fk}]`;
+                });
                 const regex = new RegExp(escapedTag, 'g');
-                result = result.replace(regex, wrapHighlight(p.text));
+                if (hasPendingSub || phraseOut.includes('<mark')) {
+                    result = result.replace(regex, phraseOut);
+                } else {
+                    result = result.replace(regex, wrapHighlight(phraseOut));
+                }
             } else {
-                // If tag sits on its own line, collapse its line break so it leaves no empty blank line behind
                 const ownLineRegex = new RegExp(`(?:\\r?\\n)[ \\t]*${escapedTag}[ \\t]*(?=\\r?\\n|$)`, 'g');
                 if (ownLineRegex.test(result)) {
                     result = result.replace(ownLineRegex, '');
@@ -8231,45 +8842,143 @@ const PERMANENT_TEMPLATES = [
             }
         });
 
-        // 1. Process Custom Option Pickers first {Label: Opt1/Opt2/Opt3} or {*Label: Opt1/Opt2/Opt3}
+        grids.forEach(g => {
+            const escapedTag = g.fullTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escapedTag, 'g');
+            if (g.trigger) {
+                if (consumedSubgridTags.has(g.fullTag) || !isTriggerActiveForSub(g.trigger, rawText)) {
+                    result = result.replace(regex, '');
+                    return;
+                }
+                const { combined } = formatGridText(g);
+                result = result.replace(regex, combined ? (' involving ' + wrapHighlight(combined)) : '');
+                return;
+            }
+            const isCallusGrid = /callus/i.test(g.label);
+            const isDeformityGrid = /deformit/i.test(g.label);
+            if (isCallusGrid && isSkinWithoutCallusActive(rawText)) {
+                result = result.replace(regex, '');
+                return;
+            }
+            const { combined, isNone } = formatGridText(g);
+            if (isCallusGrid) {
+                result = result.replace(regex, combined ? (' localized to ' + wrapHighlight(combined)) : '');
+            } else if (isDeformityGrid) {
+                result = result.replace(regex, (isNone || !combined) ? wrapHighlight('no significant rigid structural deformities') : wrapHighlight(combined));
+            } else {
+                result = result.replace(regex, wrapHighlight(combined || 'none'));
+            }
+        });
+
+        allSubs.forEach(subObj => {
+            const escapedTag = subObj.fullTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(escapedTag, 'g');
+            if (consumedSubTags.has(subObj.fullTag) || !isTriggerActiveForSub(subObj.trigger, rawText)) {
+                result = result.replace(regex, '');
+                return;
+            }
+            const det = getSubDetails(subObj);
+            if (!det) {
+                result = result.replace(regex, '');
+                return;
+            }
+            const isAmpSub = /amputation|toe\s*filler/i.test(subObj.trigger + ' ' + subObj.label);
+            result = result.replace(regex, isAmpSub ? (' ' + wrapHighlight(`for ${det} amputation`)) : (` (${wrapHighlight(det)})`));
+        });
+
+        // 1. Process Custom Option Pickers {Label: Opt1/Opt2/Opt3} or {*Label: Opt1/Opt2/Opt3}
         const customPickers = detectCustomPickers(rawText);
+        const sensoryIntact = isProtectiveSensationIntactActive(rawText);
+        const customNotesAll = initializeTemplateNotes();
+        const currNoteObj = customNotesAll[currentCustNoteId];
+        const delivBilling = (currentCustNoteId === 'diabetic-shoe-delivery' || currentCustNoteId === 'toe-filler-delivery')
+            ? computeDynamicCustBilling(currentCustNoteId, currNoteObj)
+            : null;
+
         customPickers.forEach(p => {
             const isMulti = (currentCustOptions.multiPickerModes && currentCustOptions.multiPickerModes[p.fullTag] !== undefined)
                 ? currentCustOptions.multiPickerModes[p.fullTag]
                 : false;
 
-            let displayVal = '';
+            const escapedTag = p.fullTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+            // Hide affected sensory areas cleanly when protective sensation is intact
+            if (/affected\s*sensory\s*areas/i.test(p.label) && sensoryIntact) {
+                result = result.replace(new RegExp(`(?:\\s*affecting the\\s*)?${escapedTag}`, 'gi'), '');
+                return;
+            }
+
+            let displayVal = '';
             if (isMulti) {
                 let selectedArr = currentCustOptions.customPickers && currentCustOptions.customPickers[p.fullTag];
-                if (selectedArr === undefined) {
-                    selectedArr = [p.options[0]];
-                } else if (!Array.isArray(selectedArr)) {
-                    selectedArr = selectedArr ? [selectedArr] : [];
-                }
+                if (selectedArr === undefined) selectedArr = [p.options[0]];
+                else if (!Array.isArray(selectedArr)) selectedArr = selectedArr ? [selectedArr] : [];
 
                 const writeInVal = (currentCustOptions.customWriteIns && currentCustOptions.customWriteIns[p.fullTag]) || '';
                 let combined = [...selectedArr];
-                if (writeInVal && writeInVal.trim()) {
-                    combined.push(writeInVal.trim());
-                }
-
+                if (writeInVal && writeInVal.trim()) combined.push(writeInVal.trim());
                 combined = combined.map(s => String(s).trim()).filter(Boolean);
 
                 if (combined.length > 0) {
                     displayVal = combined.join(', ');
+                } else if (/location/i.test(p.label)) {
+                    displayVal = '';
                 } else {
-                    if (/location/i.test(p.label)) {
-                        displayVal = '';
-                    } else {
-                        displayVal = forHtmlDisplay ? `<mark class="cust-pending">[${p.label}]</mark>` : `[${p.label}]`;
-                    }
+                    displayVal = forHtmlDisplay ? `<mark class="cust-pending">[${p.label}]</mark>` : `[${p.label}]`;
                 }
             } else {
                 const selectedVal = (currentCustOptions.customPickers && currentCustOptions.customPickers[p.fullTag] !== undefined)
                     ? currentCustOptions.customPickers[p.fullTag]
                     : p.options[0];
                 displayVal = String(selectedVal !== undefined && selectedVal !== null ? selectedVal : '');
+
+                // Resolve "Same as Brannock" automatically from matching Brannock Size or Width picker
+                if (/^same\s+as\s+brannock$/i.test(displayVal.trim())) {
+                    const isWidth = /width/i.test(p.label);
+                    const brannockPicker = customPickers.find(bp => isWidth ? /brannock\s*width/i.test(bp.label) : /brannock.*size/i.test(bp.label));
+                    if (brannockPicker) {
+                        const bVal = currentCustOptions.customPickers[brannockPicker.fullTag] || brannockPicker.options[0];
+                        displayVal = Array.isArray(bVal) ? (bVal[0] || '') : String(bVal || '');
+                    }
+                }
+            }
+
+            // Delivery smart formatting for Inserts Delivered / Insert Quantity / Toe Filler
+            if (delivBilling) {
+                if (/^inserts\s*delivered$/i.test(p.label) && (isNegativeNoneOption(displayVal) || delivBilling.insertQty === 0)) {
+                    result = result.replace(new RegExp(`(?:\\s*with\\s*)?${escapedTag}`, 'gi'), '');
+                    return;
+                }
+                if (/^insert\s*quantity$/i.test(p.label)) {
+                    if (!delivBilling.insertCode || delivBilling.insertQty === 0) {
+                        result = result.replace(new RegExp(escapedTag, 'g'), '');
+                    } else {
+                        const qtyLabel = delivBilling.insertQty % 2 === 0
+                            ? `${delivBilling.insertQty / 2} pair${delivBilling.insertQty === 2 ? '' : 's'}`
+                            : `${delivBilling.insertQty} unit${delivBilling.insertQty === 1 ? '' : 's'}`;
+                        result = result.replace(new RegExp(escapedTag, 'g'), ' ' + wrapHighlight(`(${qtyLabel})`));
+                    }
+                    return;
+                }
+                if (/toe\s*filler/i.test(p.label) && !/shoes\s*delivered/i.test(p.label)) {
+                    if (isNegativeNoneOption(displayVal) || !displayVal.trim()) {
+                        result = result.replace(new RegExp(escapedTag, 'g'), '');
+                    } else {
+                        const lowered = displayVal.charAt(0).toLowerCase() + displayVal.slice(1);
+                        result = result.replace(new RegExp(escapedTag, 'g'), ' and ' + wrapHighlight(lowered));
+                    }
+                    return;
+                }
+            }
+
+            // General Partial Foot / Toe Filler suppression on Eval Order Plan when None
+            if (/^partial\s*foot\s*\/\s*toe\s*filler$/i.test(p.label)) {
+                if (isNegativeNoneOption(displayVal) || !displayVal.trim()) {
+                    result = result.replace(new RegExp(escapedTag, 'g'), '');
+                } else {
+                    result = result.replace(new RegExp(escapedTag, 'g'), '; ' + wrapHighlight(displayVal.charAt(0).toLowerCase() + displayVal.slice(1)));
+                }
+                return;
             }
 
             const isLocationPicker = /location/i.test(p.label);
@@ -8284,7 +8993,6 @@ const PERMANENT_TEMPLATES = [
                 }
             }
 
-            const escapedTag = p.fullTag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
             const regex = new RegExp(escapedTag, 'g');
             if (!displayVal) {
                 result = result.replace(regex, '');
@@ -8295,7 +9003,11 @@ const PERMANENT_TEMPLATES = [
             }
         });
 
-        // 2. Process Dynamic Fill-in Fields second [Field]
+        // Clean leftover "; None" or ",  and " artifacts if Inserts Ordered = None
+        result = result.replace(/;\s*(?:<mark[^>]*>)?None(?:<\/mark>)?(?=[.;,\s])/gi, '');
+        result = result.replace(/\bwith\s+and\s+/gi, 'and ');
+
+        // 2. Process Dynamic Fill-in Fields [Field]
         const fields = detectDynamicFields(rawText);
         fields.forEach(f => {
             const userVal = currentCustFieldValues[f.key];
@@ -8425,6 +9137,8 @@ const PERMANENT_TEMPLATES = [
         const perm = PERMANENT_TEMPLATES.find(p => p.id === currentCustNoteId);
         const rawText = (note.text && note.text.trim()) ? note.text : (perm ? perm.text : '');
 
+        refreshCustPriceBadge();
+
         const previewElem = document.getElementById('cust-note-preview');
         if (previewElem) {
             previewElem.innerHTML = generateTailoredNoteText(rawText, true);
@@ -8474,58 +9188,12 @@ const PERMANENT_TEMPLATES = [
             const rawText = (note.text && note.text.trim()) ? note.text : (perm ? perm.text : '');
             const formattedText = generateTailoredNoteText(rawText, false);
 
-            let price = note.price || 0;
+            const billing = computeDynamicCustBilling(currentCustNoteId, note);
+            const price = billing.price;
             const title = note.title || currentCustNoteId;
-            let lcodes = [...(note.lcodes || [])];
+            const lcodes = billing.lcodes;
             const category = note.category || detectCategory(title, lcodes);
             const timestamp = Date.now();
-
-            // DYNAMIC QUANTITY/PRICE ADJUSTMENT FOR TOE FILLER:
-            if (currentCustNoteId === 'toe-filler-delivery') {
-                let cmsPriceMap = {};
-                try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
-                const getPrice = (code, fallback) => {
-                    if (cmsPriceMap[code] !== undefined && !isNaN(cmsPriceMap[code])) return Number(cmsPriceMap[code]);
-                    if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[code] !== undefined) return Number(BUILTIN_CMS_PRICE_MAP[code]);
-                    return fallback;
-                };
-
-                let toeFillerSide = (currentCustOptions && currentCustOptions.side) || 'right';
-                if (currentCustOptions && currentCustOptions.customPickers) {
-                    for (const [tag, val] of Object.entries(currentCustOptions.customPickers)) {
-                        if (/side of toe filler/i.test(tag) && val) {
-                            toeFillerSide = String(val).toLowerCase().trim();
-                        }
-                    }
-                }
-
-                let isOTS = false;
-                if (currentCustOptions && currentCustOptions.customPickers) {
-                    for (const [tag, val] of Object.entries(currentCustOptions.customPickers)) {
-                        if (/custom or ots/i.test(tag) && /5512/i.test(String(val))) {
-                            isOTS = true;
-                        }
-                    }
-                }
-
-                const a5500Price = getPrice('A5500', 90.63);
-                const insertCode = isOTS ? 'A5512' : 'A5513';
-                const insertPrice = isOTS ? getPrice('A5512', 36.96) : getPrice('A5513', 55.16);
-                const l5000Price = getPrice('L5000', 618.56);
-
-                if (toeFillerSide === 'bilateral' || (currentCustOptions && currentCustOptions.side === 'bilateral')) {
-                    lcodes = ['A5500', 'A5500', 'L5000', 'L5000'];
-                    if (!note.excludeAutoPrice) {
-                        price = (a5500Price * 2) + (l5000Price * 2);
-                    }
-                } else {
-                    lcodes = ['A5500', 'A5500', insertCode, insertCode, insertCode, 'L5000'];
-                    if (!note.excludeAutoPrice) {
-                        price = (a5500Price * 2) + (insertPrice * 3) + l5000Price;
-                    }
-                }
-                price = Math.round(price * 100) / 100;
-            }
 
             actionHistory.push({ id: currentCustNoteId, price, prevTotal: yearlyTotal, timestamp });
             yearlyTotal += price;
@@ -8575,58 +9243,12 @@ const PERMANENT_TEMPLATES = [
             const perm = PERMANENT_TEMPLATES.find(p => p.id === currentCustNoteId);
             const rawText = (note.text && note.text.trim()) ? note.text : (perm ? perm.text : '');
 
-            let price = note.price || 0;
+            const billing = computeDynamicCustBilling(currentCustNoteId, note);
+            const price = billing.price;
             const title = note.title || currentCustNoteId;
-            let lcodes = [...(note.lcodes || [])];
+            const lcodes = billing.lcodes;
             const category = note.category || detectCategory(title, lcodes);
             const timestamp = Date.now();
-
-            // DYNAMIC QUANTITY/PRICE ADJUSTMENT FOR TOE FILLER:
-            if (currentCustNoteId === 'toe-filler-delivery') {
-                let cmsPriceMap = {};
-                try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
-                const getPrice = (code, fallback) => {
-                    if (cmsPriceMap[code] !== undefined && !isNaN(cmsPriceMap[code])) return Number(cmsPriceMap[code]);
-                    if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[code] !== undefined) return Number(BUILTIN_CMS_PRICE_MAP[code]);
-                    return fallback;
-                };
-
-                let toeFillerSide = (currentCustOptions && currentCustOptions.side) || 'right';
-                if (currentCustOptions && currentCustOptions.customPickers) {
-                    for (const [tag, val] of Object.entries(currentCustOptions.customPickers)) {
-                        if (/side of toe filler/i.test(tag) && val) {
-                            toeFillerSide = String(val).toLowerCase().trim();
-                        }
-                    }
-                }
-
-                let isOTS = false;
-                if (currentCustOptions && currentCustOptions.customPickers) {
-                    for (const [tag, val] of Object.entries(currentCustOptions.customPickers)) {
-                        if (/custom or ots/i.test(tag) && /5512/i.test(String(val))) {
-                            isOTS = true;
-                        }
-                    }
-                }
-
-                const a5500Price = getPrice('A5500', 90.63);
-                const insertCode = isOTS ? 'A5512' : 'A5513';
-                const insertPrice = isOTS ? getPrice('A5512', 36.96) : getPrice('A5513', 55.16);
-                const l5000Price = getPrice('L5000', 618.56);
-
-                if (toeFillerSide === 'bilateral' || (currentCustOptions && currentCustOptions.side === 'bilateral')) {
-                    lcodes = ['A5500', 'A5500', 'L5000', 'L5000'];
-                    if (!note.excludeAutoPrice) {
-                        price = (a5500Price * 2) + (l5000Price * 2);
-                    }
-                } else {
-                    lcodes = ['A5500', 'A5500', insertCode, insertCode, insertCode, 'L5000'];
-                    if (!note.excludeAutoPrice) {
-                        price = (a5500Price * 2) + (insertPrice * 3) + l5000Price;
-                    }
-                }
-                price = Math.round(price * 100) / 100;
-            }
 
             actionHistory.push({ id: currentCustNoteId, price, prevTotal: yearlyTotal, timestamp });
             yearlyTotal += price;
