@@ -874,6 +874,136 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             min-height: 0;
             overflow: hidden;
         }
+        /* GITHUB CLOUD SYNC SAFEGUARDS */
+        .sync-pending-pill {
+            display: none;
+            align-items: center;
+            gap: 4px;
+            background: #ffc107;
+            color: #212529;
+            font-size: 10.5px;
+            font-weight: bold;
+            padding: 1px 7px;
+            border-radius: 10px;
+            margin-left: 4px;
+            line-height: 1.4;
+        }
+        .sync-status-banner {
+            font-size: 11.5px;
+            padding: 9px 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            border: 1px solid rgba(23, 162, 184, 0.25);
+            background: rgba(23, 162, 184, 0.08);
+            color: var(--popup-text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .sync-status-banner.is-conflict {
+            background: rgba(255, 193, 7, 0.14);
+            border-color: #f0ad4e;
+            color: #856404;
+        }
+        .sync-status-banner.is-ok {
+            background: rgba(40, 167, 69, 0.10);
+            border-color: rgba(40, 167, 69, 0.35);
+            color: #1e7e34;
+        }
+        .sync-status-banner.is-warn {
+            background: rgba(255, 193, 7, 0.12);
+            border-color: rgba(255, 193, 7, 0.45);
+            color: #856404;
+        }
+        body.dark .sync-status-banner.is-conflict,
+        body.dark .sync-status-banner.is-warn {
+            color: #ffe082;
+            background: rgba(255, 193, 7, 0.14);
+        }
+        body.dark .sync-status-banner.is-ok {
+            color: #81e6a0;
+            background: rgba(40, 167, 69, 0.16);
+        }
+        .sync-diff-card {
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 7px;
+            padding: 8px 10px;
+            margin-bottom: 7px;
+            font-size: 11.5px;
+            color: #222;
+        }
+        body.dark .sync-diff-card {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.14);
+            color: #e6e6e6;
+        }
+        .sync-diff-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 7px;
+        }
+        .sync-diff-col {
+            background: rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            border-radius: 5px;
+            padding: 6px 8px;
+            font-size: 10.5px;
+            overflow: hidden;
+        }
+        body.dark .sync-diff-col {
+            background: rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.10);
+        }
+        .sync-diff-snippet {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-family: Consolas, monospace;
+            font-size: 10px;
+            max-height: 95px;
+            overflow-y: auto;
+            margin-top: 4px;
+            line-height: 1.35;
+        }
+        .sync-snapshot-card {
+            margin-top: 14px;
+            border: 1px solid rgba(0, 0, 0, 0.12);
+            border-radius: 8px;
+            padding: 10px 12px;
+            background: rgba(0, 0, 0, 0.025);
+        }
+        body.dark .sync-snapshot-card {
+            border-color: rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .sync-snapshot-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 8px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.035);
+            margin-top: 6px;
+            font-size: 11px;
+        }
+        body.dark .sync-snapshot-row {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        body.dark #network-conflict-area {
+            background: rgba(255, 193, 7, 0.10) !important;
+            color: #ffe082 !important;
+        }
+        body.dark #network-conflict-area h4,
+        body.dark #network-conflict-area p {
+            color: #ffe082 !important;
+        }
+        body.dark #network-conflict-list {
+            background: rgba(0, 0, 0, 0.25) !important;
+        }
     </style>
 </head>
 <body>
@@ -964,7 +1094,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             <button class="action-btn" style="background:#8B0000" onclick="archiveAndReset()">Archive &amp; Reset Year</button>
             <button class="action-btn" style="background:#333" onclick="openPricePopup()">Update Prices</button>
             <button class="action-btn" style="background:#28a745" onclick="openNotePopup(null)">Add Note</button>
-            <button class="action-btn" style="background:#6c757d" onclick="openManagePopup()">Manage Templates</button>
+            <button class="action-btn" id="manage-templates-btn" style="background:#6c757d" onclick="openManagePopup()">Manage Templates<span id="manage-templates-badge" class="sync-pending-pill"></span></button>
         </div>
 
         <!-- SUBTLE FOOTER VERSION & COPYRIGHT NOTICE -->
@@ -1455,8 +1585,8 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
       <div class="popup-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
             <h3 style="margin:0;">Manage &amp; Edit Templates</h3>
-            <button class="action-btn" style="background:#17a2b8; font-size:12px; padding:6px 12px; display:flex; align-items:center; gap:5px;" onclick="openNetworkSyncPopup()" title="Sync templates with GitHub Cloud or O:\ Network Drive">
-                <span>&#128257;</span> Sync Templates (Cloud/Local)
+            <button class="action-btn" id="sync-templates-btn" style="background:#17a2b8; font-size:12px; padding:6px 12px; display:flex; align-items:center; gap:5px;" onclick="openNetworkSyncPopup()" title="Sync templates with GitHub Cloud or O:\ Network Drive">
+                <span>&#128257;</span> Sync Templates (Cloud/Local)<span id="sync-templates-badge" class="sync-pending-pill"></span>
             </button>
         </div>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Edit note text, titles, prices, or categories for any template below:</p>
@@ -1508,7 +1638,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
     </div>
 
     <!-- TEMPLATE SYNC MODAL (GITHUB CLOUD & O:\ DRIVE) -->
-    <div class="popup" id="network-sync-popup" style="width:90%; max-width:480px;">
+    <div class="popup" id="network-sync-popup" style="width:92%; max-width:620px;">
       <div class="popup-inner" style="padding: 20px 24px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="margin:0; display:flex; align-items:center; gap:6px;">
@@ -1525,8 +1655,12 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
 
         <!-- GITHUB CLOUD SYNC SECTION -->
         <div id="sync-section-github" style="display:block;">
+          <div id="github-sync-status-banner" class="sync-status-banner">
+            <span>Ready to sync templates with GitHub Cloud.</span>
+          </div>
+
           <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
-            Synchronize your note templates across all computers using GitHub Cloud. Note edits are automatically downloaded on startup. Use the button below to upload your local edits.
+            Synchronize your note templates across all computers using GitHub Cloud. Safe startup sync applies non-conflicting cloud updates automatically (with automatic pre-sync backups) and holds diverging local edits for your review.
           </p>
 
           <div style="display:grid; grid-template-columns: 1fr; gap:8px; margin-bottom:14px; background:rgba(0,123,255,0.04); border:1px solid rgba(0,123,255,0.15); padding:12px; border-radius:8px;">
@@ -1546,7 +1680,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
 
           <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
             <button id="github-pull-btn" class="action-btn" style="background:#007BFF; padding:10px; font-size:12.5px; font-weight:bold; display:flex; align-items:center; justify-content:center; gap:6px;" onclick="syncPullWithGitHubCloud()">
-              <span>&#128229;</span> Download from Cloud
+              <span>&#128229;</span> Review &amp; Download Cloud
             </button>
             <button id="github-sync-btn" class="action-btn" style="background:#28a745; padding:10px; font-size:12.5px; font-weight:bold; display:flex; align-items:center; justify-content:center; gap:6px;" onclick="syncWithGitHubCloud()">
               <span>&#128228;</span> Upload &amp; Merge
@@ -1586,23 +1720,36 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
           </div>
         </div>
 
-        <!-- CONFLICT RESOLUTION GUARDRAIL AREA -->
-        <div id="network-conflict-area" style="display:none; background:rgba(255,193,7,0.12); border:1.5px solid #ffc107; border-radius:8px; padding:12px; margin-top:10px;">
-          <h4 style="margin:0 0 6px 0; color:#856404; font-size:12.5px; display:flex; align-items:center; gap:5px;">
-            <span>&#9888;&#65039;</span> Conflict Guardrail: Custom Local Edits Detected
+        <!-- UNIFIED CONFLICT & DIFF REVIEW GUARDRAIL AREA -->
+        <div id="network-conflict-area" style="display:none; background:rgba(255,193,7,0.12); border:1.5px solid #ffc107; border-radius:8px; padding:12px; margin-top:12px;">
+          <h4 id="network-conflict-title" style="margin:0 0 4px 0; color:#856404; font-size:13px; display:flex; align-items:center; gap:6px;">
+            <span>&#9888;&#65039;</span> Conflict Guardrail: Review Differences Before Applying
           </h4>
-          <p style="font-size:11px; color:#856404; margin-bottom:6px;">
-            The following templates have custom user modifications on this PC:
+          <p id="network-conflict-subtitle" style="font-size:11px; color:#856404; margin:0 0 8px 0; line-height:1.4;">
+            The following templates differ between this PC and the incoming source:
           </p>
-          <div id="network-conflict-list" style="max-height:90px; overflow-y:auto; font-size:11px; background:rgba(255,255,255,0.7); padding:6px 10px; border-radius:5px; margin-bottom:10px;"></div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-            <button class="action-btn" style="background:#6c757d; font-size:11px; padding:5px 8px;" onclick="cancelNetworkSync()">Cancel</button>
-            <button class="action-btn" style="background:#17a2b8; font-size:11px; padding:5px 8px;" onclick="applyNetworkSync(false)">Keep My Local Edits</button>
-            <button class="action-btn" style="background:#dc3545; font-size:11px; padding:5px 8px;" onclick="applyNetworkSync(true)">Overwrite All</button>
+          <div id="network-conflict-summary" style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;"></div>
+          <div id="network-conflict-list" style="max-height:240px; overflow-y:auto; font-size:11px; background:rgba(255,255,255,0.65); padding:8px; border-radius:6px; margin-bottom:10px;"></div>
+          <div id="network-conflict-actions" style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+            <button class="action-btn" style="background:#6c757d; font-size:11px; padding:6px 10px;" onclick="cancelNetworkSync()">Cancel</button>
+            <button class="action-btn" id="conflict-apply-selected-btn" style="background:#17a2b8; font-size:11px; padding:6px 10px;" onclick="applyNetworkSync('selected')">Apply Safe Merge (Keep Local Conflicts)</button>
+            <button class="action-btn" id="conflict-overwrite-all-btn" style="background:#dc3545; font-size:11px; padding:6px 10px;" onclick="applyNetworkSync('overwrite-remote')">Use Incoming for All</button>
           </div>
         </div>
 
-        <div style="display:flex; justify-content:flex-end; margin-top:10px;">
+        <!-- SAFETY SNAPSHOTS & 1-CLICK ROLLBACK -->
+        <div class="sync-snapshot-card" id="sync-snapshots-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong style="font-size:12px;">&#128737;&#65039; Safety Snapshots &amp; Rollback</strong>
+              <span style="display:block; font-size:10.5px; color:var(--muted);">Automatic backups are taken before any cloud sync or template reset.</span>
+            </div>
+            <button type="button" class="action-btn" style="background:#6f42c1; font-size:11px; padding:5px 10px;" onclick="createManualSyncSnapshot()">+ Backup Now</button>
+          </div>
+          <div id="sync-snapshots-list" style="max-height:145px; overflow-y:auto; margin-top:6px;"></div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; margin-top:12px;">
           <button class="action-btn" style="background:#6c757d; font-size:12px;" onclick="closeNetworkSyncPopup()">Close</button>
         </div>
       </div>
@@ -6612,84 +6759,506 @@ const PERMANENT_TEMPLATES = [
         loadAllNotes();
         renderArchives();
         updateDisplay();
+        try { updateSyncStatusIndicators(); } catch(e){}
         autoSyncFromGitHubCloud();
     }
 
-    function mergeTemplateObjects(localNotes, remoteNotes) {
-        let merged = { ...localNotes };
+    const SYNC_SNAPSHOTS_KEY = 'audubon_sync_snapshots';
+    const SYNC_BASELINE_KEY = 'audubon_sync_baseline';
+    const SYNC_STATUS_KEY = 'audubon_sync_status';
+    const PENDING_CONFLICTS_KEY = 'audubon_pending_cloud_conflicts';
+    const OBSOLETE_DUPLICATE_TEMPLATE_IDS = [
+        'custom-1785437208449',
+        'custom-1786047844569',
+        'custom-1786401952325',
+        'custom-1787000660292',
+        'custom-1787094050566',
+        'custom-1787583412902',
+        'custom-1787665453088',
+        'forms-orthotics',
+        'diabetic-shoe-del',
+        'toe-filler-delivery',
+        'diabetic-shoe-toe-filler-eval'
+    ];
+
+    function escapeSyncHtml(str) {
+        return String(str === undefined || str === null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function fastHashStr(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+            h ^= str.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0).toString(16) + '_' + str.length;
+    }
+
+    function getTemplateFingerprint(note) {
+        if (!note || typeof note !== 'object') return 'none';
+        const lcodes = normalizeLcodes({ lcodes: Array.isArray(note.lcodes) ? [...note.lcodes] : note.lcodes, lcode: note.lcode }).lcodes.slice().sort();
+        const canonical = JSON.stringify({
+            title: String(note.title || '').trim(),
+            price: Number(note.price || 0).toFixed(2),
+            category: String(note.category || ''),
+            lcodes,
+            text: String(note.text || '').replace(/\r\n/g, '\n')
+        });
+        return fastHashStr(canonical);
+    }
+
+    function sanitizeNotesForCloud(notesObj) {
+        const clean = {};
+        if (!notesObj || typeof notesObj !== 'object') return clean;
+        Object.keys(notesObj).forEach(id => {
+            if (OBSOLETE_DUPLICATE_TEMPLATE_IDS.includes(id)) return;
+            const n = notesObj[id];
+            if (!n || typeof n !== 'object') return;
+            const copy = { ...n };
+            delete copy.localDirty;
+            delete copy.localEditedAt;
+            clean[id] = copy;
+        });
+        return clean;
+    }
+
+    function clearLocalDirtyFlags(notesObj, keys = null) {
+        if (!notesObj || typeof notesObj !== 'object') return false;
+        let changed = false;
+        const targetKeys = Array.isArray(keys) ? keys : Object.keys(notesObj);
+        targetKeys.forEach(k => {
+            const n = notesObj[k];
+            if (n && (n.localDirty || n.localEditedAt)) {
+                delete n.localDirty;
+                delete n.localEditedAt;
+                changed = true;
+            }
+        });
+        return changed;
+    }
+
+    function loadSyncBaseline() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(SYNC_BASELINE_KEY) || '{}');
+            return (raw && typeof raw === 'object') ? raw : {};
+        } catch(e) { return {}; }
+    }
+
+    function saveSyncBaseline(baseline) {
+        try { localStorage.setItem(SYNC_BASELINE_KEY, JSON.stringify(baseline || {})); } catch(e){}
+    }
+
+    function updateBaselineFromNotes(notesObj, keys = null) {
+        const baseline = loadSyncBaseline();
+        if (!notesObj || typeof notesObj !== 'object') return baseline;
+        const targetKeys = Array.isArray(keys) ? keys : Object.keys(notesObj);
+        targetKeys.forEach(k => {
+            if (notesObj[k] && typeof notesObj[k] === 'object') {
+                baseline[k] = getTemplateFingerprint(notesObj[k]);
+            }
+        });
+        saveSyncBaseline(baseline);
+        return baseline;
+    }
+
+    function getSyncSnapshots() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(SYNC_SNAPSHOTS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch(e) { return []; }
+    }
+
+    function saveSyncSnapshots(snaps) {
+        let trimmed = Array.isArray(snaps) ? snaps.slice(0, 8) : [];
+        while (trimmed.length > 0) {
+            try {
+                localStorage.setItem(SYNC_SNAPSHOTS_KEY, JSON.stringify(trimmed));
+                return true;
+            } catch(e) {
+                trimmed.pop();
+            }
+        }
+        try { localStorage.setItem(SYNC_SNAPSHOTS_KEY, '[]'); } catch(e){}
+        return false;
+    }
+
+    function createSyncSnapshot(reason = 'Pre-Sync Backup', changedCount = 0, explicitNotes = null, force = false) {
+        try {
+            const notes = explicitNotes && typeof explicitNotes === 'object'
+                ? JSON.parse(JSON.stringify(explicitNotes))
+                : JSON.parse(localStorage.getItem('customNotes') || '{}');
+            let deletedIds = [];
+            try { deletedIds = JSON.parse(localStorage.getItem('deletedTemplateIds') || '[]'); } catch(e){}
+            if (!Array.isArray(deletedIds)) deletedIds = [];
+
+            const stateHash = fastHashStr(JSON.stringify(notes) + '|' + JSON.stringify(deletedIds));
+            const existing = getSyncSnapshots();
+            if (!force && existing.length > 0 && existing[0].stateHash === stateHash) {
+                return existing[0];
+            }
+
+            const baseline = loadSyncBaseline();
+            const snap = {
+                id: 'snap-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                createdAt: Date.now(),
+                reason: String(reason || 'Backup'),
+                templateCount: Object.keys(notes || {}).length,
+                changedCount: Number(changedCount || 0),
+                stateHash,
+                customNotes: notes,
+                deletedTemplateIds: deletedIds,
+                baseline
+            };
+            existing.unshift(snap);
+            saveSyncSnapshots(existing.slice(0, 8));
+            return snap;
+        } catch(e) {
+            console.warn('Snapshot creation skipped:', e);
+            return null;
+        }
+    }
+
+    function createManualSyncSnapshot() {
+        const snap = createSyncSnapshot('Manual Backup', 0, null, true);
+        renderSyncSnapshotsList();
+        if (snap) {
+            updateSyncStatusIndicators();
+            alert(`Safety snapshot saved (${snap.templateCount} templates at ${formatSyncTimestamp(snap.createdAt)}).`);
+        }
+    }
+
+    function restoreSyncSnapshot(snapshotId) {
+        const snaps = getSyncSnapshots();
+        const target = snaps.find(s => s.id === snapshotId);
+        if (!target || !target.customNotes) {
+            alert('Snapshot not found or empty.');
+            return;
+        }
+        const whenStr = formatSyncTimestamp(target.createdAt);
+        if (!confirm(`Restore templates back to "${target.reason}" (${whenStr})?\n\nA backup of your current state will be saved automatically first.`)) {
+            return;
+        }
+        createSyncSnapshot('Auto before Rollback', 0, null, true);
+        try {
+            localStorage.setItem('customNotes', JSON.stringify(target.customNotes));
+            if (Array.isArray(target.deletedTemplateIds) && target.deletedTemplateIds.length > 0) {
+                localStorage.setItem('deletedTemplateIds', JSON.stringify(target.deletedTemplateIds));
+            } else {
+                localStorage.removeItem('deletedTemplateIds');
+            }
+            if (target.baseline && typeof target.baseline === 'object') {
+                saveSyncBaseline(target.baseline);
+            }
+        } catch(e) {
+            alert('Failed to restore snapshot: ' + e.message);
+            return;
+        }
+        if (window.initializeTemplateNotes) initializeTemplateNotes();
+        if (window.loadAllNotes) loadAllNotes();
+        if (window.updateDisplay) updateDisplay();
+        renderSyncSnapshotsList();
+        renderGitHubSyncBanner();
+        updateSyncStatusIndicators();
+        alert(`Restored ${target.templateCount} templates from ${whenStr}.`);
+    }
+
+    function getPendingCloudConflicts() {
+        try {
+            const arr = JSON.parse(localStorage.getItem(PENDING_CONFLICTS_KEY) || '[]');
+            return Array.isArray(arr) ? arr : [];
+        } catch(e) { return []; }
+    }
+
+    function savePendingCloudConflicts(list) {
+        try {
+            localStorage.setItem(PENDING_CONFLICTS_KEY, JSON.stringify(Array.isArray(list) ? list : []));
+        } catch(e){}
+    }
+
+    function getSyncStatusInfo() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(SYNC_STATUS_KEY) || '{}');
+            return (raw && typeof raw === 'object') ? raw : {};
+        } catch(e) { return {}; }
+    }
+
+    function saveSyncStatusInfo(info) {
+        try {
+            localStorage.setItem(SYNC_STATUS_KEY, JSON.stringify({ ...getSyncStatusInfo(), ...(info || {}) }));
+        } catch(e){}
+    }
+
+    function formatSyncTimestamp(ts) {
+        if (!ts || isNaN(ts)) return 'No timestamp';
+        const d = new Date(Number(ts));
+        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) + ' ' +
+               d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function describeTemplateFlags(note, perm = null) {
+        if (!note || typeof note !== 'object') return ['Missing'];
+        const flags = [];
+        if (note.localDirty) flags.push('Unsynced Local Edit');
+        if (note.userCustomizedText) flags.push('Custom Text');
+        if (note.userCustomizedPrice) flags.push('Custom Price');
+        if (!flags.length && note.isCustomEdited) flags.push('Custom Flag');
+        if (!flags.length) flags.push(perm ? 'Built-in Default' : 'Custom Template');
+        return flags;
+    }
+
+    function computeTextDiffSnippet(localText, remoteText) {
+        const a = String(localText || '').replace(/\r\n/g, '\n');
+        const b = String(remoteText || '').replace(/\r\n/g, '\n');
+        if (a === b) return { sameText: true, localExcerpt: '(Text identical)', remoteExcerpt: '(Text identical)' };
+        const aLines = a.split('\n');
+        const bLines = b.split('\n');
+        let start = 0;
+        while (start < aLines.length && start < bLines.length && aLines[start] === bLines[start]) {
+            start++;
+        }
+        const prefix = start > 0 ? '... ' : '';
+        const localSlice = aLines.slice(start, start + 5).join('\n').slice(0, 260);
+        const remoteSlice = bLines.slice(start, start + 5).join('\n').slice(0, 260);
+        return {
+            sameText: false,
+            localExcerpt: prefix + (localSlice || '(Removed/empty)'),
+            remoteExcerpt: prefix + (remoteSlice || '(Removed/empty)')
+        };
+    }
+
+    function cleanLegacyDeliveryStrings(text) {
+        if (!text || typeof text !== 'string') return text;
+        return text
+            .replace(/medial\/lateral malleoli/gi, 'medial and lateral malleoli')
+            .replace(/medial\/lateral supramalleolar stabilization/gi, 'medial and lateral supramalleolar stabilization')
+            .replace(/medial\/lateral longitudinal arch/gi, 'medial and lateral longitudinal arch')
+            .replace(/\{Break-In:\s*verbal and written gradual break-in schedule \(starting 1-2 hours\/day and increasing gradually\)\}/g, 'verbal and written gradual break-in schedule (starting 1-2 hours per day and increasing gradually)')
+            .replace(/\{Skin Redness:\s*any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up\}/g, 'any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up');
+    }
+
+    function analyzeTemplateSync(localNotes = {}, remoteNotes = {}) {
+        const baseline = loadSyncBaseline();
+        const permMap = {};
+        if (Array.isArray(PERMANENT_TEMPLATES)) {
+            PERMANENT_TEMPLATES.forEach(p => { if (p && p.id) permMap[p.id] = p; });
+        }
+
+        let mergedSafe = { ...localNotes };
+        const items = [];
+        const conflicts = [];
+        const safeUpdates = [];
         let updated = false;
 
-        const obsoleteDuplicateIds = [
-            'custom-1785437208449',
-            'custom-1786047844569',
-            'custom-1786401952325',
-            'custom-1787000660292',
-            'custom-1787094050566',
-            'custom-1787583412902',
-            'custom-1787665453088',
-            'forms-orthotics',
-            'diabetic-shoe-del',
-            'toe-filler-delivery',
-            'diabetic-shoe-toe-filler-eval'
-        ];
-
-        obsoleteDuplicateIds.forEach(k => {
-            if (merged[k]) {
-                delete merged[k];
+        OBSOLETE_DUPLICATE_TEMPLATE_IDS.forEach(k => {
+            if (mergedSafe[k]) {
+                delete mergedSafe[k];
                 updated = true;
             }
         });
 
-        for (let key in remoteNotes) {
-            if (obsoleteDuplicateIds.includes(key)) continue;
-            const r = remoteNotes[key];
-            if (!r || typeof r !== 'object') continue;
-            const l = localNotes[key];
-            const perm = PERMANENT_TEMPLATES.find(p => p.id === key);
+        Object.keys(remoteNotes || {}).forEach(key => {
+            if (OBSOLETE_DUPLICATE_TEMPLATE_IDS.includes(key)) return;
+            const rawR = remoteNotes[key];
+            if (!rawR || typeof rawR !== 'object') return;
+            const r = { ...rawR };
+            if ((key === 'smo-delivery' || key === 'afo-arizona-del') && r.text) {
+                r.text = cleanLegacyDeliveryStrings(r.text);
+            }
 
-            // Skip unedited built-in templates from cloud if PERMANENT_TEMPLATES has master text
-            if (perm && !(r.userCustomizedText || r.userCustomizedPrice || r.isCustomEdited)) {
-                continue;
+            const l = localNotes[key];
+            const perm = permMap[key] || null;
+            const rIsCustom = !!(r.userCustomizedText || r.userCustomizedPrice || r.isCustomEdited);
+            const rTime = r.lastUpdated || r.timestamp || 0;
+
+            if (perm && !rIsCustom) {
+                return;
             }
 
             if (!l) {
-                merged[key] = r;
+                mergedSafe[key] = r;
                 updated = true;
-            } else {
-                const rTime = r.lastUpdated || r.timestamp || 0;
-                const lTime = l.lastUpdated || l.timestamp || 0;
-                const rIsCustom = !!(r.userCustomizedText || r.userCustomizedPrice || r.isCustomEdited);
-                const lIsCustom = !!(l.userCustomizedText || l.userCustomizedPrice || l.isCustomEdited);
-
-                if (rIsCustom && !lIsCustom) {
-                    merged[key] = r;
-                    updated = true;
-                } else if (rIsCustom && lIsCustom) {
-                    if (rTime > lTime) {
-                        merged[key] = r;
-                        updated = true;
-                    }
-                } else if (rTime > lTime && rTime > 0) {
-                    merged[key] = r;
-                    updated = true;
-                }
+                const entry = {
+                    id: key,
+                    title: r.title || key,
+                    kind: 'added',
+                    actionLabel: 'New from Cloud',
+                    reason: 'Template exists remotely but is not on this PC yet.',
+                    defaultChoice: 'cloud',
+                    localNote: null,
+                    remoteNote: r
+                };
+                items.push(entry);
+                safeUpdates.push(entry);
+                return;
             }
-        }
+
+            const lFp = getTemplateFingerprint(l);
+            const rFp = getTemplateFingerprint(r);
+            if (lFp === rFp) {
+                return;
+            }
+
+            const lTime = l.lastUpdated || l.timestamp || 0;
+            const lIsCustom = !!(l.userCustomizedText || l.userCustomizedPrice || l.isCustomEdited);
+            const permTime = perm ? (perm.lastUpdated || perm.timestamp || 0) : 0;
+            const permFp = perm ? getTemplateFingerprint(perm) : null;
+            const baseFp = baseline[key] || null;
+
+            const localMatchesBuiltInUpgrade = !!(perm && permFp && lFp === permFp && permTime > rTime && !l.localDirty);
+            const localDiverged = !!(l.localDirty || (baseFp && lFp !== baseFp));
+            const remoteDiverged = baseFp ? (rFp !== baseFp) : (rTime > lTime);
+
+            if (localMatchesBuiltInUpgrade) {
+                const entry = {
+                    id: key,
+                    title: l.title || r.title || key,
+                    kind: 'builtin-newer',
+                    actionLabel: 'Built-in Upgrade Newer',
+                    reason: `App built-in upgrade (${formatSyncTimestamp(permTime)}) is newer than cloud version (${formatSyncTimestamp(rTime)}). Protected locally.`,
+                    defaultChoice: 'local',
+                    localNote: l,
+                    remoteNote: r
+                };
+                items.push(entry);
+                conflicts.push(entry);
+                return;
+            }
+
+            if (localDiverged && remoteDiverged) {
+                const entry = {
+                    id: key,
+                    title: l.title || r.title || key,
+                    kind: 'conflict',
+                    actionLabel: '2-Way Conflict',
+                    reason: 'Edited locally and differs from remote version.',
+                    defaultChoice: 'local',
+                    localNote: l,
+                    remoteNote: r
+                };
+                items.push(entry);
+                conflicts.push(entry);
+                return;
+            }
+
+            if (rIsCustom && !lIsCustom && !localDiverged) {
+                mergedSafe[key] = r;
+                updated = true;
+                const entry = {
+                    id: key,
+                    title: r.title || l.title || key,
+                    kind: 'cloud-update',
+                    actionLabel: 'Cloud Custom Update',
+                    reason: 'Remote customized template supersedes unedited default.',
+                    defaultChoice: 'cloud',
+                    localNote: l,
+                    remoteNote: r
+                };
+                items.push(entry);
+                safeUpdates.push(entry);
+                return;
+            }
+
+            if (rTime > lTime && !localDiverged && (rIsCustom || !lIsCustom)) {
+                mergedSafe[key] = r;
+                updated = true;
+                const entry = {
+                    id: key,
+                    title: r.title || l.title || key,
+                    kind: 'cloud-update',
+                    actionLabel: 'Cloud Newer',
+                    reason: `Remote edit (${formatSyncTimestamp(rTime)}) is newer than local (${formatSyncTimestamp(lTime)}).`,
+                    defaultChoice: 'cloud',
+                    localNote: l,
+                    remoteNote: r
+                };
+                items.push(entry);
+                safeUpdates.push(entry);
+                return;
+            }
+
+            if (lIsCustom || l.localDirty || lTime >= rTime) {
+                const entry = {
+                    id: key,
+                    title: l.title || r.title || key,
+                    kind: 'local-newer',
+                    actionLabel: l.localDirty ? 'Local Unsynced Edit' : 'Local Newer / Differs',
+                    reason: lTime > rTime
+                        ? `Local edit (${formatSyncTimestamp(lTime)}) is newer than cloud (${formatSyncTimestamp(rTime)}).`
+                        : (l.localDirty ? 'Edited locally on this PC (not yet pushed to Cloud).' : 'Same timestamp but contents differ between local and cloud.'),
+                    defaultChoice: 'local',
+                    localNote: l,
+                    remoteNote: r
+                };
+                items.push(entry);
+                if (lTime === rTime && !l.localDirty) {
+                    entry.autoSkipStartup = true;
+                }
+                conflicts.push(entry);
+                return;
+            }
+        });
+
         ['smo-delivery', 'afo-arizona-del'].forEach(k => {
-            if (merged[k] && merged[k].text) {
-                const cleaned = merged[k].text
-                    .replace(/medial\/lateral malleoli/gi, 'medial and lateral malleoli')
-                    .replace(/medial\/lateral supramalleolar stabilization/gi, 'medial and lateral supramalleolar stabilization')
-                    .replace(/medial\/lateral longitudinal arch/gi, 'medial and lateral longitudinal arch')
-                    .replace(/\{Break-In:\s*verbal and written gradual break-in schedule \(starting 1-2 hours\/day and increasing gradually\)\}/g, 'verbal and written gradual break-in schedule (starting 1-2 hours per day and increasing gradually)')
-                    .replace(/\{Skin Redness:\s*any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up\}/g, 'any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up');
-                if (cleaned !== merged[k].text) {
-                    merged[k].text = cleaned;
+            if (mergedSafe[k] && mergedSafe[k].text) {
+                const cleaned = cleanLegacyDeliveryStrings(mergedSafe[k].text);
+                if (cleaned !== mergedSafe[k].text) {
+                    mergedSafe[k] = { ...mergedSafe[k], text: cleaned };
                     updated = true;
                 }
             }
         });
-        return { merged, updated };
+
+        return {
+            merged: mergedSafe,
+            updated,
+            items,
+            conflicts,
+            safeUpdates
+        };
+    }
+
+    function mergeTemplateObjects(localNotes, remoteNotes) {
+        const analysis = analyzeTemplateSync(localNotes, remoteNotes);
+        return {
+            merged: analysis.merged,
+            updated: analysis.updated,
+            conflicts: analysis.conflicts,
+            items: analysis.items
+        };
+    }
+
+    function updateSyncStatusIndicators() {
+        try {
+            const pending = getPendingCloudConflicts();
+            let customNotes = {};
+            try { customNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
+            const dirtyCount = Object.values(customNotes).filter(n => n && n.localDirty).length;
+
+            const manageBadge = document.getElementById('manage-templates-badge');
+            const syncBadge = document.getElementById('sync-templates-badge');
+            [manageBadge, syncBadge].forEach(el => {
+                if (!el) return;
+                if (pending.length > 0) {
+                    el.style.display = 'inline-flex';
+                    el.style.background = '#ffc107';
+                    el.style.color = '#212529';
+                    el.textContent = `!${pending.length} Conflict${pending.length > 1 ? 's' : ''}`;
+                } else if (dirtyCount > 0) {
+                    el.style.display = 'inline-flex';
+                    el.style.background = '#17a2b8';
+                    el.style.color = '#fff';
+                    el.textContent = `${dirtyCount} Unsynced`;
+                } else {
+                    el.style.display = 'none';
+                    el.textContent = '';
+                }
+            });
+        } catch(e){}
     }
 
     async function autoSyncFromGitHubCloud() {
@@ -6706,7 +7275,11 @@ const PERMANENT_TEMPLATES = [
 
         try {
             const res = await fetch(url);
-            if (!res.ok) return;
+            if (!res.ok) {
+                saveSyncStatusInfo({ lastSyncAt: Date.now(), lastMode: 'startup', state: 'offline', message: `Startup cloud check returned HTTP ${res.status}.` });
+                updateSyncStatusIndicators();
+                return;
+            }
             const cloudNotes = await res.json();
             if (cloudNotes && typeof cloudNotes === 'object') {
                 let localNotes = {};
@@ -6714,17 +7287,84 @@ const PERMANENT_TEMPLATES = [
                     localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}');
                 } catch(e){}
 
-                const { merged, updated } = mergeTemplateObjects(localNotes, cloudNotes);
+                const analysis = analyzeTemplateSync(localNotes, cloudNotes);
+                const realStartupConflicts = analysis.conflicts.filter(c => c.kind === 'conflict' || (c.kind === 'local-newer' && !c.autoSkipStartup && c.localNote && c.localNote.localDirty));
 
-                if (updated) {
-                    localStorage.setItem('customNotes', JSON.stringify(merged));
+                if (analysis.updated) {
+                    createSyncSnapshot('Auto before Startup Cloud Sync', analysis.safeUpdates.length, localNotes);
+                    localStorage.setItem('customNotes', JSON.stringify(analysis.merged));
+                }
+
+                // Update baseline for keys that cleanly match cloud now
+                const baselineUpdates = {};
+                Object.keys(analysis.merged).forEach(k => {
+                    const mNote = analysis.merged[k];
+                    const cNote = cloudNotes[k];
+                    if (mNote && cNote && getTemplateFingerprint(mNote) === getTemplateFingerprint(cNote)) {
+                        baselineUpdates[k] = getTemplateFingerprint(mNote);
+                        if (mNote.localDirty) {
+                            delete mNote.localDirty;
+                            delete mNote.localEditedAt;
+                        }
+                    }
+                });
+                if (Object.keys(baselineUpdates).length > 0) {
+                    const prevBase = loadSyncBaseline();
+                    saveSyncBaseline({ ...prevBase, ...baselineUpdates });
+                    if (analysis.updated) {
+                        localStorage.setItem('customNotes', JSON.stringify(analysis.merged));
+                    }
+                }
+
+                savePendingCloudConflicts(realStartupConflicts.map(c => ({
+                    id: c.id,
+                    title: c.title,
+                    kind: c.kind,
+                    actionLabel: c.actionLabel,
+                    reason: c.reason,
+                    defaultChoice: 'local',
+                    localNote: c.localNote,
+                    remoteNote: c.remoteNote,
+                    detectedAt: Date.now()
+                })));
+
+                if (realStartupConflicts.length > 0) {
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'startup',
+                        state: 'conflict',
+                        updatedCount: analysis.safeUpdates.length,
+                        message: `Startup check held ${realStartupConflicts.length} conflicting template(s) locally so your edits were not overwritten.${analysis.safeUpdates.length ? ` Safely applied ${analysis.safeUpdates.length} update(s).` : ''}`
+                    });
+                } else if (analysis.updated) {
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'startup',
+                        state: 'updated',
+                        updatedCount: analysis.safeUpdates.length,
+                        message: `Startup sync safely merged ${analysis.safeUpdates.length} template update(s) from GitHub Cloud.`
+                    });
+                } else {
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'startup',
+                        state: 'ok',
+                        updatedCount: 0,
+                        message: 'All templates match GitHub Cloud.'
+                    });
+                }
+
+                if (analysis.updated) {
                     if (window.initializeTemplateNotes) initializeTemplateNotes();
                     if (window.loadAllNotes) loadAllNotes();
                     if (window.updateDisplay) updateDisplay();
-                    console.log("GitHub Cloud Sync: Auto-merged remote custom templates successfully.");
+                    console.log("GitHub Cloud Sync: Safely merged remote custom templates with automatic snapshot.");
                 }
+                updateSyncStatusIndicators();
             }
         } catch(err) {
+            saveSyncStatusInfo({ lastSyncAt: Date.now(), lastMode: 'startup', state: 'offline', message: 'Startup cloud sync offline or unreachable.' });
+            updateSyncStatusIndicators();
             console.log("GitHub Cloud Sync: Auto-pull offline or not configured.", err);
         }
     }
@@ -6733,7 +7373,10 @@ const PERMANENT_TEMPLATES = [
         const owner = localStorage.getItem('github_owner') || 'Mobstaj';
         let repo = localStorage.getItem('github_repo') || 'audubonwalk';
         const token = localStorage.getItem('github_pat') || '';
-        if (!owner || !repo || !token) return;
+        if (!owner || !repo || !token) {
+            updateSyncStatusIndicators();
+            return;
+        }
 
         try {
             const url = `https://api.github.com/repos/${owner}/${repo}/contents/custom_templates.json`;
@@ -6745,17 +7388,54 @@ const PERMANENT_TEMPLATES = [
                 "User-Agent": "Audubon-Walk-Sync"
             };
 
+            let localNotes = {};
+            try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
+
             let sha = null;
+            let payloadNotes = { ...localNotes };
             const res = await fetch(url, { headers });
             if (res.ok) {
                 const data = await res.json();
                 sha = data.sha;
+                if (data.content) {
+                    const remoteText = decodeURIComponent(escape(atob(data.content.replace(/\s/g, ''))));
+                    const remoteNotes = JSON.parse(remoteText);
+                    if (remoteNotes && typeof remoteNotes === 'object') {
+                        const analysis = analyzeTemplateSync(localNotes, remoteNotes);
+                        const blockingConflicts = analysis.conflicts.filter(c => c.kind === 'conflict');
+                        if (blockingConflicts.length > 0) {
+                            savePendingCloudConflicts(blockingConflicts.map(c => ({
+                                id: c.id,
+                                title: c.title,
+                                kind: c.kind,
+                                actionLabel: c.actionLabel,
+                                reason: c.reason,
+                                defaultChoice: 'local',
+                                localNote: c.localNote,
+                                remoteNote: c.remoteNote,
+                                detectedAt: Date.now()
+                            })));
+                            saveSyncStatusInfo({
+                                lastSyncAt: Date.now(),
+                                lastMode: 'auto-push',
+                                state: 'conflict',
+                                updatedCount: 0,
+                                message: `Auto-push paused: ${blockingConflicts.length} template conflict(s) detected against GitHub Cloud. Open Sync Manager to review.`
+                            });
+                            updateSyncStatusIndicators();
+                            console.warn("GitHub Auto-Push paused due to remote conflict.");
+                            return;
+                        }
+                        if (analysis.updated) {
+                            createSyncSnapshot('Auto before Safe Auto-Push Merge', analysis.safeUpdates.length, localNotes);
+                        }
+                        payloadNotes = analysis.merged;
+                    }
+                }
             }
 
-            let localNotes = {};
-            try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
-
-            const fileContent = JSON.stringify(localNotes, null, 2);
+            const cleanPayload = sanitizeNotesForCloud(payloadNotes);
+            const fileContent = JSON.stringify(cleanPayload, null, 2);
             const base64Content = btoa(unescape(encodeURIComponent(fileContent)));
 
             const putBody = {
@@ -6764,13 +7444,28 @@ const PERMANENT_TEMPLATES = [
             };
             if (sha) putBody.sha = sha;
 
-            await fetch(url, {
+            const putRes = await fetch(url, {
                 method: 'PUT',
                 headers,
                 body: JSON.stringify(putBody)
             });
-            console.log("GitHub Auto-Push: Successfully synced custom templates to GitHub Cloud.");
+            if (putRes.ok) {
+                clearLocalDirtyFlags(payloadNotes);
+                localStorage.setItem('customNotes', JSON.stringify(payloadNotes));
+                updateBaselineFromNotes(cleanPayload);
+                savePendingCloudConflicts([]);
+                saveSyncStatusInfo({
+                    lastSyncAt: Date.now(),
+                    lastMode: 'auto-push',
+                    state: 'ok',
+                    updatedCount: 0,
+                    message: 'Local edits safely pushed to GitHub Cloud.'
+                });
+                updateSyncStatusIndicators();
+                console.log("GitHub Auto-Push: Successfully synced custom templates to GitHub Cloud.");
+            }
         } catch(err) {
+            updateSyncStatusIndicators();
             console.log("GitHub Auto-Push skipped or offline:", err);
         }
     }
@@ -6810,7 +7505,8 @@ const PERMANENT_TEMPLATES = [
     }
 
     function restoreMasterTemplates() {
-        if (!confirm('This will restore all built-in base templates (including any deleted ones) to their default Medicare LCD versions. Custom templates you created will be preserved. Proceed?')) return;
+        if (!confirm('This will restore all built-in base templates (including any deleted ones) to their default Medicare LCD versions. Custom templates you created will be preserved.\n\nA safety snapshot will be saved automatically first. Proceed?')) return;
+        createSyncSnapshot('Before Restore Base LCD Templates', 0);
         try { localStorage.removeItem('deletedTemplateIds'); } catch(e){}
         let customNotes = {};
         try { customNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
@@ -8267,6 +8963,7 @@ const PERMANENT_TEMPLATES = [
     }
 
     let pendingNetworkImportData = null;
+    let pendingSyncReview = null;
 
     function saveNetworkFolderPath(path) {
         try {
@@ -8279,6 +8976,78 @@ const PERMANENT_TEMPLATES = [
         } catch(e){}
     }
 
+    function renderGitHubSyncBanner() {
+        const banner = document.getElementById('github-sync-status-banner');
+        if (!banner) return;
+        const status = getSyncStatusInfo();
+        const pending = getPendingCloudConflicts();
+        let customNotes = {};
+        try { customNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
+        const dirtyCount = Object.values(customNotes).filter(n => n && n.localDirty).length;
+
+        banner.className = 'sync-status-banner';
+        const timePart = status.lastSyncAt ? `Last check: ${formatSyncTimestamp(status.lastSyncAt)}. ` : '';
+
+        if (pending.length > 0) {
+            banner.classList.add('is-conflict');
+            banner.innerHTML = `
+                <div style="flex:1; min-width:200px;">
+                    <strong>&#9888;&#65039; ${pending.length} Sync Conflict${pending.length > 1 ? 's' : ''} Held Safely:</strong>
+                    <span>${escapeSyncHtml(status.message || 'Local edits differ from GitHub Cloud and were protected from overwrite.')}</span>
+                </div>
+                <button type="button" class="action-btn" style="background:#ffc107; color:#212529; font-size:11px; padding:5px 10px; font-weight:bold;" onclick="reviewPendingCloudConflicts()">Review Conflicts</button>
+            `;
+        } else if (dirtyCount > 0) {
+            banner.classList.add('is-warn');
+            banner.innerHTML = `
+                <div style="flex:1;">
+                    <strong>&#128221; ${dirtyCount} Unsynced Local Edit${dirtyCount > 1 ? 's' : ''}</strong>
+                    <span>(${timePart}Click <em>Upload &amp; Merge</em> to sync local edits cleanly to GitHub Cloud.)</span>
+                </div>
+            `;
+        } else if (status.state === 'updated' || status.state === 'ok') {
+            banner.classList.add('is-ok');
+            banner.innerHTML = `
+                <div style="flex:1;">
+                    <strong>&#9989; Cloud Sync Healthy:</strong>
+                    <span>${escapeSyncHtml(status.message || 'Up to date with GitHub Cloud.')} ${timePart ? `<span style="opacity:0.8;">(${timePart.trim()})</span>` : ''}</span>
+                </div>
+            `;
+        } else if (status.state === 'offline') {
+            banner.innerHTML = `
+                <div style="flex:1;">
+                    <strong>&#9729;&#65039; Offline / Local Mode:</strong>
+                    <span>${escapeSyncHtml(status.message || 'Could not reach GitHub during startup.')} ${timePart ? `<span style="opacity:0.8;">(${timePart.trim()})</span>` : ''}</span>
+                </div>
+            `;
+        } else {
+            banner.innerHTML = `<span>Ready to sync safely with GitHub Cloud. Pre-sync backups are automatic.</span>`;
+        }
+    }
+
+    function renderSyncSnapshotsList() {
+        const list = document.getElementById('sync-snapshots-list');
+        if (!list) return;
+        const snaps = getSyncSnapshots();
+        if (!snaps.length) {
+            list.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px 0;">No safety snapshots captured yet. One will be saved automatically before any cloud sync or reset.</div>`;
+            return;
+        }
+        list.innerHTML = snaps.map(s => {
+            const safeId = escapeSyncHtml(s.id);
+            const changeBadge = s.changedCount > 0 ? ` • ${s.changedCount} changed` : '';
+            return `
+                <div class="sync-snapshot-row">
+                    <div style="overflow:hidden; text-overflow:ellipsis;">
+                        <strong>${escapeSyncHtml(s.reason)}</strong>
+                        <span style="display:block; font-size:10px; color:var(--muted);">${formatSyncTimestamp(s.createdAt)} • ${s.templateCount || 0} templates${changeBadge}</span>
+                    </div>
+                    <button type="button" class="action-btn" style="background:#007BFF; font-size:10.5px; padding:4px 9px; flex-shrink:0;" onclick="restoreSyncSnapshot('${safeId}')">Restore</button>
+                </div>
+            `;
+        }).join('');
+    }
+
     function openNetworkSyncPopup() {
         const folderInput = document.getElementById('network-folder-input');
         const savedPath = localStorage.getItem('networkFolderPath') || 'O:\\Audubon\\';
@@ -8286,6 +9055,8 @@ const PERMANENT_TEMPLATES = [
             folderInput.value = savedPath;
             saveNetworkFolderPath(savedPath);
         }
+        pendingSyncReview = null;
+        pendingNetworkImportData = null;
         const conflictArea = document.getElementById('network-conflict-area');
         if (conflictArea) conflictArea.style.display = 'none';
 
@@ -8309,7 +9080,15 @@ const PERMANENT_TEMPLATES = [
         if (repoInput) repoInput.value = savedRepo;
         if (tokenInput) tokenInput.value = localStorage.getItem('github_pat') || '';
 
+        renderGitHubSyncBanner();
+        renderSyncSnapshotsList();
+        updateSyncStatusIndicators();
         openPopup('network-sync-popup');
+
+        const pending = getPendingCloudConflicts();
+        if (pending.length > 0) {
+            reviewPendingCloudConflicts();
+        }
     }
 
     function closeNetworkSyncPopup() {
@@ -8339,6 +9118,157 @@ const PERMANENT_TEMPLATES = [
         }
     }
 
+    function reviewPendingCloudConflicts() {
+        const pending = getPendingCloudConflicts();
+        if (!pending.length) {
+            renderGitHubSyncBanner();
+            return;
+        }
+        let localNotes = {};
+        try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
+        const items = pending.map(p => ({
+            ...p,
+            localNote: localNotes[p.id] || p.localNote
+        }));
+        renderSyncReviewArea({
+            mode: 'github-pending',
+            title: 'Startup Cloud Conflict Review',
+            subtitle: 'Startup auto-sync preserved your local edits for these templates because they differ from GitHub Cloud. Choose which version to keep:',
+            items
+        });
+    }
+
+    function renderSyncReviewArea(review) {
+        pendingSyncReview = review;
+        const area = document.getElementById('network-conflict-area');
+        const titleEl = document.getElementById('network-conflict-title');
+        const subEl = document.getElementById('network-conflict-subtitle');
+        const sumEl = document.getElementById('network-conflict-summary');
+        const listEl = document.getElementById('network-conflict-list');
+        const applyBtn = document.getElementById('conflict-apply-selected-btn');
+        const overwriteBtn = document.getElementById('conflict-overwrite-all-btn');
+        if (!area || !listEl) return;
+
+        if (titleEl) {
+            titleEl.innerHTML = `<span>&#9888;&#65039;</span> ${escapeSyncHtml(review.title || 'Sync Guardrail: Review Differences')}`;
+        }
+        if (subEl) {
+            subEl.textContent = review.subtitle || 'Review differences before applying changes. An automatic safety snapshot will be saved first.';
+        }
+
+        const items = review.items || [];
+        const counts = { conflict: 0, cloud: 0, added: 0 };
+        items.forEach(it => {
+            if (it.kind === 'added') counts.added++;
+            else if (it.kind === 'cloud-update') counts.cloud++;
+            else counts.conflict++;
+        });
+
+        if (sumEl) {
+            const pills = [];
+            if (counts.conflict) pills.push(`<span style="background:#ffc107; color:#212529; padding:2px 8px; border-radius:10px; font-size:10.5px; font-weight:bold;">${counts.conflict} Conflict / Protected</span>`);
+            if (counts.cloud) pills.push(`<span style="background:#17a2b8; color:#fff; padding:2px 8px; border-radius:10px; font-size:10.5px; font-weight:bold;">${counts.cloud} Cloud Update${counts.cloud > 1 ? 's' : ''}</span>`);
+            if (counts.added) pills.push(`<span style="background:#28a745; color:#fff; padding:2px 8px; border-radius:10px; font-size:10.5px; font-weight:bold;">${counts.added} New Template${counts.added > 1 ? 's' : ''}</span>`);
+            sumEl.innerHTML = pills.join('');
+        }
+
+        listEl.innerHTML = items.map((item, idx) => {
+            const l = item.localNote;
+            const r = item.remoteNote;
+            const badgeBg = item.kind === 'added' ? '#28a745' : (item.kind === 'cloud-update' ? '#007BFF' : (item.kind === 'builtin-newer' ? '#6f42c1' : '#d97706'));
+            const lFlags = l ? describeTemplateFlags(l).join(', ') : 'Not on this PC';
+            const rFlags = r ? describeTemplateFlags(r).join(', ') : 'Missing';
+            const lTime = l ? formatSyncTimestamp(l.lastUpdated || l.timestamp) : '—';
+            const rTime = r ? formatSyncTimestamp(r.lastUpdated || r.timestamp) : '—';
+            const lPrice = l ? `$${Number(l.price || 0).toFixed(2)}` : '—';
+            const rPrice = r ? `$${Number(r.price || 0).toFixed(2)}` : '—';
+            const lCodes = l && Array.isArray(l.lcodes) && l.lcodes.length ? l.lcodes.join(', ') : 'None';
+            const rCodes = r && Array.isArray(r.lcodes) && r.lcodes.length ? r.lcodes.join(', ') : 'None';
+            const diff = computeTextDiffSnippet(l ? l.text : '', r ? r.text : '');
+            const defaultCloud = item.defaultChoice === 'cloud';
+
+            return `
+                <div class="sync-diff-card" data-sync-idx="${idx}">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+                        <div>
+                            <strong>${escapeSyncHtml(item.title || item.id)}</strong>
+                            <span style="display:inline-block; background:${badgeBg}; color:#fff; font-size:9.5px; font-weight:bold; padding:1px 6px; border-radius:4px; margin-left:5px;">${escapeSyncHtml(item.actionLabel)}</span>
+                            <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">${escapeSyncHtml(item.reason || '')}</div>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-shrink:0; font-size:11px;">
+                            <label style="cursor:pointer; display:flex; align-items:center; gap:3px;">
+                                <input type="radio" name="sync-choice-${idx}" value="local" ${!defaultCloud ? 'checked' : ''} ${!l ? 'disabled' : ''}> Keep Local
+                            </label>
+                            <label style="cursor:pointer; display:flex; align-items:center; gap:3px;">
+                                <input type="radio" name="sync-choice-${idx}" value="cloud" ${defaultCloud ? 'checked' : ''}> Use Incoming
+                            </label>
+                        </div>
+                    </div>
+                    <details style="margin-top:6px;">
+                        <summary style="cursor:pointer; font-size:10.5px; color:#007BFF; font-weight:bold;">Inspect Diff &amp; Metadata</summary>
+                        <div class="sync-diff-grid">
+                            <div class="sync-diff-col">
+                                <strong>Local (This PC)</strong>
+                                <div>Flags: ${escapeSyncHtml(lFlags)}</div>
+                                <div>Updated: ${escapeSyncHtml(lTime)}</div>
+                                <div>Price: ${escapeSyncHtml(lPrice)} | Codes: ${escapeSyncHtml(lCodes)}</div>
+                                <div class="sync-diff-snippet">${escapeSyncHtml(diff.localExcerpt)}</div>
+                            </div>
+                            <div class="sync-diff-col">
+                                <strong>Incoming (${review.mode === 'local-network' ? 'O:\\ Drive' : 'GitHub Cloud'})</strong>
+                                <div>Flags: ${escapeSyncHtml(rFlags)}</div>
+                                <div>Updated: ${escapeSyncHtml(rTime)}</div>
+                                <div>Price: ${escapeSyncHtml(rPrice)} | Codes: ${escapeSyncHtml(rCodes)}</div>
+                                <div class="sync-diff-snippet">${escapeSyncHtml(diff.remoteExcerpt)}</div>
+                            </div>
+                        </div>
+                    </details>
+                </div>
+            `;
+        }).join('');
+
+        if (applyBtn) {
+            applyBtn.textContent = review.mode === 'github-push'
+                ? 'Apply Selected & Upload to Cloud'
+                : 'Apply Selected Choices';
+        }
+        if (overwriteBtn) {
+            overwriteBtn.textContent = review.mode === 'local-network'
+                ? 'Overwrite All Local Edits'
+                : (review.mode === 'github-push' ? 'Use Cloud on Conflicts & Sync' : 'Use Cloud for All');
+        }
+
+        area.style.display = 'block';
+    }
+
+    async function pushMergedNotesToGitHubApi(owner, repo, token, sha, notesObj, commitMessage) {
+        const url = `https://api.github.com/repos/${owner}/${repo}/contents/custom_templates.json`;
+        const authHeader = token.startsWith('github_pat_') || token.startsWith('ghp_') ? `Bearer ${token}` : `token ${token}`;
+        const headers = {
+            "Authorization": authHeader,
+            "Accept": "application/vnd.github.v3+json",
+            "Content-Type": "application/json",
+            "User-Agent": "Audubon-Walk-Sync"
+        };
+        const cleanPayload = sanitizeNotesForCloud(notesObj);
+        const fileContent = JSON.stringify(cleanPayload, null, 2);
+        const base64Content = btoa(unescape(encodeURIComponent(fileContent)));
+        const putBody = {
+            message: commitMessage || "Sync note templates via App Cloud Sync",
+            content: base64Content
+        };
+        if (sha) putBody.sha = sha;
+        const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+        if (!putRes.ok) {
+            if (putRes.status === 401) {
+                throw new Error("GitHub Authentication Failed (401 Unauthorized). Please check your Personal Access Token (PAT) permissions.");
+            }
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(errData.message || `HTTP ${putRes.status}`);
+        }
+        return cleanPayload;
+    }
+
     async function syncWithGitHubCloud() {
         const owner = document.getElementById('github-owner-input').value.trim();
         const repo = document.getElementById('github-repo-input').value.trim();
@@ -8349,19 +9279,17 @@ const PERMANENT_TEMPLATES = [
             return;
         }
 
-        // Save settings locally
         localStorage.setItem('github_owner', owner);
         localStorage.setItem('github_repo', repo);
         localStorage.setItem('github_pat', token);
 
         const syncBtn = document.getElementById('github-sync-btn');
         const origText = syncBtn.innerHTML;
-        syncBtn.innerHTML = "&#128257; Syncing...";
+        syncBtn.innerHTML = "&#128257; Checking &amp; Syncing...";
         syncBtn.disabled = true;
 
         try {
-            // Get local customized templates
-            const localNotes = {};
+            let localNotes = {};
             try {
                 const parsed = JSON.parse(localStorage.getItem('customNotes') || '{}');
                 if (parsed && typeof parsed === 'object') Object.assign(localNotes, parsed);
@@ -8376,20 +9304,16 @@ const PERMANENT_TEMPLATES = [
                 "User-Agent": "Audubon-Walk-Sync"
             };
 
-            // 1. Fetch remote file to merge changes
             let sha = null;
-            let mergedNotes = { ...localNotes };
+            let remoteNotes = null;
             try {
                 const res = await fetch(url, { headers });
                 if (res.ok) {
                     const data = await res.json();
                     sha = data.sha;
                     const remoteText = decodeURIComponent(escape(atob(data.content.replace(/\s/g, ''))));
-                    const remoteNotes = JSON.parse(remoteText);
-                    if (remoteNotes && typeof remoteNotes === 'object') {
-                        const { merged } = mergeTemplateObjects(localNotes, remoteNotes);
-                        mergedNotes = merged;
-                    }
+                    const parsedRemote = JSON.parse(remoteText);
+                    if (parsedRemote && typeof parsedRemote === 'object') remoteNotes = parsedRemote;
                 } else if (res.status === 401) {
                     throw new Error("GitHub Authentication Failed (401 Unauthorized). Your Personal Access Token (PAT) is invalid, expired, or lacks repo permissions.");
                 }
@@ -8398,38 +9322,53 @@ const PERMANENT_TEMPLATES = [
                 console.log("Could not pull existing cloud templates. Initializing new database...", err);
             }
 
-            // 2. Save merged copy to localStorage
-            localStorage.setItem('customNotes', JSON.stringify(mergedNotes));
-
-            // 3. Write back to GitHub
-            const fileContent = JSON.stringify(mergedNotes, null, 2);
-            const base64Content = btoa(unescape(encodeURIComponent(fileContent)));
-
-            const putBody = {
-                message: "Sync note templates via App Cloud Sync",
-                content: base64Content
-            };
-            if (sha) {
-                putBody.sha = sha;
-            }
-
-            const putRes = await fetch(url, {
-                method: 'PUT',
-                headers,
-                body: JSON.stringify(putBody)
-            });
-
-            if (!putRes.ok) {
-                if (putRes.status === 401) {
-                    throw new Error("GitHub Authentication Failed (401 Unauthorized). Please check your Personal Access Token (PAT) permissions.");
+            let mergedNotes = { ...localNotes };
+            if (remoteNotes) {
+                const analysis = analyzeTemplateSync(localNotes, remoteNotes);
+                const blockingConflicts = analysis.conflicts.filter(c => c.kind === 'conflict');
+                if (blockingConflicts.length > 0) {
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'push-review',
+                        state: 'conflict',
+                        message: `${blockingConflicts.length} 2-way conflict(s) detected before uploading to GitHub Cloud.`
+                    });
+                    renderGitHubSyncBanner();
+                    renderSyncReviewArea({
+                        mode: 'github-push',
+                        title: 'Upload & Merge Safeguard: Resolve Conflicts Before Pushing',
+                        subtitle: 'These templates were edited both on this PC and remotely on GitHub Cloud. Select which version wins before uploading:',
+                        items: analysis.items,
+                        remoteNotes,
+                        sha,
+                        owner,
+                        repo,
+                        token
+                    });
+                    return;
                 }
-                const errData = await putRes.json().catch(() => ({}));
-                throw new Error(errData.message || `HTTP ${putRes.status}`);
+                if (analysis.updated) {
+                    createSyncSnapshot('Auto before Upload & Merge', analysis.safeUpdates.length, localNotes);
+                }
+                mergedNotes = analysis.merged;
             }
 
-            alert("Success! Custom templates are fully synchronized with GitHub Cloud. Other computers will now load these automatically on refresh.");
-            
-            // Re-render
+            const cleanPayload = await pushMergedNotesToGitHubApi(owner, repo, token, sha, mergedNotes, "Sync note templates via App Cloud Sync");
+            clearLocalDirtyFlags(mergedNotes);
+            localStorage.setItem('customNotes', JSON.stringify(mergedNotes));
+            updateBaselineFromNotes(cleanPayload);
+            savePendingCloudConflicts([]);
+            saveSyncStatusInfo({
+                lastSyncAt: Date.now(),
+                lastMode: 'manual-push',
+                state: 'ok',
+                updatedCount: 0,
+                message: 'Templates cleanly merged and pushed to GitHub Cloud.'
+            });
+            updateSyncStatusIndicators();
+
+            alert("Success! Custom templates are safely merged and synchronized with GitHub Cloud.");
+
             if (window.initializeTemplateNotes) initializeTemplateNotes();
             if (window.loadAllNotes) loadAllNotes();
             if (window.updateDisplay) updateDisplay();
@@ -8453,14 +9392,13 @@ const PERMANENT_TEMPLATES = [
             return;
         }
 
-        // Save settings locally
         localStorage.setItem('github_owner', owner);
         localStorage.setItem('github_repo', repo);
         localStorage.setItem('github_pat', token);
 
         const pullBtn = document.getElementById('github-pull-btn');
         const origText = pullBtn.innerHTML;
-        pullBtn.innerHTML = "&#128229; Downloading...";
+        pullBtn.innerHTML = "&#128229; Comparing Cloud...";
         pullBtn.disabled = true;
 
         try {
@@ -8491,20 +9429,35 @@ const PERMANENT_TEMPLATES = [
                 throw new Error("Invalid template data format received from GitHub.");
             }
 
-            if (!confirm("This will overwrite your local template edits on this PC with the cloud templates from GitHub. Proceed?")) {
+            let localNotes = {};
+            try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
+
+            const analysis = analyzeTemplateSync(localNotes, remoteNotes);
+            if (analysis.items.length === 0) {
+                clearLocalDirtyFlags(localNotes);
+                localStorage.setItem('customNotes', JSON.stringify(localNotes));
+                updateBaselineFromNotes(remoteNotes);
+                savePendingCloudConflicts([]);
+                saveSyncStatusInfo({
+                    lastSyncAt: Date.now(),
+                    lastMode: 'manual-pull',
+                    state: 'ok',
+                    updatedCount: 0,
+                    message: 'Already 100% up to date with GitHub Cloud.'
+                });
+                renderGitHubSyncBanner();
+                updateSyncStatusIndicators();
+                alert("Already up to date! Your local templates match GitHub Cloud.");
                 return;
             }
 
-            // Save directly to localStorage
-            localStorage.setItem('customNotes', JSON.stringify(remoteNotes));
-
-            alert("Success! Templates successfully downloaded from GitHub Cloud.");
-            
-            // Re-render
-            if (window.initializeTemplateNotes) initializeTemplateNotes();
-            if (window.loadAllNotes) loadAllNotes();
-            if (window.updateDisplay) updateDisplay();
-            closeNetworkSyncPopup();
+            renderSyncReviewArea({
+                mode: 'github-pull',
+                title: `Download Preview: ${analysis.items.length} Difference${analysis.items.length > 1 ? 's' : ''} Found`,
+                subtitle: 'Review each difference between your PC and GitHub Cloud. Conflicts default to Keep Local; an automatic backup snapshot will be saved before applying.',
+                items: analysis.items,
+                remoteNotes
+            });
         } catch (err) {
             alert("Download failed: " + err.message);
             console.error(err);
@@ -8540,7 +9493,7 @@ const PERMANENT_TEMPLATES = [
             version: "4.2",
             exportDate: new Date().toISOString(),
             targetNetworkPath: fullFilePath,
-            customNotes: customNotes,
+            customNotes: sanitizeNotesForCloud(customNotes),
             cmsPriceMap: cmsPriceMap,
             cmsDescriptions: cmsDescriptions,
             priceMapLabel: priceMapLabel,
@@ -8601,25 +9554,20 @@ const PERMANENT_TEMPLATES = [
                 let localNotes = {};
                 try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(err){}
                 
-                const modifiedKeys = [];
-                for (let key in localNotes) {
-                    const loc = localNotes[key];
-                    if (loc && (loc.userCustomizedText || loc.userCustomizedPrice)) {
-                        modifiedKeys.push(loc.title || key);
-                    }
-                }
-
+                const analysis = analyzeTemplateSync(localNotes, importedNotes);
                 pendingNetworkImportData = data;
 
-                if (modifiedKeys.length > 0) {
-                    const conflictArea = document.getElementById('network-conflict-area');
-                    const conflictList = document.getElementById('network-conflict-list');
-                    if (conflictList) {
-                        conflictList.innerHTML = modifiedKeys.map(k => `<div>&#8226; <strong>${k}</strong> (Locally Modified)</div>`).join('');
-                    }
-                    if (conflictArea) conflictArea.style.display = 'block';
+                if (analysis.conflicts.length > 0 || analysis.items.length > 0) {
+                    renderSyncReviewArea({
+                        mode: 'local-network',
+                        title: `O:\\ Drive Import Preview (${analysis.items.length} Difference${analysis.items.length > 1 ? 's' : ''})`,
+                        subtitle: 'Review changes from the network master file before applying. Conflicts default to Keep Local:',
+                        items: analysis.items,
+                        remoteNotes: importedNotes,
+                        networkData: data
+                    });
                 } else {
-                    applyNetworkSync(true);
+                    applyNetworkSync('overwrite-remote');
                 }
             } catch(err) {
                 alert("Failed to read configuration file. Please select a valid Audubon JSON file.");
@@ -8628,15 +9576,112 @@ const PERMANENT_TEMPLATES = [
         reader.readAsText(file);
     }
 
-    function applyNetworkSync(overwriteUserEdits) {
-        if (!pendingNetworkImportData) return;
+    async function applyNetworkSync(strategy) {
+        // Legacy boolean support: true => 'overwrite-remote', false => 'selected'
+        const resolvedStrategy = (strategy === true) ? 'overwrite-remote' : (strategy === false ? 'selected' : strategy);
+        const review = pendingSyncReview;
+
+        if (!review && !pendingNetworkImportData) return;
+
         try {
-            const data = pendingNetworkImportData;
-            const importedNotes = data.customNotes || data;
             let localNotes = {};
             try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
 
-            if (overwriteUserEdits) {
+            if (review && (review.mode === 'github-pull' || review.mode === 'github-push' || review.mode === 'github-pending')) {
+                const items = review.items || [];
+                createSyncSnapshot(`Before ${review.mode === 'github-push' ? 'Upload & Merge' : 'Cloud Sync Resolution'}`, items.length, localNotes);
+
+                const nextNotes = { ...localNotes };
+                const syncedIds = [];
+
+                items.forEach((item, idx) => {
+                    let choice = item.defaultChoice || 'local';
+                    if (resolvedStrategy === 'overwrite-remote') {
+                        choice = 'cloud';
+                    } else {
+                        const radio = document.querySelector(`input[name="sync-choice-${idx}"]:checked`);
+                        if (radio) choice = radio.value;
+                    }
+                    if (choice === 'cloud' && item.remoteNote) {
+                        const chosen = { ...item.remoteNote };
+                        delete chosen.localDirty;
+                        delete chosen.localEditedAt;
+                        nextNotes[item.id] = chosen;
+                        syncedIds.push(item.id);
+                    } else if (item.localNote) {
+                        nextNotes[item.id] = { ...item.localNote };
+                        if (review.mode !== 'github-push') {
+                            // Still differs from cloud until pushed
+                            nextNotes[item.id].localDirty = true;
+                        }
+                    }
+                });
+
+                if (review.mode === 'github-push') {
+                    const cleanPayload = await pushMergedNotesToGitHubApi(
+                        review.owner, review.repo, review.token, review.sha, nextNotes,
+                        "Resolve sync conflicts and merge templates"
+                    );
+                    clearLocalDirtyFlags(nextNotes);
+                    localStorage.setItem('customNotes', JSON.stringify(nextNotes));
+                    updateBaselineFromNotes(cleanPayload);
+                    savePendingCloudConflicts([]);
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'manual-push',
+                        state: 'ok',
+                        updatedCount: items.length,
+                        message: 'Conflicts resolved and cleanly pushed to GitHub Cloud.'
+                    });
+                    alert("Success! Sync conflicts resolved and pushed cleanly to GitHub Cloud.");
+                } else {
+                    localStorage.setItem('customNotes', JSON.stringify(nextNotes));
+                    if (syncedIds.length > 0) {
+                        updateBaselineFromNotes(nextNotes, syncedIds);
+                    }
+                    if (review.mode === 'github-pending') {
+                        savePendingCloudConflicts([]);
+                    } else {
+                        // Any items left on 'local' that differ from remote remain localDirty, clear solved pending conflicts
+                        savePendingCloudConflicts([]);
+                    }
+                    saveSyncStatusInfo({
+                        lastSyncAt: Date.now(),
+                        lastMode: 'manual-pull',
+                        state: 'updated',
+                        updatedCount: syncedIds.length,
+                        message: `Applied ${syncedIds.length} cloud template(s); preserved local choices safely.`
+                    });
+                    alert(`Sync applied safely! Updated ${syncedIds.length} template(s) (Pre-sync snapshot saved).`);
+                }
+
+                pendingSyncReview = null;
+                const conflictArea = document.getElementById('network-conflict-area');
+                if (conflictArea) conflictArea.style.display = 'none';
+                if (window.initializeTemplateNotes) initializeTemplateNotes();
+                if (window.loadAllNotes) loadAllNotes();
+                if (window.updateDisplay) updateDisplay();
+                renderGitHubSyncBanner();
+                renderSyncSnapshotsList();
+                updateSyncStatusIndicators();
+                return;
+            }
+
+            // Local O:\ Network Drive import flow
+            const data = (review && review.networkData) || pendingNetworkImportData;
+            if (!data) return;
+            const importedNotes = data.customNotes || data;
+            createSyncSnapshot('Before O:\\ Network Drive Import', Object.keys(importedNotes || {}).length, localNotes);
+
+            if (review && review.items && review.items.length > 0 && resolvedStrategy === 'selected') {
+                review.items.forEach((item, idx) => {
+                    const radio = document.querySelector(`input[name="sync-choice-${idx}"]:checked`);
+                    const choice = radio ? radio.value : (item.defaultChoice || 'local');
+                    if (choice === 'cloud' && item.remoteNote) {
+                        localNotes[item.id] = item.remoteNote;
+                    }
+                });
+            } else if (resolvedStrategy === 'overwrite-remote') {
                 for (let key in importedNotes) {
                     localNotes[key] = importedNotes[key];
                 }
@@ -8645,7 +9690,10 @@ const PERMANENT_TEMPLATES = [
                 localNotes = merged;
             }
 
+            clearLocalDirtyFlags(localNotes);
             localStorage.setItem('customNotes', JSON.stringify(localNotes));
+            updateBaselineFromNotes(localNotes);
+            savePendingCloudConflicts([]);
             if (data.cmsPriceMap) {
                 localStorage.setItem('cmsPriceMap', JSON.stringify(data.cmsPriceMap));
                 localStorage.setItem('cmsPriceMapCustomized', data.cmsPriceMapCustomized === false ? '0' : '1');
@@ -8670,15 +9718,17 @@ const PERMANENT_TEMPLATES = [
             }
             alert("Network templates, directory, and accounts successfully synced across PCs!");
             pendingNetworkImportData = null;
+            pendingSyncReview = null;
             closeNetworkSyncPopup();
             location.reload();
         } catch(err) {
-            alert("Error applying sync.");
+            alert("Error applying sync: " + (err && err.message ? err.message : 'Unknown error'));
         }
     }
 
     function cancelNetworkSync() {
         pendingNetworkImportData = null;
+        pendingSyncReview = null;
         const conflictArea = document.getElementById('network-conflict-area');
         if (conflictArea) conflictArea.style.display = 'none';
     }
@@ -10085,10 +11135,13 @@ const PERMANENT_TEMPLATES = [
             isCustomEdited: true,
             userCustomizedText: true,
             userCustomizedPrice: true,
+            localDirty: true,
+            localEditedAt: Date.now(),
             lastUpdated: Date.now()
         });
 
         try { localStorage.setItem('customNotes', JSON.stringify(customNotes)); } catch(e){}
+        try { updateSyncStatusIndicators(); } catch(e){}
         try { autoPushToGitHubCloud(); } catch(e){}
         
         if (notePopup) notePopup.style.display = 'none';
@@ -10155,6 +11208,7 @@ const PERMANENT_TEMPLATES = [
                 try { localStorage.setItem('customNotes', JSON.stringify(customNotes)); } catch(e){}
             }
 
+            const pendingConflictIds = new Set(getPendingCloudConflicts().map(c => c.id));
             const itemsHtml = entries.map(([id, note]) => {
                 const safeId = String(id).replace(/'/g, "\\'");
                 const title = String((note && note.title) || id || 'Untitled');
@@ -10177,6 +11231,19 @@ const PERMANENT_TEMPLATES = [
                     dateBadge = `<span style="font-size:10.5px; opacity:0.6; margin-left:6px; font-weight:normal;">(Base Default)</span>`;
                 }
 
+                let flagBadges = '';
+                if (pendingConflictIds.has(id)) {
+                    flagBadges += `<span style="font-size:10px; background:#ffc107; color:#212529; padding:1px 6px; border-radius:4px; font-weight:bold; margin-left:5px;">Conflict Pending</span>`;
+                }
+                if (note && note.localDirty) {
+                    flagBadges += `<span style="font-size:10px; background:rgba(23,162,184,0.18); color:#0c5460; padding:1px 6px; border-radius:4px; font-weight:bold; margin-left:5px;">Unsynced Local</span>`;
+                } else if (note && (note.userCustomizedText || note.userCustomizedPrice)) {
+                    const bits = [];
+                    if (note.userCustomizedText) bits.push('Text');
+                    if (note.userCustomizedPrice) bits.push('Price');
+                    flagBadges += `<span style="font-size:10px; background:rgba(0,0,0,0.07); color:var(--muted); padding:1px 6px; border-radius:4px; margin-left:5px;" title="Custom flags enabled: ${bits.join(', ')}">Custom ${bits.join('/')}</span>`;
+                }
+
                 let actions = `<button class="action-btn" style="background:#007BFF; padding:4px 10px; font-size:11px; margin-right:4px;" onclick="openNotePopup('${safeId}')">Edit</button>`;
                 if (isBuiltIn && note && note.isCustomEdited) {
                     actions += `<button class="action-btn" style="background:#ffc107; color:#222; padding:4px 10px; font-size:11px; margin-right:4px;" onclick="resetTemplateToDefault('${safeId}')" title="Reset to default text & pricing">Reset</button>`;
@@ -10186,7 +11253,7 @@ const PERMANENT_TEMPLATES = [
                 return `
                     <div class="manage-row-item" data-title="${safeTitle.toLowerCase()}" style="margin-bottom:8px; padding:10px 12px; background:rgba(0,0,0,0.03); border:1px solid rgba(0,0,0,0.08); border-radius:6px; display:flex; justify-content:space-between; align-items:center;">
                         <div style="overflow:hidden; padding-right:8px;">
-                            <strong>${safeTitle}</strong> ($${price}) ${dateBadge}
+                            <strong>${safeTitle}</strong> ($${price}) ${dateBadge}${flagBadges}
                             <small style="color:var(--muted); display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">Category: ${catStr} | Codes: ${lcodesStr}</small>
                         </div>
                         <div style="flex-shrink:0;">${actions}</div>
@@ -10212,12 +11279,16 @@ const PERMANENT_TEMPLATES = [
     }
 
     function resetTemplateToDefault(id) {
-        if (!confirm("Reset this template back to its original default text, title, and price?")) return;
+        if (!confirm("Reset this template back to its original default text, title, and price?\n\nA safety snapshot will be saved automatically first.")) return;
         const perm = PERMANENT_TEMPLATES.find(p => p.id === id);
         if (!perm) return;
+        createSyncSnapshot('Before Reset Template: ' + (perm.title || id), 1);
         const customNotes = initializeTemplateNotes();
         customNotes[id] = normalizeLcodes({ ...perm, isTemplate: true });
+        delete customNotes[id].localDirty;
+        delete customNotes[id].localEditedAt;
         try { localStorage.setItem('customNotes', JSON.stringify(customNotes)); } catch(e){}
+        updateSyncStatusIndicators();
         openManagePopup();
         loadAllNotes();
     }
@@ -10227,6 +11298,7 @@ const PERMANENT_TEMPLATES = [
         const note = customNotes[id];
         const title = (note && note.title) ? note.title : id;
         if (!confirm('Are you sure you want to delete template "' + title + '"?')) return;
+        createSyncSnapshot('Before Delete Template: ' + title, 1);
 
         delete customNotes[id];
 
