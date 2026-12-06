@@ -1737,16 +1737,16 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
           </div>
         </div>
 
-        <!-- SAFETY SNAPSHOTS & 1-CLICK ROLLBACK -->
+        <!-- IN-BROWSER ROLLBACK HISTORY (TEMPLATES ONLY) -->
         <div class="sync-snapshot-card" id="sync-snapshots-panel">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <div>
-              <strong style="font-size:12px;">&#128737;&#65039; Safety Snapshots &amp; Rollback</strong>
-              <span style="display:block; font-size:10.5px; color:var(--muted);">Automatic backups are taken before any cloud sync or template reset.</span>
-            </div>
-            <button type="button" class="action-btn" style="background:#6f42c1; font-size:11px; padding:5px 10px;" onclick="createManualSyncSnapshot()">+ Backup Now</button>
+            <button type="button" id="sync-rollback-toggle-btn" onclick="toggleSyncRollbackHistory()" style="background:none; border:none; padding:0; cursor:pointer; text-align:left; color:var(--popup-text); font-family:inherit; flex:1; min-width:190px;">
+              <strong style="font-size:12px;"><span id="sync-rollback-arrow">&#9654;</span> &#128337; In-Browser Rollback History <span id="sync-rollback-count" style="font-weight:normal; color:var(--muted);">(0 saved)</span></strong>
+              <span style="display:block; font-size:10.5px; color:var(--muted); margin-top:1px;">Undo points for templates only (kept in this browser; does not create a file).</span>
+            </button>
+            <button type="button" id="sync-save-restore-btn" class="action-btn" style="background:#6f42c1; font-size:11px; padding:5px 10px;" onclick="createManualSyncSnapshot()">+ Save Restore Point</button>
           </div>
-          <div id="sync-snapshots-list" style="max-height:145px; overflow-y:auto; margin-top:6px;"></div>
+          <div id="sync-snapshots-list" style="display:none; max-height:145px; overflow-y:auto; margin-top:8px;"></div>
         </div>
 
         <div style="display:flex; justify-content:flex-end; margin-top:12px;">
@@ -6923,12 +6923,23 @@ const PERMANENT_TEMPLATES = [
         }
     }
 
+    function toggleSyncRollbackHistory(forceOpen = null) {
+        const list = document.getElementById('sync-snapshots-list');
+        const arrow = document.getElementById('sync-rollback-arrow');
+        if (!list) return;
+        const currentlyOpen = list.style.display === 'block';
+        const nextOpen = (typeof forceOpen === 'boolean') ? forceOpen : !currentlyOpen;
+        list.style.display = nextOpen ? 'block' : 'none';
+        if (arrow) arrow.innerHTML = nextOpen ? '&#9660;' : '&#9654;';
+    }
+
     function createManualSyncSnapshot() {
-        const snap = createSyncSnapshot('Manual Backup', 0, null, true);
+        const snap = createSyncSnapshot('Manual Restore Point', 0, null, true);
         renderSyncSnapshotsList();
+        toggleSyncRollbackHistory(true);
         if (snap) {
             updateSyncStatusIndicators();
-            alert(`Safety snapshot saved (${snap.templateCount} templates at ${formatSyncTimestamp(snap.createdAt)}).`);
+            alert(`In-browser restore point saved (${snap.templateCount} templates at ${formatSyncTimestamp(snap.createdAt)}).`);
         }
     }
 
@@ -9027,10 +9038,14 @@ const PERMANENT_TEMPLATES = [
 
     function renderSyncSnapshotsList() {
         const list = document.getElementById('sync-snapshots-list');
-        if (!list) return;
+        const countEl = document.getElementById('sync-rollback-count');
         const snaps = getSyncSnapshots();
+        if (countEl) {
+            countEl.textContent = `(${snaps.length} saved)`;
+        }
+        if (!list) return;
         if (!snaps.length) {
-            list.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px 0;">No safety snapshots captured yet. One will be saved automatically before any cloud sync or reset.</div>`;
+            list.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px 0;">No undo points saved yet in this browser. One is saved automatically before any cloud sync, O:\\ import, or reset.</div>`;
             return;
         }
         list.innerHTML = snaps.map(s => {
@@ -9082,6 +9097,7 @@ const PERMANENT_TEMPLATES = [
 
         renderGitHubSyncBanner();
         renderSyncSnapshotsList();
+        toggleSyncRollbackHistory(false);
         updateSyncStatusIndicators();
         openPopup('network-sync-popup');
 
