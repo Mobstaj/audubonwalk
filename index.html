@@ -1192,7 +1192,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                     </div>
                 </div>
                 <div id="dir-sections-container" style="display:flex; flex-direction:column; gap:14px;"></div>
-                <p style="font-size:11.5px; color:var(--muted); margin-top:12px;">&#128190; Saved automatically &amp; included in App Backups and O:\ Master Config exports.</p>
+                <p style="font-size:11.5px; color:var(--muted); margin-top:12px;">&#128190; Saved automatically &amp; included in App Backups and Master Config exports.</p>
             </div>
 
             <!-- TAB 3: ACCOUNTS INFORMATION (VENDORS, ACCOUNT #, WEBSITE, PHONE, LOGIN) -->
@@ -1224,7 +1224,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                         <tbody id="acct-table-body"></tbody>
                     </table>
                 </div>
-                <p style="font-size:11.5px; color:var(--muted); margin-top:10px;">&#128190; Saved automatically &amp; included in App Backups and O:\ Master Config exports.</p>
+                <p style="font-size:11.5px; color:var(--muted); margin-top:10px;">&#128190; Saved automatically &amp; included in App Backups and Master Config exports.</p>
             </div>
         </div>
     </div>
@@ -1585,25 +1585,19 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
       <div class="popup-inner">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
             <h3 style="margin:0;">Manage &amp; Edit Templates</h3>
-            <button class="action-btn" id="sync-templates-btn" style="background:#17a2b8; font-size:12px; padding:6px 12px; display:flex; align-items:center; gap:5px;" onclick="openNetworkSyncPopup()" title="Sync templates with GitHub Cloud or O:\ Network Drive">
-                <span>&#128257;</span> Sync Templates (Cloud/Local)<span id="sync-templates-badge" class="sync-pending-pill"></span>
+            <button class="action-btn" id="sync-templates-btn" style="background:#17a2b8; font-size:12px; padding:6px 12px; display:flex; align-items:center; gap:5px;" onclick="openNetworkSyncPopup()" title="Sync templates with GitHub Cloud or export/import local backup files">
+                <span>&#128257;</span> Sync &amp; Backups (Cloud / Folder)<span id="sync-templates-badge" class="sync-pending-pill"></span>
             </button>
         </div>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Edit note text, titles, prices, or categories for any template below:</p>
         
-        <div id="manage-list" style="max-height:48vh; overflow-y:auto; margin:8px 0; padding-right:4px;"></div>
+        <div id="manage-list" style="max-height:50vh; overflow-y:auto; margin:8px 0; padding-right:4px;"></div>
         
         <!-- CONSOLIDATED CLEAN FOOTER -->
         <div style="margin-top:14px; border-top:1px solid rgba(0,0,0,0.1); padding-top:12px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="action-btn" style="background:#007BFF; font-size:12px; padding:6px 12px;" onclick="exportAppData()">&#128228; Export Backup</button>
-                <label class="action-btn" style="background:#17a2b8; font-size:12px; padding:6px 12px; margin:0; cursor:pointer;">
-                    &#128229; Import Backup
-                    <input type="file" accept=".json" onchange="importAppData(this)" style="display:none;">
-                </label>
-            </div>
+            <span style="font-size:11px; color:var(--muted);">&#128193; File exports &amp; full backups moved into <strong>Sync &amp; Backups &rarr; Local Folder</strong>.</span>
             <div style="display:flex; gap:6px;">
-                <button class="action-btn" style="background:#dc3545; font-size:12px; padding:6px 12px;" onclick="openResetOptionsPopup()">&#9881;&#65039; Reset / Restore...</button>
+                <button class="action-btn" style="background:#dc3545; font-size:12px; padding:6px 12px;" onclick="openResetOptionsPopup()">&#9881;&#65039; Reset Built-ins / Wipe...</button>
                 <button class="action-btn" style="background:#6c757d; font-size:12px; padding:6px 12px;" onclick="closeAllPopups()">Close</button>
             </div>
         </div>
@@ -1637,12 +1631,12 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
       </div>
     </div>
 
-    <!-- TEMPLATE SYNC MODAL (GITHUB CLOUD & O:\ DRIVE) -->
+    <!-- TEMPLATE SYNC MODAL (GITHUB CLOUD & LOCAL FOLDER) -->
     <div class="popup" id="network-sync-popup" style="width:92%; max-width:620px;">
       <div class="popup-inner" style="padding: 20px 24px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
           <h3 style="margin:0; display:flex; align-items:center; gap:6px;">
-            <span>&#128257;</span> Template Sync Manager
+            <span>&#128257;</span> Sync &amp; Backups Manager
           </h3>
           <button onclick="closeNetworkSyncPopup()" style="background:none; border:none; font-size:20px; cursor:pointer; color:var(--muted);">&times;</button>
         </div>
@@ -1650,7 +1644,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
         <!-- TABS -->
         <div style="display:flex; border-bottom:1px solid rgba(0,0,0,0.1); margin-bottom:14px; gap:10px;">
           <button type="button" id="sync-tab-github" onclick="switchSyncTab('github')" style="background:none; border:none; padding:8px 12px; font-weight:bold; cursor:pointer; font-size:12.5px; border-bottom:2px solid #007BFF; color:#007BFF;">&#9729;&#65039; GitHub Cloud</button>
-          <button type="button" id="sync-tab-local" onclick="switchSyncTab('local')" style="background:none; border:none; padding:8px 12px; font-weight:bold; cursor:pointer; font-size:12.5px; border-bottom:2px solid transparent; color:var(--muted);">&#128193; Local O:\ Drive</button>
+          <button type="button" id="sync-tab-local" onclick="switchSyncTab('local')" style="background:none; border:none; padding:8px 12px; font-weight:bold; cursor:pointer; font-size:12.5px; border-bottom:2px solid transparent; color:var(--muted);">&#128193; Local Folder &amp; Backups</button>
         </div>
 
         <!-- GITHUB CLOUD SYNC SECTION -->
@@ -1688,35 +1682,42 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
           </div>
         </div>
 
-        <!-- LOCAL O:\ DRIVE SYNC SECTION -->
+        <!-- LOCAL FOLDER & BACKUP FILES SECTION -->
         <div id="sync-section-local" style="display:none;">
-          <p style="font-size:11.5px; color:var(--muted); margin-bottom:12px; line-height:1.4;">
-            Keep templates identical across all clinic PCs by exporting a master configuration file to your clinic's <strong>O:\ network drive</strong>.
-          </p>
-
-          <!-- NETWORK FOLDER PATH SELECTOR -->
-          <div style="background:rgba(0,123,255,0.06); border:1px solid rgba(0,123,255,0.2); padding:10px 12px; border-radius:8px; margin-bottom:14px;">
-            <label style="font-size:11.5px; font-weight:bold; color:var(--popup-text); display:block; margin-bottom:4px;">
-              Target Network Drive Folder Path:
-            </label>
-            <input type="text" id="network-folder-input" value="O:\Audubon\" placeholder="e.g., O:\Audubon\" style="width:100%; padding:6px 10px; border-radius:5px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:12px; box-sizing:border-box;" oninput="saveNetworkFolderPath(this.value)">
-            <small style="font-size:10.5px; color:var(--muted); display:block; margin-top:4px;">
-              Target Master File: <code id="network-file-path-display" style="color:#007BFF; font-weight:bold;">O:\Audubon\audubon_master_config.json</code>
-            </small>
+          <!-- DESTINATION FOLDER PICKER -->
+          <div style="background:rgba(0,123,255,0.06); border:1px solid rgba(0,123,255,0.2); padding:10px 12px; border-radius:8px; margin-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+              <div>
+                <label style="font-size:11.5px; font-weight:bold; color:var(--popup-text); display:block;">Export Destination Folder</label>
+                <span id="local-folder-status-display" style="font-size:11px; color:var(--muted);">Ask where to save each time (or pick any folder now).</span>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                <button type="button" id="local-clear-folder-btn" class="action-btn" style="display:none; background:#6c757d; font-size:11px; padding:5px 9px;" onclick="clearLocalExportFolder()">Clear</button>
+                <button type="button" id="local-pick-folder-btn" class="action-btn" style="background:#007BFF; font-size:11.5px; padding:6px 12px; font-weight:bold;" onclick="pickLocalExportFolder()">&#128194; Choose Folder...</button>
+              </div>
+            </div>
           </div>
 
-          <!-- ACTION BUTTONS -->
-          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:14px;">
-            <button class="action-btn" style="background:#007BFF; padding:10px; font-size:12px; display:flex; flex-direction:column; align-items:center; justify-content:center;" onclick="exportMasterConfigToNetwork()">
-              <strong style="font-size:12.5px;">&#128228; Export Master</strong>
-              <span style="font-size:10px; opacity:0.85; margin-top:2px;">Save master file to O:\</span>
-            </button>
-            
-            <button class="action-btn" style="background:#28a745; padding:10px; font-size:12px; display:flex; flex-direction:column; align-items:center; justify-content:center;" onclick="triggerImportFromNetwork()">
-              <strong style="font-size:12.5px;">&#128229; Import &amp; Sync</strong>
-              <span style="font-size:10px; opacity:0.85; margin-top:2px;">Select file from O:\</span>
-            </button>
-            <input type="file" id="network-file-input" accept=".json" style="display:none;" onchange="handleNetworkFileImport(this)">
+          <!-- MASTER CONFIG SYNC (SHARED ACROSS CLINIC PCS) -->
+          <div style="border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+            <strong style="font-size:12px; display:block;">Clinic Master Config (<code>audubon_master_config.json</code>)</strong>
+            <span style="font-size:10.5px; color:var(--muted); display:block; margin-bottom:8px;">Shares templates, fee schedules, phone directory &amp; accounts across clinic PCs (excludes revenue logs).</span>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+              <button type="button" class="action-btn" style="background:#007BFF; padding:8px 10px; font-size:12px; font-weight:bold;" onclick="exportMasterConfigToNetwork()">&#128228; Export Master Config</button>
+              <button type="button" class="action-btn" style="background:#28a745; padding:8px 10px; font-size:12px; font-weight:bold;" onclick="triggerImportFromNetwork()">&#128229; Import Master Config...</button>
+              <input type="file" id="network-file-input" accept=".json" style="display:none;" onchange="handleNetworkFileImport(this)">
+            </div>
+          </div>
+
+          <!-- FULL PC BACKUP (ALL APP DATA & REVENUE) -->
+          <div style="border:1px solid rgba(0,0,0,0.1); border-radius:8px; padding:10px 12px; margin-bottom:10px;">
+            <strong style="font-size:12px; display:block;">Full PC App Backup (<code>audubon_app_backup.json</code>)</strong>
+            <span style="font-size:10.5px; color:var(--muted); display:block; margin-bottom:8px;">Saves or restores everything on this PC, including Revenue Summary, archives, stats, prices &amp; templates.</span>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+              <button type="button" class="action-btn" style="background:#17a2b8; padding:8px 10px; font-size:12px; font-weight:bold;" onclick="exportAppData()">&#128190; Export Full Backup</button>
+              <button type="button" class="action-btn" style="background:#6f42c1; padding:8px 10px; font-size:12px; font-weight:bold;" onclick="triggerFullBackupImport()">&#128194; Import Full Backup...</button>
+              <input type="file" id="full-backup-file-input" accept=".json" style="display:none;" onchange="importAppData(this)">
+            </div>
           </div>
         </div>
 
@@ -6240,30 +6241,167 @@ const PERMANENT_TEMPLATES = [
         }
     });
 
-    function exportAppData() {
+    let selectedLocalDirHandle = null;
+
+    function updateLocalFolderDisplay() {
+        const display = document.getElementById('local-folder-status-display');
+        const clearBtn = document.getElementById('local-clear-folder-btn');
+        if (!display) return;
+        if (selectedLocalDirHandle) {
+            display.innerHTML = `<strong style="color:#28a745;">&#10003; Selected Folder:</strong> <code>${escapeSyncHtml(selectedLocalDirHandle.name)}</code> (Exports save directly here)`;
+            if (clearBtn) clearBtn.style.display = 'inline-flex';
+        } else if (typeof window.showSaveFilePicker === 'function') {
+            display.textContent = 'Ask where to save each time (Save As dialog) — or click Choose Folder to set a default.';
+            if (clearBtn) clearBtn.style.display = 'none';
+        } else {
+            display.textContent = 'Browser Downloads folder (this browser does not support folder picking).';
+            if (clearBtn) clearBtn.style.display = 'none';
+        }
+    }
+
+    async function pickLocalExportFolder() {
+        if (typeof window.showDirectoryPicker !== 'function') {
+            if (typeof window.showSaveFilePicker === 'function') {
+                alert('Folder pinning is unavailable in this mode, so clicking Export will still open a Save As window letting you choose any folder.');
+            } else {
+                alert('This browser does not support picking a custom folder directly. Files will save to your browser Downloads folder.');
+            }
+            return;
+        }
+        try {
+            const handle = await window.showDirectoryPicker({ mode: 'readwrite' });
+            selectedLocalDirHandle = handle;
+            updateLocalFolderDisplay();
+        } catch(err) {
+            if (err && err.name === 'AbortError') return;
+            alert('Could not open that folder (' + (err.message || err.name) + '). You can still pick a destination when saving.');
+        }
+    }
+
+    function clearLocalExportFolder() {
+        selectedLocalDirHandle = null;
+        updateLocalFolderDisplay();
+    }
+
+    async function saveJsonToChosenLocation(filename, dataObj, label = 'File') {
+        const jsonText = JSON.stringify(dataObj, null, 2);
+
+        if (selectedLocalDirHandle) {
+            try {
+                if (typeof selectedLocalDirHandle.requestPermission === 'function') {
+                    const perm = await selectedLocalDirHandle.requestPermission({ mode: 'readwrite' });
+                    if (perm !== 'granted') {
+                        throw new Error('Folder write permission was declined.');
+                    }
+                }
+                const fileHandle = await selectedLocalDirHandle.getFileHandle(filename, { create: true });
+                const writable = await fileHandle.createWritable();
+                await writable.write(jsonText);
+                await writable.close();
+                alert(`${label} saved directly to:\n${selectedLocalDirHandle.name}\\${filename}`);
+                return true;
+            } catch(err) {
+                if (err && err.name === 'AbortError') return false;
+                console.warn('Directory write failed, falling back to Save As:', err);
+            }
+        }
+
+        if (typeof window.showSaveFilePicker === 'function') {
+            try {
+                const fileHandle = await window.showSaveFilePicker({
+                    suggestedName: filename,
+                    types: [{
+                        description: 'Audubon JSON File',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                });
+                const writable = await fileHandle.createWritable();
+                await writable.write(jsonText);
+                await writable.close();
+                alert(`${label} saved successfully as ${fileHandle.name || filename}!`);
+                return true;
+            } catch(err) {
+                if (err && err.name === 'AbortError') return false;
+                console.warn('showSaveFilePicker fallback triggered:', err);
+            }
+        }
+
+        const blob = new Blob([jsonText], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const downloadAnchor = document.createElement('a');
+        downloadAnchor.setAttribute('href', url);
+        downloadAnchor.setAttribute('download', filename);
+        document.body.appendChild(downloadAnchor);
+        downloadAnchor.click();
+        downloadAnchor.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        alert(`${label} downloaded (${filename}).`);
+        return true;
+    }
+
+    async function exportAppData() {
         const backupObj = {};
         for (let i = 0; i < localStorage.length; i++) {
             const key = localStorage.key(i);
             backupObj[key] = localStorage.getItem(key);
         }
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupObj, null, 2));
-        const downloadAnchor = document.createElement('a');
-        downloadAnchor.setAttribute("href", dataStr);
-        downloadAnchor.setAttribute("download", `audubon_app_backup_${new Date().toISOString().slice(0,10)}.json`);
-        document.body.appendChild(downloadAnchor);
-        downloadAnchor.click();
-        downloadAnchor.remove();
+        const filename = `audubon_app_backup_${new Date().toISOString().slice(0,10)}.json`;
+        await saveJsonToChosenLocation(filename, backupObj, 'Full PC Backup');
+    }
+
+    async function triggerFullBackupImport() {
+        await openJsonFileWithChosenFolderFallback('full-backup-file-input', processFullBackupFile);
+    }
+
+    async function openJsonFileWithChosenFolderFallback(fallbackInputId, processFileFn) {
+        if (typeof window.showOpenFilePicker === 'function') {
+            try {
+                const pickerOpts = {
+                    multiple: false,
+                    types: [{
+                        description: 'Audubon JSON File',
+                        accept: { 'application/json': ['.json'] }
+                    }]
+                };
+                if (selectedLocalDirHandle) {
+                    pickerOpts.startIn = selectedLocalDirHandle;
+                }
+                const [fileHandle] = await window.showOpenFilePicker(pickerOpts);
+                if (fileHandle) {
+                    const file = await fileHandle.getFile();
+                    processFileFn(file);
+                    return;
+                }
+            } catch(err) {
+                if (err && err.name === 'AbortError') return;
+                console.warn('showOpenFilePicker fallback triggered:', err);
+            }
+        }
+        const el = document.getElementById(fallbackInputId);
+        if (el) {
+            el.value = '';
+            el.click();
+        }
     }
 
     function importAppData(input) {
-        const file = input.files[0];
+        const file = input && input.files ? input.files[0] : null;
+        if (file) processFullBackupFile(file);
+    }
+
+    function processFullBackupFile(file) {
         if (!file) return;
         const fileModTime = file.lastModified || 0;
         const reader = new FileReader();
         reader.onload = function(e) {
             try {
                 const data = JSON.parse(e.target.result);
-                if (typeof data !== 'object') throw new Error("Invalid format");
+                if (!data || typeof data !== 'object') throw new Error("Invalid format");
+
+                if (!confirm("Import this full PC backup? An automatic In-Browser Rollback point will be saved first, and custom templates will be safely merged.")) {
+                    return;
+                }
+                createSyncSnapshot('Before Full PC Backup Import', 0);
 
                 let fileTimestamp = 0;
                 if (data.exportDate) {
@@ -6276,6 +6414,7 @@ const PERMANENT_TEMPLATES = [
                 try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(err){}
 
                 for (let key in data) {
+                    if (key === 'audubon_sync_snapshots') continue;
                     if (key === 'customNotes') {
                         let importedNotes = {};
                         try { importedNotes = typeof data.customNotes === 'string' ? JSON.parse(data.customNotes) : data.customNotes; } catch(err){}
@@ -6300,7 +6439,7 @@ const PERMANENT_TEMPLATES = [
                         localStorage.setItem(key, data[key]);
                     }
                 }
-                alert("App data & template backups successfully imported and merged!");
+                alert("Full PC backup successfully imported and merged!");
                 location.reload();
             } catch(err) {
                 alert("Failed to import backup file. Invalid format.");
@@ -8976,17 +9115,6 @@ const PERMANENT_TEMPLATES = [
     let pendingNetworkImportData = null;
     let pendingSyncReview = null;
 
-    function saveNetworkFolderPath(path) {
-        try {
-            const cleanPath = path ? path.trim() : 'O:\\Audubon\\';
-            localStorage.setItem('networkFolderPath', cleanPath);
-            const display = document.getElementById('network-file-path-display');
-            let formattedPath = cleanPath;
-            if (!formattedPath.endsWith('\\') && !formattedPath.endsWith('/')) formattedPath += '\\';
-            if (display) display.textContent = formattedPath + 'audubon_master_config.json';
-        } catch(e){}
-    }
-
     function renderGitHubSyncBanner() {
         const banner = document.getElementById('github-sync-status-banner');
         if (!banner) return;
@@ -9045,7 +9173,7 @@ const PERMANENT_TEMPLATES = [
         }
         if (!list) return;
         if (!snaps.length) {
-            list.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px 0;">No undo points saved yet in this browser. One is saved automatically before any cloud sync, O:\\ import, or reset.</div>`;
+            list.innerHTML = `<div style="font-size:11px; color:var(--muted); padding:6px 0;">No undo points saved yet in this browser. One is saved automatically before any cloud sync, local file import, or reset.</div>`;
             return;
         }
         list.innerHTML = snaps.map(s => {
@@ -9057,19 +9185,14 @@ const PERMANENT_TEMPLATES = [
                         <strong>${escapeSyncHtml(s.reason)}</strong>
                         <span style="display:block; font-size:10px; color:var(--muted);">${formatSyncTimestamp(s.createdAt)} • ${s.templateCount || 0} templates${changeBadge}</span>
                     </div>
-                    <button type="button" class="action-btn" style="background:#007BFF; font-size:10.5px; padding:4px 9px; flex-shrink:0;" onclick="restoreSyncSnapshot('${safeId}')">Restore</button>
+                    <button type="button" class="action-btn" style="background:#007BFF; font-size:10.5px; padding:4px 9px; flex-shrink:0;" onclick="restoreSyncSnapshot('${safeId}')">Undo to Here</button>
                 </div>
             `;
         }).join('');
     }
 
     function openNetworkSyncPopup() {
-        const folderInput = document.getElementById('network-folder-input');
-        const savedPath = localStorage.getItem('networkFolderPath') || 'O:\\Audubon\\';
-        if (folderInput) {
-            folderInput.value = savedPath;
-            saveNetworkFolderPath(savedPath);
-        }
+        updateLocalFolderDisplay();
         pendingSyncReview = null;
         pendingNetworkImportData = null;
         const conflictArea = document.getElementById('network-conflict-area');
@@ -9231,7 +9354,7 @@ const PERMANENT_TEMPLATES = [
                                 <div class="sync-diff-snippet">${escapeSyncHtml(diff.localExcerpt)}</div>
                             </div>
                             <div class="sync-diff-col">
-                                <strong>Incoming (${review.mode === 'local-network' ? 'O:\\ Drive' : 'GitHub Cloud'})</strong>
+                                <strong>Incoming (${review.mode === 'local-network' ? 'Local File' : 'GitHub Cloud'})</strong>
                                 <div>Flags: ${escapeSyncHtml(rFlags)}</div>
                                 <div>Updated: ${escapeSyncHtml(rTime)}</div>
                                 <div>Price: ${escapeSyncHtml(rPrice)} | Codes: ${escapeSyncHtml(rCodes)}</div>
@@ -9483,7 +9606,7 @@ const PERMANENT_TEMPLATES = [
         }
     }
 
-    function exportMasterConfigToNetwork() {
+    async function exportMasterConfigToNetwork() {
         let customNotes = initializeTemplateNotes();
         let cmsPriceMap = {};
         try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
@@ -9493,11 +9616,6 @@ const PERMANENT_TEMPLATES = [
         try { audubonAccounts = JSON.parse(localStorage.getItem('audubonAccounts') || '[]'); } catch(e){}
         const directoryLocked = localStorage.getItem('directoryLocked') !== '0';
         const accountsLocked = localStorage.getItem('accountsLocked') !== '0';
-        
-        const folderPath = localStorage.getItem('networkFolderPath') || 'O:\\Audubon\\';
-        let cleanPath = folderPath.trim();
-        if (!cleanPath.endsWith('\\') && !cleanPath.endsWith('/')) cleanPath += '\\';
-        const fullFilePath = cleanPath + 'audubon_master_config.json';
 
         let cmsDescriptions = {};
         try { cmsDescriptions = JSON.parse(localStorage.getItem('cmsDescriptions') || '{}'); } catch(e){}
@@ -9508,7 +9626,7 @@ const PERMANENT_TEMPLATES = [
             appName: "Audubon Walk",
             version: "4.2",
             exportDate: new Date().toISOString(),
-            targetNetworkPath: fullFilePath,
+            targetFolderName: selectedLocalDirHandle ? selectedLocalDirHandle.name : null,
             customNotes: sanitizeNotesForCloud(customNotes),
             cmsPriceMap: cmsPriceMap,
             cmsDescriptions: cmsDescriptions,
@@ -9519,24 +9637,20 @@ const PERMANENT_TEMPLATES = [
             directoryLocked: directoryLocked,
             accountsLocked: accountsLocked
         };
-        
-        const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
-        const anchor = document.createElement('a');
-        anchor.setAttribute("href", dataStr);
-        anchor.setAttribute("download", "audubon_master_config.json");
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
-        alert(`Master configuration file created!\n\nPlease save this downloaded file into your network folder:\n📁 ${fullFilePath}\n\nStaff PCs can then sync from this location.`);
+
+        await saveJsonToChosenLocation('audubon_master_config.json', exportData, 'Clinic Master Config');
     }
 
-    function triggerImportFromNetwork() {
-        const fileInput = document.getElementById('network-file-input');
-        if (fileInput) fileInput.click();
+    async function triggerImportFromNetwork() {
+        await openJsonFileWithChosenFolderFallback('network-file-input', processNetworkImportedFile);
     }
 
     function handleNetworkFileImport(input) {
-        const file = input.files[0];
+        const file = input && input.files ? input.files[0] : null;
+        if (file) processNetworkImportedFile(file);
+    }
+
+    function processNetworkImportedFile(file) {
         if (!file) return;
         const fileModTime = file.lastModified || 0;
         const reader = new FileReader();
@@ -9576,8 +9690,8 @@ const PERMANENT_TEMPLATES = [
                 if (analysis.conflicts.length > 0 || analysis.items.length > 0) {
                     renderSyncReviewArea({
                         mode: 'local-network',
-                        title: `O:\\ Drive Import Preview (${analysis.items.length} Difference${analysis.items.length > 1 ? 's' : ''})`,
-                        subtitle: 'Review changes from the network master file before applying. Conflicts default to Keep Local:',
+                        title: `Master File Import Preview (${analysis.items.length} Difference${analysis.items.length > 1 ? 's' : ''})`,
+                        subtitle: 'Review changes from the imported master file before applying. Conflicts default to Keep Local:',
                         items: analysis.items,
                         remoteNotes: importedNotes,
                         networkData: data
@@ -9687,7 +9801,7 @@ const PERMANENT_TEMPLATES = [
             const data = (review && review.networkData) || pendingNetworkImportData;
             if (!data) return;
             const importedNotes = data.customNotes || data;
-            createSyncSnapshot('Before O:\\ Network Drive Import', Object.keys(importedNotes || {}).length, localNotes);
+            createSyncSnapshot('Before Master File Import', Object.keys(importedNotes || {}).length, localNotes);
 
             if (review && review.items && review.items.length > 0 && resolvedStrategy === 'selected') {
                 review.items.forEach((item, idx) => {
