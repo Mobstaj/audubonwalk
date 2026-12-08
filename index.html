@@ -12969,6 +12969,7 @@ const PERMANENT_TEMPLATES = [
 
     let lcodeCategoryFilter = 'all';
     let lcodeClinicOnly = false;
+    let lcodeExpandedGroups = new Set();
     let lcodeCustomNotesCache = null;
     let cachedLcodeCatalog = null;
 
@@ -13073,6 +13074,8 @@ const PERMANENT_TEMPLATES = [
         if (!body) return;
         const hidden = body.style.display === 'none';
         body.style.display = hidden ? 'block' : 'none';
+        if (hidden) lcodeExpandedGroups.add(catId);
+        else lcodeExpandedGroups.delete(catId);
         if (arrow) arrow.textContent = hidden ? '▼' : '▶';
     }
 
@@ -13202,7 +13205,7 @@ const PERMANENT_TEMPLATES = [
         const fabClassMap = { custom: 'fab-custom', cst: 'fab-cst', ots: 'fab-ots', mod: 'fab-mod' };
 
         container.innerHTML = groups.map((g, gIdx) => {
-            const collapsedByDefault = useGrouped && lcodeCategoryFilter === 'all' && !lcodeClinicOnly && gIdx > 1;
+            const collapsedByDefault = useGrouped && lcodeCategoryFilter === 'all' && !lcodeExpandedGroups.has(g.id);
             const rowsHtml = g.items.map(it => {
                 const priceHtml = (it.price !== null && it.price !== undefined)
                     ? `<span class="lcode-price-val">$${Number(it.price).toFixed(2)}</span>`
