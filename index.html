@@ -1192,6 +1192,266 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
         body.dark .lcode-price-val {
             color: #6ee7b7;
         }
+
+        /* PROSTHETIC EVALUATION, L-CODE BUILDER & DWO SYSTEM */
+        .prosth-subtabs {
+            display: flex;
+            gap: 6px;
+            margin: 6px 0 10px 0;
+            background: rgba(0, 123, 255, 0.08);
+            padding: 4px;
+            border-radius: 8px;
+        }
+        body.dark .prosth-subtabs {
+            background: rgba(255, 255, 255, 0.07);
+        }
+        .prosth-subtab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            color: var(--text);
+            padding: 7px 10px;
+            font-size: 12px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .prosth-subtab-btn.active {
+            background: #007BFF;
+            color: #fff;
+            box-shadow: 0 2px 5px rgba(0,123,255,0.3);
+        }
+        body.dark .prosth-subtab-btn.active {
+            background: #3182ce;
+        }
+        .prosth-coder-bar {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 10px;
+            padding: 9px 10px;
+            border-radius: 8px;
+            border: 1px solid var(--input-border);
+            background: rgba(0, 123, 255, 0.04);
+        }
+        body.dark .prosth-coder-bar {
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .prosth-level-switch, .prosth-lat-switch {
+            display: flex;
+            gap: 5px;
+        }
+        .prosth-level-btn, .prosth-lat-btn {
+            flex: 1;
+            border: 1.5px solid #007BFF;
+            background: transparent;
+            color: #007BFF;
+            font-weight: bold;
+            font-size: 11.5px;
+            padding: 5px 7px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .prosth-level-btn.active, .prosth-lat-btn.active {
+            background: #007BFF;
+            color: #fff;
+        }
+        .prosth-lat-btn {
+            border-color: #6c757d;
+            color: var(--text);
+            font-size: 11px;
+            padding: 4px 6px;
+        }
+        .prosth-lat-btn.active {
+            background: #198754;
+            border-color: #198754;
+            color: #fff;
+        }
+        body.dark .prosth-level-btn {
+            color: #93c5fd;
+            border-color: #3b82f6;
+        }
+        body.dark .prosth-level-btn.active {
+            background: #3182ce;
+            color: #fff;
+        }
+        body.dark .prosth-lat-btn {
+            color: #e2e8f0;
+            border-color: #64748b;
+        }
+        body.dark .prosth-lat-btn.active {
+            background: #198754;
+            border-color: #198754;
+            color: #fff;
+        }
+        .prosth-bilat-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+            padding: 5px 8px;
+            border-radius: 6px;
+            background: rgba(25, 135, 84, 0.10);
+            border: 1px solid rgba(25, 135, 84, 0.35);
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .prosth-lcd-check {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            line-height: 1.35;
+        }
+        .prosth-lcd-check.is-ok {
+            background: rgba(40, 167, 69, 0.10);
+            border: 1px solid rgba(40, 167, 69, 0.35);
+            color: #146c43;
+        }
+        .prosth-lcd-check.is-warn {
+            background: rgba(255, 193, 7, 0.18);
+            border: 1px solid rgba(255, 152, 0, 0.55);
+            color: #7c4a03;
+        }
+        body.dark .prosth-lcd-check.is-ok {
+            background: rgba(34, 197, 94, 0.15);
+            color: #86efac;
+        }
+        body.dark .prosth-lcd-check.is-warn {
+            background: rgba(245, 158, 11, 0.18);
+            color: #fde68a;
+        }
+        .prosth-cat-box {
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+        .prosth-cat-hdr {
+            background: rgba(0,0,0,0.045);
+            padding: 6px 10px;
+            font-weight: bold;
+            font-size: 11.5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        body.dark .prosth-cat-hdr {
+            background: rgba(255,255,255,0.06);
+        }
+        .prosth-code-row {
+            display: grid;
+            grid-template-columns: 74px 58px 1fr 62px;
+            gap: 6px;
+            align-items: center;
+            padding: 5px 8px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            font-size: 11.5px;
+        }
+        body.dark .prosth-code-row {
+            border-top-color: rgba(255,255,255,0.07);
+        }
+        .prosth-code-row.is-selected {
+            background: rgba(40, 167, 69, 0.11);
+        }
+        body.dark .prosth-code-row.is-selected {
+            background: rgba(34, 197, 94, 0.16);
+        }
+        .prosth-qty-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .prosth-qty-btn {
+            width: 20px;
+            height: 22px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--input-text);
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+        }
+        .prosth-qty-val {
+            width: 24px;
+            text-align: center;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--input-text);
+            border-radius: 4px;
+            font-size: 11.5px;
+            font-weight: bold;
+            padding: 2px 0;
+        }
+        .prosth-dwo-card {
+            border: 1px solid var(--input-border);
+            border-radius: 8px;
+            padding: 12px;
+            background: rgba(0,0,0,0.02);
+            margin-bottom: 12px;
+        }
+        body.dark .prosth-dwo-card {
+            background: rgba(255,255,255,0.03);
+        }
+        .prosth-dwo-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+        .prosth-dwo-table th, .prosth-dwo-table td {
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            padding: 5px 7px;
+            text-align: left;
+        }
+        body.dark .prosth-dwo-table th, body.dark .prosth-dwo-table td {
+            border-bottom-color: rgba(255,255,255,0.1);
+        }
+        .prosth-dwo-table th {
+            font-size: 10.5px;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        .prosth-del-loader {
+            background: rgba(0, 123, 255, 0.06);
+            border: 1px solid rgba(0, 123, 255, 0.25);
+            border-radius: 8px;
+            padding: 8px 10px;
+            display: none;
+            flex-direction: column;
+            gap: 6px;
+            flex-shrink: 0;
+            margin-bottom: 4px;
+        }
+        body.dark .prosth-del-loader {
+            background: rgba(49, 130, 206, 0.14);
+            border-color: rgba(99, 179, 237, 0.35);
+        }
+        #customize-note-popup.prosth-eval-active #cust-custom-pickers-container > div:has(> select.cust-select-dropdown) {
+            flex: 1 1 210px !important;
+            min-width: 0 !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+            box-sizing: border-box !important;
+        }
+        #customize-note-popup.prosth-eval-active select.cust-select-dropdown {
+            width: 100% !important;
+            max-width: 100% !important;
+            min-width: 0 !important;
+            display: block !important;
+            box-sizing: border-box !important;
+        }
     </style>
 </head>
 <body>
@@ -6274,7 +6534,7 @@ const PERMANENT_TEMPLATES = [
   {"id":"custom-1790626381516","title":"Toe alignment splint (TAS)","price":20,"category":"Foot \u0026 Ankle","lcodes":[],"text":"Patient was seen for delivery and fitting of a left/right Toe alignment splint rom Darco.  Strap(s) adjusted for appropriate fit and to hold and align {*toes to correct: 1st/2nd/ 3rd/4th/5th} digits in {*Alignment: flexion/extension/abduction/adduction}.  \n\nToe alignment splint will help to hold the digit(s) in the proper alignment for appropriate healing.  \nPatient was instructed on proper donning/doffing, wearing, and cleaning procedures of new device.  Fit was appropriate and functional.  He/She will contact the office as needed for f/u.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"custom-1792017337239","title":"Soft cervical collar","price":30.5,"category":"Spine / LSO","lcodes":["L0120"],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a prefabricated soft cervical collar from {Brand / Manufacturer: EZwrap/ Breg / DonJoy/ ProCare}. \n\nClinical Indications \u0026 Subjective Evaluation:\nPatient presents with neck pain and stiffness secondary to {Indication: Acute Cervical Strain/Sprain (Whiplash) / Cervical Radiculopathy with muscle spasm / Cervical Spondylosis flare-up / Post-Operative soft tissue support/ Degenerative disc disease/ severe arthritis}. {+ Muscle Spasm \u0026 Strain: Patient demonstrates significant paracervical and upper trapezius muscle spasms with palpable tenderness and guarded cervical range of motion that impairs daily functional activities.} {+ Radiculopathy Symptoms: Patient reports radiating pain and paresthesias into the upper extremity aggravated by cervical extension/rotation and relieved with neutral alignment.}\n\nFitting, Measurement \u0026 Adjustments:\nHe/she was fit with a {Collar Height: 2 inch/ 2.5 inch / 3.0 inch / 3.5 inch / 4.0 inch} height) {Collar Style: Contoured Foam Cervical Collar / Universal Soft Foam Collar / High-Density Cervical Collar}. The collar was positioned under the mandible and contoured along the jawline down to the sternal notch and clavicles. Rear contact closures were adjusted to provide supportive alignment in neutral cervical posture without restricting swallowing, airway exchange, or vascular structures.\n\nMedical Necessity:\nThe flexible cervical orthosis is reasonable and medically necessary to support fatigued paracervical musculature, provide a kinesthetic reminder to restrict end-range cervical flexion, extension, and rotation, relieve painful muscle spasms, and promote soft tissue healing during functional recovery.\n\nPatient Education \u0026 Safety Guidelines:\nHe/she demonstrated independence with proper donning, doffing, and alignment. {+ Weaning \u0026 Safety Protocol: Patient was instructed on a progressive weaning schedule to avoid muscle atrophy or dependence, limiting wear to acute symptom flare-ups, travel, or resting periods as directed by the physician.} {+ Stockinette Cover: An additional breathable cotton stockinette cover was provided along with laundering instructions for skin protection and hygiene.} Verbal and written care instructions provided; follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Provide external spinal/trunk or joint stabilization, restrict contraindicated planes of motion, maintain anatomical alignment, protect healing structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved proper anatomical contour and fit without respiratory, neurovascular, or skin compromise; patient demonstrated improved postural stability and safe functional mobility during transfers and Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"custom-1793749554684","title":"Cane delivery","price":28,"category":"General","lcodes":[],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a single-point cane to assist with functional ambulation.\n\nCLINICAL INDICATION \u0026 MEDICAL NECESSITY:\nA single-point cane is medically necessary to provide an expanded base of support, partially offload weight-bearing forces from the affected Left/Right lower extremity, reduce fall risk, and improve stability during household and community ambulation.\n\nTECHNICAL FITTING \u0026 CALIBRATION:\nHe/She was fitted with an adjustable single-point aluminum cane.\nHeight Adjustment: With patient standing upright in standard supportive footwear and arms relaxed at sides, overall cane height was adjusted via push-button telescoping shaft so the handle rests at the level of the patient\u0027s greater trochanter / ulnar styloid process.\n\nBiomechanical Verification: Elbow flexion verified at approximately 15°–20° with hand on the grip.\n\nHardware \u0026 Integrity: Brass locking pin securely engaged, anti-rattle safety collar tightened, and slip-resistant rubber tip inspected for secure seating and full floor contact.\n\nGAIT TRAINING \u0026 PATIENT EDUCATION:\nhe/she was instructed on proper gait kinematics, positioning, and safety:\n\nGait Technique: Instructed to hold the cane in the hand opposite the affected Left/Right lower extremity, advancing the cane concurrently with the affected leg, followed by the sound leg.\n\nStair Navigation: Educated on step navigation (\"up with the good, down with the bad\"), leading with the unaffected leg when ascending and the cane alongside the affected leg when descending.\n\nInspection \u0026 Care: Educated on routine maintenance, including monitoring the rubber tip for wear, checking pin engagement before use, and navigating wet or uneven terrain.\n\nHe/She demonstrated independent, steady gait with the device and verbalized understanding of all safety instructions. Manufacturer warranty information provided and delivery documentation completed. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793749554690},
-  {"id":"custom-1793910253778","title":"Prosthetic Lower Evaluation","price":0,"category":"General","lcodes":[],"text":"Patient was seen at the North/South office for a comprehensive prosthetic evaluation for an initial Left Transfemoral (AK) prosthesis and a replacement Right Transtibial (BK) prosthesis following recent surgical revision of the left lower extremity.\n\nHISTORY, SURGICAL STATUS \u0026 REPLACEMENT NECESSITY:\nPatient presents with bilateral lower extremity amputations. She previously ambulated successfully using bilateral transtibial prostheses. Secondary to [Surgical Complication: e.g., non-healing distal ulceration / osteomyelitis / ischemia / surgical dehiscence], she underwent surgical revision on [Date of Revision] converting her left residual limb from a transtibial to a transfemoral level, rendering her prior left prosthesis completely obsolete.\n\nSimultaneously, her existing right transtibial prosthesis requires complete replacement due to {Right Replacement Reason: significant physiological volume reduction resulting in bottoming out and skin breakdown / excessive socket laxity that cannot be accommodated with prosthetic socks / structural wear beyond economical repair / biomechanical realignment required to match the new contralateral transfemoral limb height and dynamic center of mass}. She is currently {Current Mobility: using a manual wheelchair for primary mobility / performing stand-pivot transfers / participating in inpatient/outpatient physical therapy} and expresses strong motivation to resume bilateral prosthetic ambulation.\n\nFUNCTIONAL LEVEL (K-LEVEL) ASSESSMENT \u0026 JUSTIFICATION:\n- Prior Functional Level: Prior to left limb revision, patient was a confirmed {Prior K-Level: K2 / K3} community/household ambulator with bilateral transtibial prostheses.\n- Current Status \u0026 Potential: While temporarily functioning at a {Current K-Level: K0 / K1} level awaiting prosthetic fitting, clinical evaluation of her cardiopulmonary reserve, upper extremity strength, trunk balance, cognitive intactness, and prior bilateral prosthetic mastery confirms the realistic functional potential to return to {Target K-Level: K2 (ability to traverse low-level environmental barriers such as curbs, stairs, or uneven surfaces) / K3 (ability to ambulate with variable cadence and traverse most environmental barriers)} within a reasonable rehabilitation timeframe.\n- Physician Concurrence: The ordering physician has evaluated the patient, concurs with this K-level functional assessment, and documented necessity in the concurrent medical record.\n\nPHYSICAL \u0026 BIOMECHANICAL EVALUATION:\nLeft Transfemoral Residual Limb (Revised Side):\n- Maturity \u0026 Incision: Suture line is {Left Incision: fully healed and well-approximated / free of drainage, erythema, or dehiscence / cleared by surgeon for prosthetic casting and loading}. Limb shape is {Left Shape: conical / cylindrical / edematous bulbous} with {Left Tissue: firm muscular coverage / moderate redundant distal soft tissue}.\n- Length \u0026 Alignment: Residual femur is {Left Length: mid-length / long / short proximal} with {Left Contracture: neutral alignment (0 degrees hip flexion/abduction contracture) / a mild 5-10 degree hip flexion contracture accommodated in bench alignment}.\n- Strength \u0026 Sensation: Left hip extension is {Left Hip Ext: 4/5 / 4+/5 / 5/5} and hip abduction is {Left Hip Abd: 4/5 / 4+/5 / 5/5}. Protective sensation is {Left Sensation: intact throughout / diminished distally}.\n\nRight Transtibial Residual Limb:\n- Maturity \u0026 Soft Tissue: Mature {Right Shape: cylindrical / conical} limb with {Right Skin: intact skin and mature well-healed scar / callusing over patellar tendon and distal tibia / localized redness over fibular head from ill-fitting socket}.\n- ROM \u0026 Strength: Right knee ROM is {Right Knee ROM: full 0-130 degrees without flexion contracture / 5 degree flexion contracture} with {Right Ligaments: stable M-L and A-P ligamentous integrity / mild M-L laxity}. Quadriceps/hamstring MMT is {Right Strength: 4+/5 / 5/5}.\n\nUpper Extremity \u0026 Trunk:\n- Bilateral upper extremity MMT is 5/5 with intact grip strength and dynamic sitting balance sufficient to safely don/doff bilateral devices and manage an assistive device ({Assistive Device: two-wheeled walker / quad canes / bilateral forearm crutches / parallel bars}) during gait training.\n\nPROSTHETIC PRESCRIPTION \u0026 MEDICAL NECESSITY:\nAs a bilateral lower extremity amputee (AK/BK) lacking an intact sound limb for compensatory balance or stumble recovery, the patient requires high intrinsic stance stability and symmetrical limb lengths:\n\nLeft Transfemoral Prosthesis (Base: {Left Base: L5321 Endoskeletal AK / L5331}):\n- Socket \u0026 Interface: Custom {Left Socket: Ischial Containment (IC) / Sub-Ischial / MAS} socket with {Left Liner: elastomeric locking liner / cushion seal-in liner / custom silicone liner} and {Left Suspension: distal locking pin / hypobaric suction valve / elevated vacuum suspension} to maximize rotational control, maintain femur adduction, and eliminate shear over the newly healed surgical revision site.\n- Prosthetic Knee Unit: {Left Knee: Weight","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793910253785}
+  {"id": "custom-1793910253778", "title": "Prosthetic Lower Evaluation", "price": 0, "category": "Lower Prosthetics", "lcodes": [], "fabricationType": "custom", "text": "Patient was seen at the North/South office for a comprehensive Left/Right lower extremity prosthetic evaluation for an {Evaluation Case: Initial Prosthesis / Replacement Prosthesis / Replacement Socket Only / Preparatory Prosthesis} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Etiology, Medical History \u0026 Prior Prosthetic Use:\n- Primary Etiology \u0026 Date: {Etiology: Dysvascular peripheral arterial disease / Diabetic complications / Traumatic injury / Oncologic resection / Congenital limb difference / Post-infectious revision} (Date of Amputation: [Amputation Date]).\n- Medical Necessity Basis: {Necessity Basis: Initial definitive or preparatory prosthesis following healed residual limb maturation / Replacement required due to irreversible physiological volume atrophy and bottoming out / Replacement required due to structural fatigue and non-repairable component wear / Documented change in patient functional mobility and residual limb contours}.\n- Comorbidities Affecting Ambulation: {Comorbidities: None significant affecting safe prosthetic ambulation / Type 2 diabetes mellitus with peripheral neuropathy / Peripheral vascular disease (PVD) / Controlled cardiopulmonary disease / Musculoskeletal pain or osteoarthritis / History of falls or balance impairment}.\n- Prior Prosthetic \u0026 Mobility History: {Prior Prosthetic History: Primary prosthetic candidate with no prior prosthesis / Experienced prosthetic user transitioning to updated design / Previous prosthesis over 5 years old or structurally fatigued}. Patient is currently {Assistive Devices: ambulating with an existing worn prosthesis and single-point cane / transferring and ambulating with rolling walker / participating in gait-training physical therapy / utilizing wheelchair prior to fitting}.\n{+Prior Prosthesis Failure Details: Existing prosthesis ([Prior Device \u0026 Age]) exhibits [Socket or Component Deficit], resulting in unsafe fit and compromised ambulation.}\n{+Limb Volume Change Details: Residual limb volume has changed by [Circumferential Change (Increase or Decrease)] with [Sock Ply Count or Change], resulting in compromised socket fit and requiring replacement.}\n\n*Functional K-Level, Motivation \u0026 Environment:\n- Current Functional Level: {Current K-Level: K3 (Community ambulator — variable cadence) / K2 (Limited community ambulator — curbs and stairs) / K1 (Household ambulator — transfers and level surfaces) / K0 (Non-ambulatory — initial post-op fitting or no current prosthesis) / K4 (High-activity ambulator — high impact demands)}.\n- Expected Functional Potential: {Expected K-Level: K3 (Community ambulator — variable cadence and environmental barriers) / K2 (Limited community ambulator — curbs, stairs, and uneven terrain) / K1 (Household ambulator — level surfaces and fixed cadence) / K4 (High-impact activity — exceeds basic ambulation skills)}.\n- K-Level Rationale: {K-Level Progression Rationale: Current and expected functional K-levels are concordant / Expected higher K-level is supported by documented rehabilitation potential, physical therapy participation, intact upper-body strength, and patient motivation}.\n- Motivation \u0026 Goals: {Patient Motivation: Patient expresses a strong desire and motivation to ambulate independently with a prosthesis / Patient expresses motivation to perform safe household transfers and assisted ambulation / Patient is motivated to resume community, vocational, and daily living activities}.\n- Home \u0026 Community Demands: {Home \u0026 Community Environment: Single-story home with entry steps and outdoor uneven terrain / Multi-level home with interior stairs and railings / Regular community ambulation involving curbs, ramps, slopes, and uneven surfaces / Active vocational or caregiving demands requiring prolonged standing and variable cadence}.\n{+Outcome Measures (AMPPRO, TUG, Walk Test): Objective functional testing completed ([Outcome Tool \u0026 Score]), supporting the assigned K-level and balance capacity.}\n{+K2 MPK Fall-Risk Criteria (L5856): Patient satisfies K2 microprocessor knee criteria with documented fall-risk reduction on slopes, stairs, and uneven terrain plus cognitive ability to utilize stumble recovery.}\n\n*Residual Limb \u0026 Contralateral Limb Exam:\n- Shape \u0026 Volume Stability: Residual limb shape is {Limb Shape: conical / cylindrical / bulbous post-op with shrinker compliance / irregular with redundant distal soft tissue}, demonstrating {Volume Stability: stable mature limb volume / moderate diurnal volume fluctuations / active post-operative edema managed with shrinker}.\n- Incision \u0026 Skin Integrity: Surgical incision is {Incision Status: fully healed without erythema or drainage / mature well-healed scar / adherent distal scar requiring elastomeric shear protection}. Skin condition is {Skin Condition: intact without lesions or pressure breakdown / thin fragile scar tissue over bony prominences / localized callusing over pressure-tolerant areas / history of skin grafts or healed ulceration}.\n- Sensation \u0026 Phantom Status: {Sensation \u0026 Phantom Pain: intact protective sensation without limiting phantom pain / diminished distal sensation / mild intermittent non-limiting phantom sensation / localized distal neuroma tenderness accommodated in socket relief}.\n- Proximal ROM \u0026 Strength: Proximal joint range of motion shows {Joint ROM: full anatomical ROM without flexion contracture / mild 5-10 degree flexion contracture accommodated in bench alignment / moderate flexion contracture accommodated biomechanically}. Residual limb MMT is {Limb MMT: 5 of 5 throughout / 4+ of 5 proximal musculature / 4 of 5 with strengthening}; upper-extremity strength and balance are sufficient for safe donning and doffing.\n- Contralateral (Sound) Limb: {Contralateral Limb: intact skin, palpable pulses, full weight-bearing tolerance, and stable single-limb balance / diabetic peripheral neuropathy present requiring protective footwear / mild osteoarthritis or vascular disease benefiting from energy-return shock reduction / bilateral amputee — both lower extremities evaluated}.\n{+Residual Limb Measurements: - Residual Limb Measurements: Length [Limb Length], Circumferences [Limb Circumferences].}\n\n*Impression, Coding \u0026 Component Justification:\n- Impression Method: {Impression Method: 3D digital optical topography scan / Plaster wrap cast / Fiberglass cast / Anatomical caliper measurements}.\n{{AUTO_PROSTH_CODES}}\n\n*Physician Concurrence, Treatment Goals \u0026 Plan:\n- Physician Concurrence: {Physician Concurrence: Ordering physician has evaluated the patient, documented matching K-level and medical necessity in concurrent records, and will co-sign the Detailed Written Order (DWO) / Pending ordering physician face-to-face concurrence records and signed Standard Written Order (SWO) prior to delivery}.\n- Treatment Goals \u0026 Expected Outcomes: Restore comfortable total-contact weight-bearing, optimize triplanar alignment and limb symmetry, prevent shear breakdown, and achieve independent donning, sock-ply management, and safe K-level ambulation. Follow-up scheduled for diagnostic test socket / definitive delivery.", "excludeAutoPrice": false, "isTemplate": true, "isCustomEdited": true, "userCustomizedText": true, "userCustomizedPrice": true, "lastUpdated": 1796780000000}
 ];
 
     const BUILTIN_DESCRIPTIONS = {
@@ -7800,6 +8060,9 @@ const PERMANENT_TEMPLATES = [
                     console.log("GitHub Cloud Sync: Safely merged remote custom templates with automatic snapshot.");
                 }
                 updateSyncStatusIndicators();
+                if (typeof window.pullProsthDataFromGitHubCloud === 'function') {
+                    await window.pullProsthDataFromGitHubCloud().catch(() => {});
+                }
             }
         } catch(err) {
             saveSyncStatusInfo({ lastSyncAt: Date.now(), lastMode: 'startup', state: 'offline', message: 'Startup cloud sync offline or unreachable.' });
@@ -8069,6 +8332,12 @@ const PERMANENT_TEMPLATES = [
                             delete existing.userCustomizedText;
                             delete existing.isCustomEdited;
                         }
+                    }
+                    if (template.id === 'custom-1793910253778' && (!finalText || !finalText.includes('{{AUTO_PROSTH_CODES}}') || existing.category === 'General')) {
+                        finalText = template.text;
+                        existing.category = template.category || 'Lower Prosthetics';
+                        existing.lastUpdated = Math.max(Number(existing.lastUpdated || 0), Number(template.lastUpdated || Date.now()));
+                        existing.isTemplate = true;
                     }
                     if (finalText && finalText.includes('{Size: Ped./XXS/XS/S/M/L/XL/2XL/3XL}')) {
                         finalText = finalText.replace(/\{Size:\s*Ped\.\/XXS\/XS\/S\/M\/L\/XL\/2XL\/3XL\}/g, '{Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL}');
@@ -8839,6 +9108,12 @@ const PERMANENT_TEMPLATES = [
             note.text = perm.text;
             note.userCustomizedText = false;
             note.isCustomEdited = false;
+        }
+        if (id === 'custom-1793910253778' && perm && (!note.text || !note.text.includes('{{AUTO_PROSTH_CODES}}'))) {
+            note.text = perm.text;
+            note.category = perm.category || 'Lower Prosthetics';
+            note.userCustomizedText = true;
+            note.isCustomEdited = true;
         }
         const isUserCustomized = note && (note.userCustomizedText === true || note.isCustomEdited === true);
         const rawText = (isUserCustomized && note.text && note.text.trim()) ? note.text : (perm ? perm.text : (note ? note.text : ''));
@@ -9794,6 +10069,9 @@ const PERMANENT_TEMPLATES = [
                 message: 'Templates cleanly merged and pushed to GitHub Cloud.'
             });
             updateSyncStatusIndicators();
+            if (typeof window.pushProsthDataToGitHubCloud === 'function') {
+                await window.pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+            }
 
             alert("Success! Custom templates are safely merged and synchronized with GitHub Cloud.");
 
@@ -9860,6 +10138,9 @@ const PERMANENT_TEMPLATES = [
             let localNotes = {};
             try { localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}'); } catch(e){}
 
+            if (typeof window.pullProsthDataFromGitHubCloud === 'function') {
+                await window.pullProsthDataFromGitHubCloud().catch(() => {});
+            }
             const analysis = analyzeTemplateSync(localNotes, remoteNotes);
             if (analysis.items.length === 0) {
                 clearLocalDirtyFlags(localNotes);
@@ -9925,6 +10206,9 @@ const PERMANENT_TEMPLATES = [
             cmsPriceMapCustomized: cmsPriceMapCustomized,
             audubonDirectory: audubonDirectory,
             audubonAccounts: audubonAccounts,
+            audubonProsthPresets: (typeof window.loadUserProsthPresets === 'function' ? window.loadUserProsthPresets() : {}),
+            audubonProsthPresetsDeleted: (typeof window.loadDeletedProsthPresets === 'function' ? window.loadDeletedProsthPresets() : {}),
+            audubonProsthRecentBuilds: (typeof window.loadProsthRecentBuilds === 'function' ? window.loadProsthRecentBuilds() : []),
             directoryLocked: directoryLocked,
             accountsLocked: accountsLocked
         };
@@ -10133,6 +10417,13 @@ const PERMANENT_TEMPLATES = [
             if (data.audubonLcodeNotes && typeof data.audubonLcodeNotes === 'object') {
                 localStorage.setItem('audubon_lcode_notes', JSON.stringify(data.audubonLcodeNotes));
                 lcodeCustomNotesCache = null;
+            }
+            if (typeof window.mergeProsthCloudPayload === 'function' && (data.audubonProsthPresets || data.audubonProsthRecentBuilds || data.audubonProsthPresetsDeleted)) {
+                window.mergeProsthCloudPayload({
+                    presets: data.audubonProsthPresets || {},
+                    deletedPresets: data.audubonProsthPresetsDeleted || {},
+                    recentBuilds: data.audubonProsthRecentBuilds || []
+                });
             }
             cachedLcodeCatalog = null;
             if (data.priceMapLabel) {
@@ -13324,6 +13615,1412 @@ const PERMANENT_TEMPLATES = [
     } else {
         initApp();
     }
+</script>
+<script>
+(function() {
+    const PROSTH_EVAL_ID = 'custom-1793910253778';
+    const PROSTH_PRESETS_KEY = 'audubon_prosth_presets';
+    const PROSTH_PRESETS_DEL_KEY = 'audubon_prosth_presets_deleted';
+    const PROSTH_RECENT_KEY = 'audubon_prosth_recent_builds';
+    const MAX_RECENT_PROSTH_BUILDS = 10;
+
+    const PROSTHETIC_CATALOG = {
+        transtibial: [
+            { name: "Base Codes", codes: [
+                { code: "L5301", description: "BK Endo no cover" },
+                { code: "L5530", description: "BK Endo prep thermo molded" },
+                { code: "L5540", description: "BK Endo prep laminated" },
+                { code: "L5700", description: "BK Replacement Socket w/o cover" }
+            ]},
+            { name: "Immediate Prosthesis", codes: [
+                { code: "L5400", description: "BK Initial rigid- One cast" },
+                { code: "L5410", description: "BK rigid each add. Cast" },
+                { code: "L5450", description: "BK rigid non weight b.(flotec)" }
+            ]},
+            { name: "Test Sockets", codes: [
+                { code: "L5620", description: "BK test sockets" }
+            ]},
+            { name: "Associated / Socket Frame", codes: [
+                { code: "L5637", description: "Total contact" },
+                { code: "L5910", description: "Alignable" },
+                { code: "L5940", description: "Ultra-light materials" },
+                { code: "L5629", description: "Acrylic socket" },
+                { code: "L5645", description: "Flexible socket with frame" },
+                { code: "L5647", description: "Suction suspension" },
+                { code: "L5638", description: "Leather socket" },
+                { code: "L5639", description: "Wood socket" },
+                { code: "L5646", description: "Air cushion" },
+                { code: "L5783", description: "Adjustable socket volume mechanism" }
+            ]},
+            { name: "Inserts & Liners", codes: [
+                { code: "L5655", description: "Socket insert" },
+                { code: "L5665", description: "Socket insert multidurometer" },
+                { code: "L5668", description: "Molded distal cushion" },
+                { code: "L5673", description: "Locking gel insert" },
+                { code: "L5679", description: "Non-locking gel insert" },
+                { code: "L5681", description: "Initial custom Gel insert" },
+                { code: "L7700", description: "Sealing ring" }
+            ]},
+            { name: "Suspension", codes: [
+                { code: "L5666", description: "Cuff suspension" },
+                { code: "L5670", description: "Molded supracondylar suspension" },
+                { code: "L5671", description: "Locking mechanism" },
+                { code: "L5672", description: "Removeable medial brim" },
+                { code: "L5684", description: "Fork strap" },
+                { code: "L5685", description: "BK suspension sleeve, no valve" },
+                { code: "L5686", description: "Back check strap" },
+                { code: "L5688", description: "Waistbelt webbing" },
+                { code: "L5690", description: "Waistbelt padded/lined" },
+                { code: "L5699", description: "Shoulder harness" }
+            ]},
+            { name: "Replacement Covers", codes: [
+                { code: "L5704", description: "BK Foam cover" },
+                { code: "L5962", description: "BK Outer flexible cover" }
+            ]},
+            { name: "Endo Feet", codes: [
+                { code: "L5970", description: "Ext. keel sach foot" },
+                { code: "L5968", description: "Multiaxial ankle w swing phase" },
+                { code: "L5969", description: "Power assist ankle incl. motors" },
+                { code: "L5972", description: "Flex. Keel foot" },
+                { code: "L5973", description: "Micro ankle with dorsi/plantar" },
+                { code: "L5974", description: "Single axis foot" },
+                { code: "L5975", description: "Comb single axis flex keel" },
+                { code: "L5976", description: "Energy Storing foot" },
+                { code: "L5978", description: "Multiaxial ankle/foot" },
+                { code: "L5979", description: "Multiaxial ankle/dynic foot 1 piece" },
+                { code: "L5980", description: "Flex foot system" },
+                { code: "L5981", description: "Flex Walk" },
+                { code: "L5984", description: "Endo axial rotation unit" },
+                { code: "L5986", description: "Multiaxial rotation unit" },
+                { code: "L5987", description: "Foot/shank with vertical load pylon" },
+                { code: "L5990", description: "Adjustable heel height" }
+            ]},
+            { name: "Other / Misc", codes: [
+                { code: "L5617", description: "Quick change self aligning unit" },
+                { code: "L5676", description: "Knee joints, single axis, pair" },
+                { code: "L5677", description: "Knee joints, polycentric, pair" },
+                { code: "L5678", description: "Joint covers, pair" },
+                { code: "L5680", description: "Thigh Lacer, non molded" },
+                { code: "L5682", description: "Thigh lacer, gluteal, ischial molded" },
+                { code: "L5781", description: "Vacuum, resid. Limb volume" },
+                { code: "L5782", description: "HD Vacuum, resid. Limb volume" },
+                { code: "L5985", description: "Dynam prosthetic pylon" },
+                { code: "L5988", description: "Vert. shock red. Pylon" },
+                { code: "L7368", description: "Lithium Ion battery charger" },
+                { code: "L7510", description: "Parts/materials" },
+                { code: "L7520", description: "Labor per 15 minutes" },
+                { code: "L5999", description: "Miscellaneous" }
+            ]},
+            { name: "Socks / Sheaths / Shrinkers", codes: [
+                { code: "L8400", description: "Sheaths" },
+                { code: "L8417", description: "Sheaths gel cushion" },
+                { code: "L8420", description: "Mult. Ply socks" },
+                { code: "L8440", description: "Shrinkers" },
+                { code: "L8470", description: "Single ply socks" }
+            ]}
+        ],
+        transfemoral: [
+            { name: "Base Codes", codes: [
+                { code: "L5200", description: "AK Exo Single ax, con fric" },
+                { code: "L5210", description: "AK Stubbies" },
+                { code: "L5321", description: "AK Endo Sing ax con fric" },
+                { code: "L5312", description: "KD endo no cover" },
+                { code: "L5701", description: "Replacement Socket w/o cover" }
+            ]},
+            { name: "Immediate Prosthesis", codes: [
+                { code: "L5420", description: "AK Initial rigid- One cast" },
+                { code: "L5430", description: "AK rigid each add. Cast" },
+                { code: "L5460", description: "AK rigid non weight b.(flotec)" }
+            ]},
+            { name: "Test Sockets", codes: [
+                { code: "L5622", description: "Test sockets Knee Disartic" },
+                { code: "L5624", description: "Test sockets AK" }
+            ]},
+            { name: "Associated Socket", codes: [
+                { code: "L5650", description: "Total contact" },
+                { code: "L5653", description: "Expandable wall socket" },
+                { code: "L5649", description: "Ischial containment" }
+            ]},
+            { name: "Endo Socket / Materials", codes: [
+                { code: "L5920", description: "Alignable" },
+                { code: "L5950", description: "Ultra-light materials" },
+                { code: "L5631", description: "Acrylic socket" },
+                { code: "L5651", description: "Flexible socket with frame" },
+                { code: "L5652", description: "Suction suspension" },
+                { code: "L5642", description: "Leather socket" },
+                { code: "L5644", description: "Wood socket" },
+                { code: "L5648", description: "Air cushion" },
+                { code: "L5783", description: "Adjustable socket volume mechanism-Revo/click" }
+            ]},
+            { name: "Inserts & Liners", codes: [
+                { code: "L5673", description: "Locking gel insert" },
+                { code: "L5679", description: "Non-locking gel insert" },
+                { code: "L5681", description: "Initial custom Gel insert" },
+                { code: "L5656", description: "Sock insert KD" },
+                { code: "L5658", description: "Sock insert AK" },
+                { code: "L7700", description: "Sealing ring" }
+            ]},
+            { name: "Suspension", codes: [
+                { code: "L5671", description: "Lock mechanism" },
+                { code: "L5692", description: "Pelvic control belt" },
+                { code: "L5694", description: "Pelvic control belt,padded/lined" },
+                { code: "L5695", description: "Pelvic control, sleeve suspension" },
+                { code: "L5696", description: "Pelvic Joint" },
+                { code: "L5697", description: "Pelvic Band" },
+                { code: "L5698", description: "Silesian Bandage" },
+                { code: "L5699", description: "Shoulder Harness" }
+            ]},
+            { name: "Covers", codes: [
+                { code: "L5705", description: "Foam cover" },
+                { code: "L5946", description: "Outer flexible cover" }
+            ]},
+            { name: "Knees Endo", codes: [
+                { code: "L5610", description: "Hydracadence" },
+                { code: "L5611", description: "4 bar friction swing ph ctrl" },
+                { code: "L5613", description: "4 bar hydraulic swing" },
+                { code: "L5616", description: "Univ Multiplex fric swing" },
+                { code: "L5810", description: "Single axis man lock" },
+                { code: "L5811", description: "Single axis man lock ultralite" },
+                { code: "L5812", description: "Single axis,fric S&S control" },
+                { code: "L5814", description: "Endo knee-shin hydral swg ph" },
+                { code: "L5816", description: "Poly,mech stance ph lock" },
+                { code: "L5818", description: "Poly, friction S&S control" },
+                { code: "L5822", description: "Single ax,pneu Swing,fric Stance" },
+                { code: "L5824", description: "Hydraulic Swing control knee" },
+                { code: "L5826", description: "Sgl Ax, Hydr swing, mini high act" },
+                { code: "L5828", description: "Single axis, hydraulic S&S" },
+                { code: "L5830", description: "Single axis, Pneu swing" },
+                { code: "L5840", description: "Multi axial pneu swing" },
+                { code: "L5845", description: "Stance Flex Add." },
+                { code: "L5848", description: "Fluid Stance, ext dampening" },
+                { code: "L5850", description: "Knee ext. Assist" },
+                { code: "L5856", description: "Micro swing and stance w sensors" },
+                { code: "L5857", description: "Micro swing only" },
+                { code: "L5858", description: "MPK Stance ph only" },
+                { code: "L5859", description: "Elec flex, ext. assist w/ motors" },
+                { code: "L5925", description: "Manual Lock" },
+                { code: "L5930", description: "High activity knee frame" }
+            ]},
+            { name: "Endo Feet", codes: [
+                { code: "L5968", description: "Multiaxial ankle w swing phase" },
+                { code: "L5969", description: "Power assist ankle incl. motors" },
+                { code: "L5970", description: "Ext. keel sach foot" },
+                { code: "L5972", description: "Flex. Keel foot" },
+                { code: "L5973", description: "Micro ankle with dorsi/plantar" },
+                { code: "L5974", description: "Single axis foot" },
+                { code: "L5975", description: "Comb single axis flex keel" },
+                { code: "L5976", description: "Energy Storing foot" },
+                { code: "L5978", description: "Multiaxial ankle/foot" },
+                { code: "L5979", description: "Multiaxial ankle/dynic foot 1 piece" },
+                { code: "L5980", description: "Flex foot system" },
+                { code: "L5981", description: "Flex Walk" },
+                { code: "L5984", description: "Endo axial rotation unit" },
+                { code: "L5986", description: "Multiaxial rotation unit" },
+                { code: "L5987", description: "Foot/shank with vertical load pylon" }
+            ]},
+            { name: "Socks / Sheaths", codes: [
+                { code: "L8410", description: "Sheaths" },
+                { code: "L8417", description: "Sheaths gel cushion" },
+                { code: "L8430", description: "Mult. Ply socks" },
+                { code: "L8460", description: "Shrinkers" },
+                { code: "L8480", description: "Single ply socks" }
+            ]},
+            { name: "Other / Misc", codes: [
+                { code: "L5617", description: "Quick change self aligning unit" },
+                { code: "L5781", description: "Vacuum, resid. Limb volume" },
+                { code: "L5782", description: "HD Vacuum, resid. Limb volume" },
+                { code: "L5985", description: "Dynam prosthetic pylon" },
+                { code: "L5988", description: "Vert. shock reduction Pylon" },
+                { code: "L8499-006", description: "Ripcord donning sock" },
+                { code: "L7368", description: "Lithium Ion battery charger" },
+                { code: "L7510", description: "Parts/materials" },
+                { code: "L7520", description: "Labor per 15 minutes" },
+                { code: "L5999", description: "Miscellaneous" }
+            ]}
+        ]
+    };
+
+    const BUILTIN_PROSTH_PRESETS = {
+        "BK Suction K3 Foot": {
+            level: "transtibial", kLevel: "K3",
+            codes: { L5301: 1, L5620: 1, L5637: 1, L5645: 1, L5647: 1, L5679: 2, L5685: 2, L5910: 1, L5940: 1, L5981: 1, L8420: 4 }
+        },
+        "BK Locking Pin K2/K3": {
+            level: "transtibial", kLevel: "K2",
+            codes: { L5301: 1, L5620: 1, L5629: 1, L5637: 1, L5671: 1, L5673: 2, L5910: 1, L5940: 1, L5976: 1, L8420: 4 }
+        },
+        "BK Elevated Vacuum K3": {
+            level: "transtibial", kLevel: "K3",
+            codes: { L5301: 1, L5620: 2, L5637: 1, L5645: 1, L5647: 1, L5679: 2, L5685: 2, L5781: 1, L5910: 1, L5940: 1, L5980: 1, L5988: 1 }
+        },
+        "BK Replacement Socket": {
+            level: "transtibial", kLevel: "K3", evalCase: "Replacement Socket Only",
+            codes: { L5700: 1, L5620: 1, L5637: 1, L5645: 1, L5647: 1, L5679: 2, L5685: 2, L8420: 4 }
+        },
+        "AK MPK Suction K3": {
+            level: "transfemoral", kLevel: "K3",
+            codes: { L5321: 1, L5624: 2, L5649: 1, L5650: 1, L5651: 1, L5652: 1, L5679: 2, L5848: 1, L5850: 1, L5856: 1, L5920: 1, L5950: 1, L5981: 1, L7368: 1 }
+        },
+        "AK Mechanical Stance Lock K2": {
+            level: "transfemoral", kLevel: "K2",
+            codes: { L5321: 1, L5624: 1, L5649: 1, L5650: 1, L5671: 1, L5673: 2, L5816: 1, L5920: 1, L5950: 1, L5976: 1, L8430: 4 }
+        },
+        "AK Replacement Socket": {
+            level: "transfemoral", kLevel: "K3", evalCase: "Replacement Socket Only",
+            codes: { L5701: 1, L5624: 1, L5649: 1, L5650: 1, L5651: 1, L5652: 1, L5679: 2, L8430: 4 }
+        },
+        "KD Suction Hydraulic K3": {
+            level: "kd", kLevel: "K3",
+            codes: { L5312: 1, L5622: 1, L5650: 1, L5653: 1, L5679: 2, L5828: 1, L5920: 1, L5950: 1, L5981: 1 }
+        }
+    };
+
+    const K3_REQUIRED_CODES = [
+        'L5856', 'L5857', 'L5858', 'L5859', 'L5828', 'L5824', 'L5826', 'L5814', 'L5613', 'L5840',
+        'L5930', 'L5968', 'L5969', 'L5973', 'L5979', 'L5980', 'L5981', 'L5987', 'L5988', 'L5781', 'L5782'
+    ];
+
+    const COMPONENT_JUSTIFICATION_RULES = [
+        { codes: ['L5301'], title: 'Definitive Endoskeletal Transtibial Prosthesis', body: 'Indicated to provide modular triplanar alignment adjustability, shock attenuation, and definitive weight-bearing ambulation.' },
+        { codes: ['L5530', 'L5540'], title: 'Preparatory Transtibial Prosthesis', body: 'Required during initial post-surgical limb maturation and rapid volume reduction prior to definitive socket fabrication.' },
+        { codes: ['L5700', 'L5701'], title: 'Replacement Custom Socket', body: 'Required due to documented residual limb volume or contour changes causing socket instability while existing distal endoskeletal components remain serviceable.' },
+        { codes: ['L5400', 'L5410', 'L5450', 'L5420', 'L5430', 'L5460'], title: 'Immediate Post-Operative Rigid Dressing / Prosthesis', body: 'Applied to control post-surgical edema, protect healing incisions, prevent joint flexion contracture, and initiate early progressive weight-bearing.' },
+        { codes: ['L5321', 'L5200'], title: 'Definitive Transfemoral Prosthetic Base', body: 'Required to restore skeletal limb length, provide modular knee-shin alignment adjustability, and enable safe transfemoral ambulation.' },
+        { codes: ['L5312'], title: 'Endoskeletal Knee-Disarticulation Prosthesis', body: 'Configured for end-bearing distal femoral comfort, cosmetic knee-center symmetry, and modular alignment adjustability.' },
+        { codes: ['L5210'], title: 'Bilateral Transfemoral Stubby Training Prostheses', body: 'Indicated to establish upright balance, lower the center of gravity, and safely build bilateral gait tolerance prior to full-length knee ambulation.' },
+        { codes: ['L5620', 'L5622', 'L5624'], title: 'Diagnostic Test Socket(s)', dynamicQty: true, body: 'Essential to evaluate total-contact hydrostatic loading, bony prominence relief, and dynamic brim comfort in weight-bearing prior to definitive lamination.' },
+        { codes: ['L5637', 'L5650'], title: 'Total-Contact Socket Interface', body: 'Prevents distal residual limb edema and verrucous hyperplasia, distributes pressure uniformly across weight-tolerant areas, and enhances proprioception.' },
+        { codes: ['L5649'], title: 'Ischial Containment Socket Frame', body: 'Maintains physiological femoral adduction alignment, locks coronal pelvic stability during mid-stance, and minimizes rotational pistoning.' },
+        { codes: ['L5653'], title: 'Expandable Wall Socket Design', body: 'Allows anatomical donning passage over a bulbous distal end (such as knee disarticulation condyles) while locking securely above the epicondyles.' },
+        { codes: ['L5645', 'L5651'], title: 'Flexible Inner Socket with Rigid Outer Frame', body: 'Accommodates bony prominences, adherent surgical scars, and seated hip or knee comfort while preserving structural load transmission.' },
+        { codes: ['L5629', 'L5631'], title: 'Thermoset Acrylic Laminated Socket', body: 'Provides high strength-to-weight structural durability, hygienic sealed finish, and resistance to torsional fatigue during daily ambulation.' },
+        { codes: ['L5638', 'L5642', 'L5639', 'L5644', 'L5646', 'L5648'], title: 'Specialized Interface / Relief Socket Construction', body: 'Fabricated to address focal residual limb hypersensitivity, compliant soft-tissue loading, or pneumatic distal cushioning needs.' },
+        { codes: ['L5783'], title: 'Adjustable Socket Volume Mechanism', body: 'Enables rapid on-the-fly socket circumference micro-adjustment for patients experiencing significant daily limb volume shifts, preventing skin breakdown.' },
+        { codes: ['L5647', 'L5652', 'L5685'], title: 'Suction Valve & Suspension Sleeve System', body: 'Eliminates longitudinal pistoning via negative-pressure coupling and protects fragile residual limb skin from shear during swing phase.' },
+        { codes: ['L5781', 'L5782'], title: 'Elevated Vacuum Volume Management System', body: 'Required for active diurnal limb volume stabilization, reducing intra-socket shear over fragile tissues and eliminating pistoning during ambulation.' },
+        { codes: ['L5673', 'L5679', 'L5681'], title: 'Elastomeric Gel / Custom Interface Liner', body: 'Attenuates shear and impact forces over bony prominences and friable scar tissue while providing total-contact skin protection and suspension.' },
+        { codes: ['L5655', 'L5665', 'L5668', 'L5656', 'L5658', 'L7700'], title: 'Socket Insert / Multidurometer Padding / Seal Ring', body: 'Enhances distal limb cushioning, proximal-to-distal pressure gradient distribution, and airtight suspension sealing.' },
+        { codes: ['L5671'], title: 'Distal Mechanical Locking Mechanism', body: 'Provides dependable shuttle-lock engagement for secure socket retention across transfers, sitting, and community ambulation.' },
+        { codes: ['L5666', 'L5670', 'L5672', 'L5684', 'L5686', 'L5688', 'L5690', 'L5692', 'L5694', 'L5695', 'L5696', 'L5697', 'L5698', 'L5699', 'L5676', 'L5677', 'L5678', 'L5680', 'L5682'], title: 'Auxiliary Suspension / Joint / Pelvic Control Harness', body: 'Supplies supplementary mediolateral knee control or proximal pelvic/belt suspension required when limb length, tissue redundancy, or instability precludes suction alone.' },
+        { codes: ['L5910', 'L5920'], title: 'Endoskeletal Alignable System', body: 'Permits precise clinical fine-tuning of sagittal, coronal, and transverse alignment during gait optimization.' },
+        { codes: ['L5940', 'L5950'], title: 'Ultra-Lightweight Materials', body: 'Reduces distal inertial mass and metabolic energy cost of ambulation, minimizing fatigue and improving swing clearance.' },
+        { codes: ['L5704', 'L5705', 'L5962', 'L5946'], title: 'Protective Cosmetic Foam & Outer Flexible Cover', body: 'Protects internal endoskeletal alignment couplings from moisture/debris while restoring natural contralateral limb contour and clothing fit.' },
+        { codes: ['L5856'], title: 'Microprocessor-Controlled Swing & Stance Hydraulic Knee', body: 'Medically necessary for K3/K4 variable-cadence ambulation (or qualifying K2 patients meeting fall-risk criteria) requiring real-time stance stability, stumble recovery, and controlled ramp/stair descent.' },
+        { codes: ['L5857', 'L5858', 'L5859'], title: 'Microprocessor / Powered Knee Control Unit', body: 'Provides sensor-driven stance yield or active swing/extension assistance to improve safety on uneven surfaces, slopes, and multi-speed community ambulation.' },
+        { codes: ['L5848', 'L5845', 'L5850'], title: 'Fluid Stance Extension Dampening / Stance Flexion / Ext. Assist', body: 'Smooths terminal swing deceleration, absorbs heel-strike impact via controlled stance flexion, and assists timely knee extension before heel contact.' },
+        { codes: ['L5828', 'L5824', 'L5826', 'L5814', 'L5613', 'L5610'], title: 'Hydraulic Variable-Cadence Knee Mechanism', body: 'Provides fluid swing- and/or stance-phase resistance that automatically adapts to variable walking speeds and community obstacle negotiation.' },
+        { codes: ['L5822', 'L5830', 'L5840'], title: 'Pneumatic / Multiaxial Swing-Control Knee', body: 'Matches swing-phase knee flexion/extension timing to changing walking cadence while maintaining polycentric toe clearance in mid-swing.' },
+        { codes: ['L5611', 'L5616', 'L5816', 'L5818'], title: 'Mechanical Polycentric / Friction Knee', body: 'Provides inherent geometric stability and weight-activated stance control to prevent buckling during K1/K2 household and limited community ambulation.' },
+        { codes: ['L5810', 'L5811', 'L5812', 'L5925'], title: 'Manual Locking / Constant-Friction Knee', body: 'Delivers maximum positive mechanical knee lock or predictable friction control for safe transfers and level-surface ambulation in lower functional ambulators.' },
+        { codes: ['L5930'], title: 'High-Activity Knee Frame', body: 'Reinforced structural knee frame rated for elevated loading forces during K3/K4 vigorous ambulation and impact activities.' },
+        { codes: ['L5969'], title: 'Power-Assist Ankle System', body: 'Actively assists plantarflexion push-off and dorsiflexion swing clearance to decrease metabolic fatigue and trip risk.' },
+        { codes: ['L5973'], title: 'Microprocessor-Controlled Ankle-Foot System', body: 'Dynamically adjusts ankle plantarflexion and dorsiflexion angles on slopes, stairs, and varying surfaces to minimize socket pressures and fall risk.' },
+        { codes: ['L5968', 'L5980', 'L5981', 'L5979', 'L5987'], title: 'Dynamic-Response Multi-Axial Carbon Foot System', body: 'Required for K3+ variable-cadence ambulators to provide energy storage/return at push-off and multi-axial compliance on slopes, curbs, and uneven terrain.' },
+        { codes: ['L5976'], title: 'Energy-Storing Carbon Keel Foot', body: 'Absorbs heel-strike impact and delivers elastic recoil for smooth anterior tibial progression during household-to-community ambulation.' },
+        { codes: ['L5978'], title: 'Multi-Axial Ankle-Foot Assembly', body: 'Accommodates uneven ground surfaces through controlled inversion/eversion and sagittal motion to reduce socket torque and stabilize gait.' },
+        { codes: ['L5970', 'L5972', 'L5974', 'L5975', 'L5990'], title: 'Stability-Oriented Foot / Heel-Height Assembly', body: 'Provides predictable heel-to-flat-foot rollover stability and dependable coronal balance for K1/K2 functional ambulators.' },
+        { codes: ['L5988', 'L5985'], title: 'Vertical Shock-Reducing / Dynamic Pylon', body: 'Attenuates axial ground-reaction shock waves during heel strike, protecting proximal joints and sensitive residual limb tissue.' },
+        { codes: ['L5984', 'L5986', 'L5617'], title: 'Axial / Multiaxial Torsion & Quick-Align Adapter', body: 'Absorbs transverse rotational torque during pivoting/turning or allows rapid triplanar alignment optimization.' },
+        { codes: ['L7368'], title: 'Lithium-Ion Battery Charger', body: 'Essential power supply required to maintain daily operation of the prescribed microprocessor-controlled prosthetic componentry.' },
+        { codes: ['L7510', 'L7520', 'L5999'], title: 'Specialized Fabrication / Modification / Labor', body: 'Required for custom structural assembly, component integration, and patient-specific clinical modifications not otherwise specified by base codes.' },
+        { codes: ['L8400', 'L8410', 'L8417', 'L8420', 'L8430', 'L8440', 'L8460', 'L8470', 'L8480', 'L8499-006'], title: 'Prosthetic Socks / Sheaths / Shrinkers / Donning Aid', body: 'Essential consumables to manage diurnal limb volume fluctuations, reduce perspiration friction, aid donning, and prevent skin breakdown.' }
+    ];
+
+    let prosthSubTab = 'coder';
+    let prosthLevel = 'transtibial';
+    let prosthQtyByLevel = {
+        transtibial: { ...BUILTIN_PROSTH_PRESETS['BK Suction K3 Foot'].codes },
+        transfemoral: { ...BUILTIN_PROSTH_PRESETS['AK MPK Suction K3'].codes },
+        kd: { ...BUILTIN_PROSTH_PRESETS['KD Suction Hydraulic K3'].codes }
+    };
+    let prosthQtyMap = prosthQtyByLevel[prosthLevel];
+    let prosthCodeSearch = '';
+    let selectedCustomPresetName = '';
+    let activeProsthDeliveryBuild = null;
+    let isSyncingProsth = false;
+
+    function getCatalogForLevel(lvl) {
+        return PROSTHETIC_CATALOG[lvl === 'transtibial' ? 'transtibial' : 'transfemoral'] || [];
+    }
+
+    function getProsthCodeDescription(code) {
+        const clean = String(code || '').toUpperCase().trim();
+        for (const lvl of ['transtibial', 'transfemoral']) {
+            for (const cat of (PROSTHETIC_CATALOG[lvl] || [])) {
+                const found = cat.codes.find(c => c.code === clean);
+                if (found) return found.description;
+            }
+        }
+        return (typeof BUILTIN_CMS_DESCRIPTIONS !== 'undefined' && BUILTIN_CMS_DESCRIPTIONS[clean]) || clean;
+    }
+
+    function getProsthPrice(code) {
+        let activePrices = {};
+        try { activePrices = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
+        const clean = String(code).toUpperCase().trim();
+        if (activePrices[clean] !== undefined) return Number(activePrices[clean]) || 0;
+        if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[clean] !== undefined) {
+            return Number(BUILTIN_CMS_PRICE_MAP[clean]) || 0;
+        }
+        return 0;
+    }
+
+    function computeCodesTotalAndList(codesObj) {
+        let total = 0;
+        const expanded = [];
+        let uniqueCount = 0;
+        Object.keys(codesObj || {}).forEach(rawCode => {
+            const qty = Math.max(0, parseInt(codesObj[rawCode], 10) || 0);
+            if (!qty) return;
+            const code = String(rawCode).toUpperCase().trim();
+            uniqueCount++;
+            total += getProsthPrice(code) * qty;
+            for (let i = 0; i < qty; i++) expanded.push(code);
+        });
+        return { total: Math.round(total * 100) / 100, expanded, uniqueCount };
+    }
+
+    function loadUserProsthPresets() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(PROSTH_PRESETS_KEY) || '{}');
+            return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+        } catch(e) { return {}; }
+    }
+    window.loadUserProsthPresets = loadUserProsthPresets;
+
+    function saveUserProsthPresets(obj) {
+        try { localStorage.setItem(PROSTH_PRESETS_KEY, JSON.stringify(obj || {})); } catch(e){}
+    }
+
+    function loadDeletedProsthPresets() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(PROSTH_PRESETS_DEL_KEY) || '{}');
+            return (raw && typeof raw === 'object' && !Array.isArray(raw)) ? raw : {};
+        } catch(e) { return {}; }
+    }
+    window.loadDeletedProsthPresets = loadDeletedProsthPresets;
+
+    function saveDeletedProsthPresets(obj) {
+        try { localStorage.setItem(PROSTH_PRESETS_DEL_KEY, JSON.stringify(obj || {})); } catch(e){}
+    }
+
+    function loadProsthRecentBuilds() {
+        try {
+            const raw = JSON.parse(localStorage.getItem(PROSTH_RECENT_KEY) || '[]');
+            return Array.isArray(raw) ? raw.slice(0, MAX_RECENT_PROSTH_BUILDS) : [];
+        } catch(e) { return []; }
+    }
+    window.loadProsthRecentBuilds = loadProsthRecentBuilds;
+
+    function saveProsthRecentBuilds(arr) {
+        const clean = Array.isArray(arr) ? arr.slice(0, MAX_RECENT_PROSTH_BUILDS) : [];
+        try { localStorage.setItem(PROSTH_RECENT_KEY, JSON.stringify(clean)); } catch(e){}
+    }
+
+    function getLevelShort(lvl) {
+        if (lvl === 'transtibial') return 'BK';
+        if (lvl === 'kd') return 'KD';
+        return 'AK';
+    }
+
+    function getSideShort(side) {
+        if (side === 'bilateral') return 'Bilat';
+        if (side === 'left') return 'Left';
+        return 'Right';
+    }
+
+    function formatProsthBuildLabel(entry) {
+        const live = computeCodesTotalAndList(entry.codes || {});
+        const datePart = entry.dateLabel || new Date(entry.savedAt || Date.now()).toLocaleDateString('en-US', { month: '2-digit', day: '2-digit' });
+        const tagPart = entry.tag ? ` [${entry.tag}]` : '';
+        return `${datePart} — ${getSideShort(entry.side)} ${entry.levelShort || getLevelShort(entry.level)}${tagPart} ($${live.total.toFixed(2)})`;
+    }
+
+    function mergeProsthCloudPayload(remotePayload) {
+        if (!remotePayload || typeof remotePayload !== 'object') return false;
+        const localPresets = loadUserProsthPresets();
+        const localDeleted = loadDeletedProsthPresets();
+        const remotePresets = (remotePayload.presets && typeof remotePayload.presets === 'object') ? remotePayload.presets : {};
+        const remoteDeleted = (remotePayload.deletedPresets && typeof remotePayload.deletedPresets === 'object') ? remotePayload.deletedPresets : {};
+
+        const mergedDeleted = { ...localDeleted };
+        Object.keys(remoteDeleted).forEach(k => {
+            mergedDeleted[k] = Math.max(Number(mergedDeleted[k] || 0), Number(remoteDeleted[k] || 0));
+        });
+
+        const mergedPresets = {};
+        const allNames = new Set([...Object.keys(localPresets), ...Object.keys(remotePresets)]);
+        allNames.forEach(name => {
+            const lp = localPresets[name];
+            const rp = remotePresets[name];
+            const lTs = lp ? Number(lp.updatedAt || 0) : -1;
+            const rTs = rp ? Number(rp.updatedAt || 0) : -1;
+            const delTs = Number(mergedDeleted[name] || 0);
+            const newest = lTs >= rTs ? lp : rp;
+            const newestTs = Math.max(lTs, rTs);
+            if (newest && newestTs > delTs) {
+                mergedPresets[name] = newest;
+            }
+        });
+
+        const localBuilds = loadProsthRecentBuilds();
+        const remoteBuilds = Array.isArray(remotePayload.recentBuilds) ? remotePayload.recentBuilds : [];
+        const byId = new Map();
+        [...localBuilds, ...remoteBuilds].forEach(b => {
+            if (!b || !b.id || !b.codes || typeof b.codes !== 'object') return;
+            const prev = byId.get(b.id);
+            if (!prev || Number(b.savedAt || 0) > Number(prev.savedAt || 0)) {
+                byId.set(b.id, b);
+            }
+        });
+        const mergedBuilds = Array.from(byId.values())
+            .sort((a, b) => Number(b.savedAt || 0) - Number(a.savedAt || 0))
+            .slice(0, MAX_RECENT_PROSTH_BUILDS);
+
+        saveUserProsthPresets(mergedPresets);
+        saveDeletedProsthPresets(mergedDeleted);
+        saveProsthRecentBuilds(mergedBuilds);
+
+        if (currentCustNoteId === PROSTH_EVAL_ID) {
+            renderProsthCoderPanel();
+        } else {
+            renderProsthDeliveryLoader();
+        }
+        return true;
+    }
+    window.mergeProsthCloudPayload = mergeProsthCloudPayload;
+
+    async function pullProsthDataFromGitHubCloud() {
+        const owner = localStorage.getItem('github_owner') || 'Mobstaj';
+        const repo = localStorage.getItem('github_repo') || 'audubonwalk';
+        if (!owner || !repo) return false;
+        const token = localStorage.getItem('github_pat') || '';
+        const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/prosthetic_presets.json?t=${Date.now()}`;
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/prosthetic_presets.json?ref=main&t=${Date.now()}`;
+
+        try {
+            let remoteData = null;
+            if (token) {
+                try {
+                    const authHeader = token.startsWith('github_pat_') || token.startsWith('ghp_') ? `Bearer ${token}` : `token ${token}`;
+                    const apiRes = await fetch(apiUrl, {
+                        cache: 'no-store',
+                        headers: { "Authorization": authHeader, "Accept": "application/vnd.github.v3+json", "User-Agent": "Audubon-Walk-Sync" }
+                    });
+                    if (apiRes.ok) {
+                        const data = await apiRes.json();
+                        if (data && data.content) {
+                            remoteData = JSON.parse(decodeURIComponent(escape(atob(data.content.replace(/\s/g, '')))));
+                        }
+                    }
+                } catch(e){}
+            }
+            if (!remoteData) {
+                const res = await fetch(rawUrl, { cache: 'no-store' });
+                if (!res.ok) return false;
+                remoteData = await res.json();
+            }
+            // Only accept schema matching prosthetic_presets.json so template-only mock responses are safely ignored
+            if (!remoteData || typeof remoteData !== 'object' || Number(remoteData.version) !== 1 || typeof remoteData.presets !== 'object') {
+                return false;
+            }
+            return mergeProsthCloudPayload(remoteData);
+        } catch(e) {
+            return false;
+        }
+    }
+    window.pullProsthDataFromGitHubCloud = pullProsthDataFromGitHubCloud;
+
+    async function pushProsthDataToGitHubCloud(opts = {}) {
+        const owner = localStorage.getItem('github_owner') || 'Mobstaj';
+        const repo = localStorage.getItem('github_repo') || 'audubonwalk';
+        const token = localStorage.getItem('github_pat') || '';
+        if (!owner || !repo || !token) return false;
+
+        const localPresets = loadUserProsthPresets();
+        const localDeleted = loadDeletedProsthPresets();
+        const localBuilds = loadProsthRecentBuilds();
+        if (opts.onlyIfLocalData && !Object.keys(localPresets).length && !Object.keys(localDeleted).length && !localBuilds.length) {
+            return false;
+        }
+
+        const url = `https://api.github.com/repos/${owner}/${repo}/contents/prosthetic_presets.json`;
+        const authHeader = token.startsWith('github_pat_') || token.startsWith('ghp_') ? `Bearer ${token}` : `token ${token}`;
+        const headers = {
+            "Authorization": authHeader,
+            "Accept": "application/vnd.github.v3+json",
+            "Content-Type": "application/json",
+            "User-Agent": "Audubon-Walk-Sync"
+        };
+
+        try {
+            let sha = null;
+            const getRes = await fetch(url + `?t=${Date.now()}`, { headers });
+            if (getRes.ok) {
+                const existing = await getRes.json();
+                sha = existing.sha;
+                if (existing.content) {
+                    try {
+                        const remoteData = JSON.parse(decodeURIComponent(escape(atob(existing.content.replace(/\s/g, '')))));
+                        if (remoteData && Number(remoteData.version) === 1 && typeof remoteData.presets === 'object') {
+                            mergeProsthCloudPayload(remoteData);
+                        }
+                    } catch(e){}
+                }
+            }
+            const payload = {
+                version: 1,
+                updatedAt: Date.now(),
+                presets: loadUserProsthPresets(),
+                deletedPresets: loadDeletedProsthPresets(),
+                recentBuilds: loadProsthRecentBuilds()
+            };
+            const base64Content = btoa(unescape(encodeURIComponent(JSON.stringify(payload, null, 2))));
+            const putBody = { message: "Sync prosthetic presets & recent builds", content: base64Content };
+            if (sha) putBody.sha = sha;
+            const putRes = await fetch(url, { method: 'PUT', headers, body: JSON.stringify(putBody) });
+            return !!putRes.ok;
+        } catch(e) {
+            return false;
+        }
+    }
+    window.pushProsthDataToGitHubCloud = pushProsthDataToGitHubCloud;
+
+    function getSelectedProsthItems() {
+        const items = [];
+        const cats = getCatalogForLevel(prosthLevel);
+        cats.forEach(cat => {
+            cat.codes.forEach(c => {
+                const qty = Number(prosthQtyMap[c.code] || 0);
+                if (qty > 0) {
+                    const unit = getProsthPrice(c.code);
+                    items.push({
+                        code: c.code,
+                        description: c.description,
+                        qty,
+                        unitPrice: unit,
+                        lineTotal: Math.round(unit * qty * 100) / 100
+                    });
+                }
+            });
+        });
+        return items;
+    }
+
+    function recordProsthRecentBuild(optionalTag = '') {
+        const items = getSelectedProsthItems();
+        if (!items.length) return null;
+        const codes = {};
+        items.forEach(it => { codes[it.code] = it.qty; });
+        const now = new Date();
+        const dateKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+        const dateLabel = `${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+        const side = currentCustOptions.side || 'right';
+        const levelShort = getLevelShort(prosthLevel);
+        const total = Math.round(items.reduce((s, i) => s + i.lineTotal, 0) * 100) / 100;
+        const domTag = document.getElementById('prosth-build-tag-input')?.value || '';
+        const cleanTag = String(optionalTag || domTag || '').trim();
+        const sig = JSON.stringify(Object.keys(codes).sort().map(k => [k, codes[k]]));
+
+        const recent = loadProsthRecentBuilds();
+        const top = recent[0];
+        const topSig = top && top.codes ? JSON.stringify(Object.keys(top.codes).sort().map(k => [k, top.codes[k]])) : '';
+        let entry;
+        if (top && top.dateKey === dateKey && top.level === prosthLevel && top.side === side && topSig === sig && (cleanTag === (top.tag || ''))) {
+            top.savedAt = Date.now();
+            top.total = total;
+            top.codeCount = items.length;
+            top.label = formatProsthBuildLabel(top);
+            entry = top;
+        } else {
+            entry = {
+                id: 'build-' + Date.now() + '-' + Math.random().toString(36).slice(2, 5),
+                savedAt: Date.now(),
+                dateKey,
+                dateLabel,
+                level: prosthLevel,
+                levelShort,
+                side,
+                tag: cleanTag,
+                codes,
+                codeCount: items.length,
+                total
+            };
+            entry.label = formatProsthBuildLabel(entry);
+            recent.unshift(entry);
+        }
+        saveProsthRecentBuilds(recent.slice(0, MAX_RECENT_PROSTH_BUILDS));
+        if (currentCustNoteId === PROSTH_EVAL_ID) renderProsthCoderPanel();
+        pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+        return entry;
+    }
+    window.recordProsthRecentBuild = recordProsthRecentBuild;
+
+    window.saveCurrentProsthBuildNow = function() {
+        const inp = document.getElementById('prosth-build-tag-input');
+        const tag = inp ? inp.value.trim() : '';
+        const saved = recordProsthRecentBuild(tag);
+        if (!saved) { alert('Select at least 1 L-code before saving a build.'); return; }
+        if (inp) inp.value = '';
+    };
+
+    window.loadProsthRecentBuild = function(buildId) {
+        if (!buildId) return;
+        const found = loadProsthRecentBuilds().find(b => b.id === buildId);
+        if (!found) return;
+        const targetLvl = ['transtibial', 'transfemoral', 'kd'].includes(found.level) ? found.level : 'transtibial';
+        prosthLevel = targetLvl;
+        prosthQtyByLevel[targetLvl] = { ...(found.codes || {}) };
+        prosthQtyMap = prosthQtyByLevel[targetLvl];
+        syncProsthLevelToExam(targetLvl);
+        syncProsthSide(found.side || 'right', false);
+        renderCustomPickersContainer(getCurrentCustRawText());
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    function isProsthDeliveryNote(noteId, note) {
+        if (!noteId || noteId === PROSTH_EVAL_ID) return false;
+        const title = String((note && note.title) || '');
+        const cat = String((note && note.category) || '');
+        if (/\beval/i.test(noteId) || /\bevaluat/i.test(title)) return false;
+        if (['bk-suction-prosthesis-w-all-pro-foot-delivery', 'bk-socket-lock-delivery', 'bk-supplies-delivery'].includes(noteId)) return true;
+        if (/^Lower Prosthetics$/i.test(cat)) return true;
+        return /\b(?:prosth|bk\s+suction|bk\s+socket|bk\s+supplies|ak\s+suction|ak\s+socket|ak\s+supplies)\b/i.test(title);
+    }
+
+    function renderProsthDeliveryLoader() {
+        const loader = document.getElementById('prosth-delivery-loader');
+        if (!loader) return;
+        const customNotes = initializeTemplateNotes();
+        const note = customNotes[currentCustNoteId];
+        if (!isProsthDeliveryNote(currentCustNoteId, note)) {
+            loader.style.display = 'none';
+            return;
+        }
+        loader.style.display = 'flex';
+        const recent = loadProsthRecentBuilds();
+        const selectedId = activeProsthDeliveryBuild ? activeProsthDeliveryBuild.id : '';
+        const opts = recent.map(b =>
+            `<option value="${escapeSyncHtml(b.id)}" ${b.id === selectedId ? 'selected' : ''}>${escapeSyncHtml(formatProsthBuildLabel(b))}</option>`
+        ).join('');
+        const liveInfo = activeProsthDeliveryBuild ? computeCodesTotalAndList(activeProsthDeliveryBuild.codes) : null;
+        const appendChecked = !!(document.getElementById('prosth-del-append-codes')?.checked);
+
+        loader.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <label style="font-size:10.5px; font-weight:bold; color:#007BFF; text-transform:uppercase; margin:0;">&#129471; Pull Auto-Saved Prosthesis Build (Revenue)</label>
+                ${activeProsthDeliveryBuild ? `<span style="font-size:11px; font-weight:bold; color:#28a745;">Linked: $${liveInfo.total.toFixed(2)} (${liveInfo.uniqueCount} codes)</span>` : `<span style="font-size:10.5px; color:var(--muted);">${recent.length} saved</span>`}
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+                <select id="prosth-del-build-select" onchange="applyRecentBuildToDelivery(this.value)" style="flex:1; min-width:0; padding:5px 8px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px; font-weight:600;">
+                    <option value="">-- Use template default pricing --</option>
+                    ${opts}
+                </select>
+                ${activeProsthDeliveryBuild ? `<button type="button" class="action-btn" style="background:#6c757d; font-size:10.5px; padding:5px 8px;" onclick="applyRecentBuildToDelivery('')">Clear</button>` : ''}
+            </div>
+            ${activeProsthDeliveryBuild ? `
+                <label style="display:flex; align-items:center; gap:6px; font-size:11px; cursor:pointer; user-select:none;">
+                    <input type="checkbox" id="prosth-del-append-codes" ${appendChecked ? 'checked' : ''} onchange="updateCustNotePreview()">
+                    Append itemized L-codes (${liveInfo.uniqueCount} codes) to delivery note
+                </label>
+            ` : ''}
+        `;
+    }
+
+    window.applyRecentBuildToDelivery = function(buildId) {
+        if (!buildId) {
+            activeProsthDeliveryBuild = null;
+        } else {
+            const found = loadProsthRecentBuilds().find(b => b.id === buildId);
+            activeProsthDeliveryBuild = found || null;
+            if (found && found.side) {
+                currentCustOptions.side = found.side;
+                document.querySelectorAll('[data-group="side"]').forEach(b => {
+                    b.classList.toggle('active', b.getAttribute('data-val') === found.side);
+                });
+            }
+        }
+        renderProsthDeliveryLoader();
+        refreshCustPriceBadge();
+        updateCustNotePreview();
+    };
+
+    function getProsthPickerByLabel(labelRegex) {
+        const rawText = getCurrentCustRawText();
+        return detectCustomPickers(rawText).find(p => labelRegex.test(p.label));
+    }
+
+    function getExamExpectedKLevel() {
+        const kp = getProsthPickerByLabel(/expected\s*k-?level/i);
+        if (!kp) return 'K3';
+        const val = (currentCustOptions.customPickers && currentCustOptions.customPickers[kp.fullTag]) || kp.options[0] || '';
+        const m = String(val).match(/\bK([0-4])\b/i);
+        return m ? `K${m[1]}` : 'K3';
+    }
+
+    function setExamPickerByLabel(labelRegex, matchOptionFn) {
+        const p = getProsthPickerByLabel(labelRegex);
+        if (!p) return false;
+        const matched = p.options.find(matchOptionFn);
+        if (!matched) return false;
+        currentCustOptions.customPickers = currentCustOptions.customPickers || {};
+        if (currentCustOptions.customPickers[p.fullTag] === matched) return false;
+        currentCustOptions.customPickers[p.fullTag] = matched;
+        return true;
+    }
+
+    function syncProsthLevelToExam(lvl) {
+        if (isSyncingProsth) return;
+        isSyncingProsth = true;
+        try {
+            const targetRegex = lvl === 'transtibial'
+                ? /transtibial|\bBK\b/i
+                : (lvl === 'kd' ? /disarticulation|\bKD\b/i : /transfemoral|\bAK\b/i);
+            const changed = setExamPickerByLabel(/^amputation\s*level$/i, opt => targetRegex.test(opt));
+            if (changed) {
+                renderCustomPickersContainer(getCurrentCustRawText());
+            }
+        } finally {
+            isSyncingProsth = false;
+        }
+    }
+
+    window.setExamExpectedKLevel = function(kLevelStr) {
+        if (isSyncingProsth) return;
+        isSyncingProsth = true;
+        try {
+            const rx = new RegExp(`\\b${kLevelStr}\\b`, 'i');
+            setExamPickerByLabel(/expected\s*k-?level/i, opt => rx.test(opt));
+            renderCustomPickersContainer(getCurrentCustRawText());
+            renderProsthCoderPanel();
+            if (typeof updateCustNotePreview === 'function') updateCustNotePreview();
+        } finally {
+            isSyncingProsth = false;
+        }
+    };
+
+    window.syncProsthSide = function(sideVal, fromCustOption = false) {
+        const normSide = ['left', 'right', 'bilateral'].includes(sideVal) ? sideVal : 'right';
+        currentCustOptions.side = normSide;
+        if (!fromCustOption) {
+            document.querySelectorAll('[data-group="side"]').forEach(b => {
+                b.classList.toggle('active', b.getAttribute('data-val') === normSide);
+            });
+        }
+        const cp = getProsthPickerByLabel(/contralateral\s*limb/i);
+        if (cp) {
+            const curContra = String((currentCustOptions.customPickers && currentCustOptions.customPickers[cp.fullTag]) || cp.options[0] || '');
+            if (normSide === 'bilateral') {
+                setExamPickerByLabel(/contralateral\s*limb/i, opt => /bilateral\s+amputee/i.test(opt));
+            } else if (/bilateral\s+amputee/i.test(curContra)) {
+                setExamPickerByLabel(/contralateral\s*limb/i, opt => /intact\s+skin/i.test(opt));
+            }
+            renderCustomPickersContainer(getCurrentCustRawText());
+        }
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    window.scaleProsthQuantities = function(factor) {
+        const nextMap = {};
+        Object.keys(prosthQtyMap).forEach(code => {
+            const q = Number(prosthQtyMap[code] || 0);
+            if (q > 0) {
+                nextMap[code] = factor >= 1 ? Math.round(q * factor) : Math.max(1, Math.round(q * factor));
+            }
+        });
+        prosthQtyByLevel[prosthLevel] = nextMap;
+        prosthQtyMap = nextMap;
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    function computeDynamicProsthSummaryText() {
+        const items = getSelectedProsthItems();
+        if (!items.length) return '';
+        const sideVal = currentCustOptions.side || 'right';
+        const sideTitle = sideVal === 'bilateral' ? 'Bilateral' : (sideVal === 'left' ? 'Left' : 'Right');
+        const levelLabel = prosthLevel === 'transtibial'
+            ? 'Transtibial (BK)'
+            : (prosthLevel === 'kd' ? 'Knee Disarticulation (KD)' : 'Transfemoral (AK)');
+        const lines = [`PROSTHETIC PRESCRIPTION & SELECTED L-CODES (${sideTitle} ${levelLabel}):`];
+        items.forEach(it => {
+            lines.push(`- ${it.code} (Qty ${it.qty}): ${it.description}`);
+        });
+
+        const selectedMap = new Map(items.map(i => [i.code, i.qty]));
+        const justs = [];
+        COMPONENT_JUSTIFICATION_RULES.forEach(rule => {
+            const matched = rule.codes.filter(c => selectedMap.has(c));
+            if (matched.length) {
+                let extra = '';
+                if (rule.dynamicQty) {
+                    const maxQ = Math.max(...matched.map(c => selectedMap.get(c) || 1));
+                    if (maxQ > 1) {
+                        extra = ` (Qty ${maxQ} requested for iterative brim/relief refinement and alignment validation)`;
+                    }
+                }
+                justs.push(`• ${rule.title} (${matched.join('/')}): ${rule.body}${extra}`);
+            }
+        });
+        if (justs.length) {
+            lines.push('');
+            lines.push('COMPONENT JUSTIFICATION:');
+            lines.push(...justs);
+        }
+        return lines.join('\n');
+    }
+
+    function injectProsthTemplateAndHooks() {
+        const pickersContainer = document.getElementById('cust-custom-pickers-container');
+        if (pickersContainer && pickersContainer.parentNode && !document.getElementById('prosth-subtabs-bar')) {
+            const delLoader = document.createElement('div');
+            delLoader.id = 'prosth-delivery-loader';
+            delLoader.className = 'prosth-del-loader';
+            pickersContainer.parentNode.insertBefore(delLoader, pickersContainer);
+
+            const subtabs = document.createElement('div');
+            subtabs.id = 'prosth-subtabs-bar';
+            subtabs.className = 'prosth-subtabs';
+            subtabs.style.display = 'none';
+            subtabs.innerHTML = `
+                <button type="button" id="prosth-tab-coder" class="prosth-subtab-btn active" onclick="switchProsthSubTab('coder')">1. L-Code Builder &amp; DWO (<span id="prosth-coder-count">0</span>)</button>
+                <button type="button" id="prosth-tab-clinical" class="prosth-subtab-btn" onclick="switchProsthSubTab('clinical')">2. Clinical Exam &amp; Eval Note</button>
+            `;
+            pickersContainer.parentNode.insertBefore(subtabs, pickersContainer);
+
+            const coderPanel = document.createElement('div');
+            coderPanel.id = 'prosth-coder-panel';
+            coderPanel.style.display = 'none';
+            pickersContainer.parentNode.insertBefore(coderPanel, pickersContainer.nextSibling);
+        }
+
+        const previewDiv = document.getElementById('cust-note-preview');
+        if (previewDiv && previewDiv.parentNode && !document.getElementById('prosth-dwo-pane')) {
+            const dwoPane = document.createElement('div');
+            dwoPane.id = 'prosth-dwo-pane';
+            dwoPane.style.cssText = 'display:none; flex:1; overflow-y:auto; padding-right:4px;';
+            previewDiv.parentNode.insertBefore(dwoPane, previewDiv.nextSibling);
+        }
+    }
+
+    function loadAllProsthPresets() {
+        return { ...BUILTIN_PROSTH_PRESETS, ...loadUserProsthPresets() };
+    }
+
+    window.applyProsthPreset = function(name) {
+        selectedCustomPresetName = '';
+        if (!name) { renderProsthCoderPanel(); return; }
+        const userPresets = loadUserProsthPresets();
+        if (Object.prototype.hasOwnProperty.call(userPresets, name)) {
+            selectedCustomPresetName = name;
+        }
+        const all = loadAllProsthPresets();
+        const preset = all[name];
+        if (!preset) return;
+        const targetLvl = preset.level || prosthLevel;
+        prosthLevel = targetLvl;
+        prosthQtyByLevel[targetLvl] = { ...(preset.codes || {}) };
+        prosthQtyMap = prosthQtyByLevel[targetLvl];
+        syncProsthLevelToExam(targetLvl);
+        if (preset.kLevel) {
+            const rx = new RegExp(`\\b${preset.kLevel}\\b`, 'i');
+            setExamPickerByLabel(/expected\s*k-?level/i, opt => rx.test(opt));
+        }
+        if (preset.evalCase) {
+            setExamPickerByLabel(/^evaluation\s*case$/i, opt => opt.toLowerCase().includes(preset.evalCase.toLowerCase()));
+        }
+        renderCustomPickersContainer(getCurrentCustRawText());
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    window.saveCustomProsthPreset = function() {
+        const inp = document.getElementById('prosth-new-preset-name');
+        const name = (inp ? inp.value : '').trim();
+        if (!name) { alert('Enter a preset name (e.g. BK Vacuum K3)'); return; }
+        const codes = {};
+        getSelectedProsthItems().forEach(it => { codes[it.code] = it.qty; });
+        if (!Object.keys(codes).length) { alert('Select at least 1 L-code before saving a preset.'); return; }
+        const userPresets = loadUserProsthPresets();
+        userPresets[name] = { level: prosthLevel, kLevel: getExamExpectedKLevel(), codes, updatedAt: Date.now() };
+        saveUserProsthPresets(userPresets);
+        const deleted = loadDeletedProsthPresets();
+        if (deleted[name]) { delete deleted[name]; saveDeletedProsthPresets(deleted); }
+        selectedCustomPresetName = name;
+        renderProsthCoderPanel();
+        pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+        alert(`Saved preset "${name}"!`);
+    };
+
+    window.deleteCustomProsthPreset = function(name) {
+        const target = name || selectedCustomPresetName;
+        if (!target) return;
+        const userPresets = loadUserProsthPresets();
+        if (!Object.prototype.hasOwnProperty.call(userPresets, target)) return;
+        if (!confirm(`Delete custom preset "${target}"?`)) return;
+        delete userPresets[target];
+        saveUserProsthPresets(userPresets);
+        const deleted = loadDeletedProsthPresets();
+        deleted[target] = Date.now();
+        saveDeletedProsthPresets(deleted);
+        selectedCustomPresetName = '';
+        renderProsthCoderPanel();
+        pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+    };
+
+    window.switchProsthLevel = function(lvl, fromExam = false) {
+        const normLvl = ['transtibial', 'transfemoral', 'kd'].includes(lvl) ? lvl : 'transtibial';
+        prosthLevel = normLvl;
+        if (!prosthQtyByLevel[normLvl]) prosthQtyByLevel[normLvl] = {};
+        prosthQtyMap = prosthQtyByLevel[normLvl];
+        if (!fromExam) syncProsthLevelToExam(normLvl);
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    window.adjustProsthQty = function(code, deltaOrVal, isAbsolute = false) {
+        const cur = Number(prosthQtyMap[code] || 0);
+        const next = isAbsolute ? Math.max(0, parseInt(deltaOrVal, 10) || 0) : Math.max(0, cur + deltaOrVal);
+        if (next === 0) delete prosthQtyMap[code];
+        else prosthQtyMap[code] = next;
+        prosthQtyByLevel[prosthLevel] = prosthQtyMap;
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    window.clearProsthCoderSelections = function() {
+        prosthQtyByLevel[prosthLevel] = {};
+        prosthQtyMap = prosthQtyByLevel[prosthLevel];
+        renderProsthCoderPanel();
+        updateProsthOutputs();
+    };
+
+    window.switchProsthSubTab = function(tab) {
+        prosthSubTab = tab;
+        const isCoder = (tab === 'coder');
+        document.getElementById('prosth-tab-coder')?.classList.toggle('active', isCoder);
+        document.getElementById('prosth-tab-clinical')?.classList.toggle('active', !isCoder);
+        const pickers = document.getElementById('cust-custom-pickers-container');
+        const optContainer = document.getElementById('cust-optional-phrases-container');
+        const fields = document.getElementById('cust-fields-container');
+        const coder = document.getElementById('prosth-coder-panel');
+        const previewDiv = document.getElementById('cust-note-preview');
+        const dwoPane = document.getElementById('prosth-dwo-pane');
+        const rightLabel = document.querySelector('.cust-right-col > label');
+
+        if (pickers) pickers.style.display = isCoder ? 'none' : 'contents';
+        if (optContainer) optContainer.style.display = 'none';
+        if (fields) fields.style.display = isCoder ? 'none' : (fields.dataset.origDisplay || fields.style.display);
+        if (coder) coder.style.display = isCoder ? 'block' : 'none';
+
+        if (previewDiv) previewDiv.style.display = isCoder ? 'none' : 'block';
+        if (dwoPane) dwoPane.style.display = isCoder ? 'block' : 'none';
+        if (rightLabel) {
+            rightLabel.textContent = isCoder
+                ? 'Detailed Written Order (DWO) List & Medicare Pricing'
+                : 'Live Formatted Evaluation Note Preview';
+        }
+        if (isCoder) renderProsthDwoPane();
+    };
+
+    function renderProsthCoderPanel() {
+        const panel = document.getElementById('prosth-coder-panel');
+        if (!panel) return;
+        const allPresets = loadAllProsthPresets();
+        const userPresets = loadUserProsthPresets();
+        const presetOpts = Object.keys(allPresets)
+            .filter(k => allPresets[k].level === prosthLevel)
+            .map(k => {
+                const isUser = Object.prototype.hasOwnProperty.call(userPresets, k);
+                const sel = (selectedCustomPresetName === k) ? 'selected' : '';
+                return `<option value="${escapeSyncHtml(k)}" ${sel}>${escapeSyncHtml(isUser ? '★ ' + k : k)}</option>`;
+            })
+            .join('');
+
+        const recent = loadProsthRecentBuilds();
+        const recentOpts = recent.map(b =>
+            `<option value="${escapeSyncHtml(b.id)}">${escapeSyncHtml(formatProsthBuildLabel(b))}</option>`
+        ).join('');
+
+        const curSide = currentCustOptions.side || 'right';
+        const expectedK = getExamExpectedKLevel();
+        const selectedItems = getSelectedProsthItems();
+        const selectedCodes = selectedItems.map(i => i.code);
+        const k3Triggered = selectedCodes.filter(c => K3_REQUIRED_CODES.includes(c));
+        const hasKLevelMismatch = (expectedK === 'K0' || expectedK === 'K1' || expectedK === 'K2') && k3Triggered.length > 0;
+        const hasK2MpkOnly = expectedK === 'K2' && k3Triggered.every(c => c === 'L5856');
+
+        const kCheckHtml = k3Triggered.length === 0
+            ? `<div class="prosth-lcd-check is-ok"><span>&#10003; K-Level Check: Selected codes align with Exam <strong>${expectedK}</strong> potential.</span></div>`
+            : (hasKLevelMismatch
+                ? `<div class="prosth-lcd-check is-warn"><span>&#9888; <strong>K-Level Alert:</strong> ${k3Triggered.join(', ')} typically require${k3Triggered.length === 1 ? 's' : ''} <strong>K3+</strong>${hasK2MpkOnly ? ' (or K2 MPK fall-risk criteria)' : ''}, while Exam Expected K-Level is <strong>${expectedK}</strong>.</span><button type="button" class="action-btn" style="background:#d97706; font-size:10.5px; padding:3px 8px;" onclick="setExamExpectedKLevel('K3')">Set Exam to K3</button></div>`
+                : `<div class="prosth-lcd-check is-ok"><span>&#10003; K-Level Check: Exam <strong>${expectedK}</strong> supports advanced K3+ codes (${k3Triggered.join(', ')}).</span></div>`);
+
+        const bilatBannerHtml = curSide === 'bilateral'
+            ? `<div class="prosth-bilat-banner"><span>Bilateral Fitting Active &mdash; adjust unit quantities as needed:</span><div style="display:flex; gap:5px;"><button type="button" class="action-btn" style="background:#198754; font-size:10.5px; padding:3px 8px;" onclick="scaleProsthQuantities(2)">&times;2 All Qtys</button><button type="button" class="action-btn" style="background:#6c757d; font-size:10.5px; padding:3px 8px;" onclick="scaleProsthQuantities(0.5)">&divide;2 Halve Qtys</button></div></div>`
+            : '';
+
+        const q = prosthCodeSearch.trim().toLowerCase();
+        const cats = getCatalogForLevel(prosthLevel);
+        const catBlocks = cats.map(cat => {
+            const matchingCodes = cat.codes.filter(c => !q || (c.code + ' ' + c.description).toLowerCase().includes(q));
+            if (!matchingCodes.length) return '';
+            const selectedInCat = matchingCodes.filter(c => (prosthQtyMap[c.code] || 0) > 0).length;
+            const rows = matchingCodes.map(c => {
+                const qty = Number(prosthQtyMap[c.code] || 0);
+                const price = getProsthPrice(c.code);
+                return `
+                    <div class="prosth-code-row ${qty > 0 ? 'is-selected' : ''}">
+                        <div class="prosth-qty-wrap">
+                            <button type="button" class="prosth-qty-btn" onclick="adjustProsthQty('${c.code}', -1)">-</button>
+                            <input type="number" class="prosth-qty-val" min="0" value="${qty}" onchange="adjustProsthQty('${c.code}', this.value, true)">
+                            <button type="button" class="prosth-qty-btn" onclick="adjustProsthQty('${c.code}', 1)">+</button>
+                        </div>
+                        <strong style="font-family:Consolas,monospace; color:#1d4ed8;">${c.code}</strong>
+                        <span>${escapeSyncHtml(c.description)}</span>
+                        <span style="text-align:right; color:#28a745; font-weight:bold;">${price ? '$' + price.toFixed(0) : 'N/A'}</span>
+                    </div>
+                `;
+            }).join('');
+            return `
+                <div class="prosth-cat-box">
+                    <div class="prosth-cat-hdr">
+                        <span>${escapeSyncHtml(cat.name)}</span>
+                        <span style="color:${selectedInCat ? '#28a745' : 'var(--muted)'};">${selectedInCat ? selectedInCat + ' selected' : cat.codes.length + ' codes'}</span>
+                    </div>
+                    <div>${rows}</div>
+                </div>
+            `;
+        }).join('');
+
+        const showDelPresetBtn = selectedCustomPresetName && Object.prototype.hasOwnProperty.call(userPresets, selectedCustomPresetName);
+
+        panel.innerHTML = `
+            <div class="prosth-coder-bar">
+                <div class="prosth-level-switch">
+                    <button type="button" class="prosth-level-btn ${prosthLevel === 'transtibial' ? 'active' : ''}" onclick="switchProsthLevel('transtibial')">Below Knee (BK)</button>
+                    <button type="button" class="prosth-level-btn ${prosthLevel === 'transfemoral' ? 'active' : ''}" onclick="switchProsthLevel('transfemoral')">Above Knee (AK)</button>
+                    <button type="button" class="prosth-level-btn ${prosthLevel === 'kd' ? 'active' : ''}" onclick="switchProsthLevel('kd')">Knee Disart (KD)</button>
+                </div>
+                <div class="prosth-lat-switch">
+                    <button type="button" class="prosth-lat-btn ${curSide === 'right' ? 'active' : ''}" onclick="syncProsthSide('right')">Right</button>
+                    <button type="button" class="prosth-lat-btn ${curSide === 'left' ? 'active' : ''}" onclick="syncProsthSide('left')">Left</button>
+                    <button type="button" class="prosth-lat-btn ${curSide === 'bilateral' ? 'active' : ''}" onclick="syncProsthSide('bilateral')">Bilateral</button>
+                </div>
+                ${bilatBannerHtml}
+                ${kCheckHtml}
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="prosth-preset-select" onchange="applyProsthPreset(this.value)" style="flex:1; min-width:140px; padding:5px 8px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                        <option value="">-- Load Quick Preset --</option>
+                        ${presetOpts}
+                    </select>
+                    ${showDelPresetBtn ? `<button type="button" class="action-btn" style="background:#6c757d; font-size:11px; padding:5px 8px;" onclick="deleteCustomProsthPreset('${escapeSyncHtml(selectedCustomPresetName)}')" title="Delete selected custom preset">&times; Del</button>` : ''}
+                    <button type="button" class="action-btn" style="background:#dc3545; font-size:11px; padding:5px 9px;" onclick="clearProsthCoderSelections()">Clear All</button>
+                </div>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <select id="prosth-recent-select" onchange="loadProsthRecentBuild(this.value)" style="flex:1; min-width:160px; padding:5px 8px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                        <option value="">-- Recent Auto-Saved Builds (${recent.length}/${MAX_RECENT_PROSTH_BUILDS}) --</option>
+                        ${recentOpts}
+                    </select>
+                    <input type="text" id="prosth-build-tag-input" placeholder="Tag (optional)..." style="width:105px; padding:5px 7px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11px;">
+                    <button type="button" class="action-btn" style="background:#0d9488; font-size:11px; padding:5px 9px;" onclick="saveCurrentProsthBuildNow()" title="Save snapshot to Recent Builds">Save Build</button>
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" value="${escapeSyncHtml(prosthCodeSearch)}" placeholder="Filter codes (e.g. L5976, vacuum, gel)..." oninput="prosthCodeSearch=this.value; renderProsthCoderPanel();" style="flex:1; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <input type="text" id="prosth-new-preset-name" placeholder="New preset name..." style="flex:1; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                    <button type="button" class="action-btn" style="background:#6f42c1; font-size:11px; padding:5px 10px;" onclick="saveCustomProsthPreset()">Save Preset</button>
+                </div>
+            </div>
+            ${catBlocks}
+        `;
+    }
+
+    function renderProsthDwoPane() {
+        const dwoPane = document.getElementById('prosth-dwo-pane');
+        if (!dwoPane) return;
+        const items = getSelectedProsthItems();
+        if (!items.length) {
+            dwoPane.innerHTML = `<div style="padding:20px; text-align:center; color:var(--muted);">No prosthetic L-codes selected yet. Add codes or pick a preset on the left to build your Detailed Written Order (DWO) list.</div>`;
+            return;
+        }
+        let grandTotal = 0;
+        const itemizedRows = items.map(it => `
+            <tr>
+                <td style="font-weight:bold; width:45px;">${it.qty}</td>
+                <td style="font-family:Consolas,monospace; font-weight:bold; width:85px;">${it.code}</td>
+                <td>${escapeSyncHtml(it.description)}</td>
+            </tr>
+        `).join('');
+
+        const costRows = items.map(it => {
+            grandTotal += it.lineTotal;
+            return `
+                <tr>
+                    <td style="font-family:Consolas,monospace; font-weight:bold;">${it.code}</td>
+                    <td>${escapeSyncHtml(it.description)}</td>
+                    <td style="text-align:right;">$${it.unitPrice.toFixed(2)}</td>
+                    <td style="text-align:center;">${it.qty}</td>
+                    <td style="text-align:right; font-weight:bold;">$${it.lineTotal.toFixed(2)}</td>
+                </tr>
+            `;
+        }).join('');
+
+        dwoPane.innerHTML = `
+            <div class="prosth-dwo-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                    <strong style="font-size:13px;">&#128203; Detailed Written Order (DWO) List</strong>
+                    <button type="button" class="action-btn" style="background:#007BFF; font-size:11.5px; padding:5px 11px;" onclick="copyProsthItemizedDwo()">Copy DWO List</button>
+                </div>
+                <table class="prosth-dwo-table">
+                    <thead><tr><th>Qty</th><th>L-Code</th><th>Short Description</th></tr></thead>
+                    <tbody>${itemizedRows}</tbody>
+                </table>
+            </div>
+            <div class="prosth-dwo-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                    <strong style="font-size:13px;">&#128176; Medicare Cost Summary (Live Schedule)</strong>
+                    <button type="button" class="action-btn" style="background:#28a745; font-size:11.5px; padding:5px 11px;" onclick="copyProsthCostSummary()">Copy Cost Summary</button>
+                </div>
+                <table class="prosth-dwo-table">
+                    <thead><tr><th>L-Code</th><th>Short Description</th><th style="text-align:right;">Unit</th><th style="text-align:center;">Qty</th><th style="text-align:right;">Total</th></tr></thead>
+                    <tbody>
+                        ${costRows}
+                        <tr style="background:rgba(0,123,255,0.08); font-weight:bold;">
+                            <td colspan="4" style="text-align:right;">Estimated Medicare Allowed Total:</td>
+                            <td style="text-align:right; color:#28a745; font-size:14px;">$${grandTotal.toFixed(2)}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+
+    window.copyProsthItemizedDwo = function() {
+        const items = getSelectedProsthItems();
+        if (!items.length) return;
+        recordProsthRecentBuild();
+        const lines = ['Qty\tL-Code\tDescription'];
+        items.forEach(it => lines.push(`${it.qty}\t${it.code}\t${it.description}`));
+        copyTextToClipboard(lines.join('\n')).then(() => alert('Detailed Written Order (DWO) L-code list copied to clipboard!'));
+    };
+
+    window.copyProsthCostSummary = function() {
+        const items = getSelectedProsthItems();
+        if (!items.length) return;
+        recordProsthRecentBuild();
+        let total = 0;
+        const lines = ['L-Code\tDescription\tUnit Price\tQty\tTotal'];
+        items.forEach(it => {
+            total += it.lineTotal;
+            lines.push(`${it.code}\t${it.description}\t$${it.unitPrice.toFixed(2)}\t${it.qty}\t$${it.lineTotal.toFixed(2)}`);
+        });
+        lines.push(`Total:\t$${total.toFixed(2)}`);
+        copyTextToClipboard(lines.join('\n')).then(() => alert('Cost summary copied to clipboard!'));
+    };
+
+    function updateProsthOutputs() {
+        const items = getSelectedProsthItems();
+        const total = items.reduce((s, i) => s + i.lineTotal, 0);
+        const countEl = document.getElementById('prosth-coder-count');
+        if (countEl) countEl.textContent = items.length;
+
+        if (typeof updateCustNotePreview === 'function') updateCustNotePreview();
+        const priceBadge = document.getElementById('cust-popup-price');
+        if (priceBadge && currentCustNoteId === PROSTH_EVAL_ID) {
+            priceBadge.style.display = items.length ? 'inline-block' : 'none';
+            priceBadge.textContent = items.length ? `$${total.toFixed(2)} (${items.length} codes)` : '$0.00';
+        }
+        if (prosthSubTab === 'coder') renderProsthDwoPane();
+    }
+
+    const origComputeBilling = window.computeDynamicCustBilling;
+    if (typeof origComputeBilling === 'function') {
+        window.computeDynamicCustBilling = function(noteId, note) {
+            if (noteId === PROSTH_EVAL_ID) {
+                return {
+                    lcodes: getSelectedProsthItems().map(i => i.code),
+                    price: 0,
+                    isEval: true,
+                    summary: 'Evaluation'
+                };
+            }
+            if (isProsthDeliveryNote(noteId, note) && activeProsthDeliveryBuild && noteId === currentCustNoteId) {
+                const live = computeCodesTotalAndList(activeProsthDeliveryBuild.codes);
+                return {
+                    lcodes: live.expanded,
+                    price: live.total,
+                    isEval: false,
+                    summary: `${activeProsthDeliveryBuild.levelShort || 'BK'} • ${live.uniqueCount} codes`
+                };
+            }
+            return origComputeBilling.apply(this, arguments);
+        };
+    }
+
+    const origRefreshPriceBadge = window.refreshCustPriceBadge;
+    if (typeof origRefreshPriceBadge === 'function') {
+        window.refreshCustPriceBadge = function() {
+            origRefreshPriceBadge.apply(this, arguments);
+            if (currentCustNoteId === PROSTH_EVAL_ID) {
+                const items = getSelectedProsthItems();
+                const total = items.reduce((s, i) => s + i.lineTotal, 0);
+                const priceBadge = document.getElementById('cust-popup-price');
+                if (priceBadge) {
+                    priceBadge.style.display = items.length ? 'inline-block' : 'none';
+                    priceBadge.textContent = items.length ? `$${total.toFixed(2)} (${items.length} codes)` : '$0.00';
+                }
+            }
+        };
+    }
+
+    const origGenerateTailored = window.generateTailoredNoteText;
+    if (typeof origGenerateTailored === 'function') {
+        window.generateTailoredNoteText = function(rawText, forHtmlDisplay = false) {
+            let out = origGenerateTailored.apply(this, arguments);
+            if (currentCustNoteId === PROSTH_EVAL_ID) {
+                const prosthBlock = computeDynamicProsthSummaryText();
+                if (forHtmlDisplay) {
+                    const htmlFormatted = prosthBlock
+                        ? '<mark class="cust-highlight">' + escapeSyncHtml(prosthBlock).replace(/\n/g, '<br>') + '</mark>'
+                        : '<mark class="cust-pending">[Select prosthetic L-codes in L-Code Builder tab to auto-populate prescription &amp; component justification]</mark>';
+                    out = out.replace(/\{\{AUTO_PROSTH_CODES\}\}/g, htmlFormatted);
+                } else {
+                    const plainFormatted = prosthBlock || '[Select prosthetic L-codes in L-Code Builder tab]';
+                    out = out.replace(/\{\{AUTO_PROSTH_CODES\}\}/g, plainFormatted);
+                }
+            } else if (activeProsthDeliveryBuild && document.getElementById('prosth-del-append-codes')?.checked) {
+                const lines = [`Delivered Prosthetic L-Codes (${formatProsthBuildLabel(activeProsthDeliveryBuild)}):`];
+                Object.keys(activeProsthDeliveryBuild.codes || {}).forEach(code => {
+                    const qty = Number(activeProsthDeliveryBuild.codes[code] || 0);
+                    if (qty > 0) lines.push(`- ${code} (Qty ${qty}): ${getProsthCodeDescription(code)}`);
+                });
+                const block = lines.join('\n');
+                out += (forHtmlDisplay ? `<br><br><mark class="cust-highlight">${escapeSyncHtml(block).replace(/\n/g, '<br>')}</mark>` : `\n\n${block}`);
+            }
+            return out;
+        };
+    }
+
+    const origConfirmCopyCust = window.confirmAndCopyCustNote;
+    if (typeof origConfirmCopyCust === 'function') {
+        window.confirmAndCopyCustNote = function() {
+            if (currentCustNoteId === PROSTH_EVAL_ID) {
+                recordProsthRecentBuild();
+            }
+            return origConfirmCopyCust.apply(this, arguments);
+        };
+    }
+
+    const origSetCustOption = window.setCustOption;
+    if (typeof origSetCustOption === 'function') {
+        window.setCustOption = function(group, val, btn) {
+            origSetCustOption.apply(this, arguments);
+            if (currentCustNoteId === PROSTH_EVAL_ID && group === 'side') {
+                syncProsthSide(val, true);
+            }
+        };
+    }
+
+    function handleExamPickerChanged(fullTag) {
+        if (isSyncingProsth || currentCustNoteId !== PROSTH_EVAL_ID) return;
+        const val = String((currentCustOptions.customPickers && currentCustOptions.customPickers[fullTag]) || '');
+        if (/amputation\s*level/i.test(fullTag)) {
+            let mapped = 'transtibial';
+            if (/disarticulation|\bKD\b/i.test(val)) mapped = 'kd';
+            else if (/transfemoral|\bAK\b/i.test(val)) mapped = 'transfemoral';
+            switchProsthLevel(mapped, true);
+        } else if (/k-?level/i.test(fullTag)) {
+            renderProsthCoderPanel();
+        }
+    }
+
+    const origPickerDrop = window.onCustomPickerDropdownChange;
+    if (typeof origPickerDrop === 'function') {
+        window.onCustomPickerDropdownChange = function(select, fullTag, idx) {
+            origPickerDrop.apply(this, arguments);
+            handleExamPickerChanged(fullTag);
+        };
+    }
+
+    const origSetCustomPickerVal = window.setCustomPickerVal;
+    if (typeof origSetCustomPickerVal === 'function') {
+        window.setCustomPickerVal = function(fullTag, val, btn) {
+            origSetCustomPickerVal.apply(this, arguments);
+            handleExamPickerChanged(fullTag);
+        };
+    }
+
+    const origRenderPickers = window.renderCustomPickersContainer;
+    if (typeof origRenderPickers === 'function') {
+        window.renderCustomPickersContainer = function(rawText) {
+            origRenderPickers.apply(this, arguments);
+            if (currentCustNoteId === PROSTH_EVAL_ID) {
+                const container = document.getElementById('cust-custom-pickers-container');
+                if (container) {
+                    container.querySelectorAll('.cust-pill-btn').forEach(btn => {
+                        const txt = btn.textContent.trim();
+                        if (/Residual Limb Measurements/i.test(txt)) {
+                            btn.textContent = btn.classList.contains('active')
+                                ? '✓ Residual Limb Measurements (click to remove)'
+                                : '+ Residual Limb Measurements';
+                        }
+                    });
+                }
+            }
+        };
+    }
+
+    const origOpenCustomize = window.openCustomizeNotePopup;
+    window.openCustomizeNotePopup = function(id) {
+        activeProsthDeliveryBuild = null;
+        const isProsth = (id === PROSTH_EVAL_ID);
+        const subBar = document.getElementById('prosth-subtabs-bar');
+        const coderPanel = document.getElementById('prosth-coder-panel');
+        const dwoPane = document.getElementById('prosth-dwo-pane');
+        const delLoader = document.getElementById('prosth-delivery-loader');
+        const rightLabel = document.querySelector('.cust-right-col > label');
+        const popupEl = document.getElementById('customize-note-popup');
+
+        origOpenCustomize.apply(this, arguments);
+
+        if (popupEl) popupEl.classList.toggle('prosth-eval-active', isProsth);
+        if (subBar) subBar.style.display = isProsth ? 'flex' : 'none';
+        if (isProsth) {
+            if (delLoader) delLoader.style.display = 'none';
+            prosthQtyMap = prosthQtyByLevel[prosthLevel] || {};
+            const rawText = getCurrentCustRawText();
+            const measPhrase = detectOptionalPhrases(rawText).find(p => /Residual Limb Measurements/i.test(p.label));
+            if (measPhrase) {
+                currentCustOptions.optionalPhrases = currentCustOptions.optionalPhrases || {};
+                currentCustOptions.optionalPhrases[measPhrase.fullTag] = true;
+            }
+            syncProsthLevelToExam(prosthLevel);
+            syncProsthSide(currentCustOptions.side || 'right', true);
+            renderCustomPickersContainer(rawText);
+            switchProsthSubTab('coder');
+            updateProsthOutputs();
+        } else {
+            if (coderPanel) coderPanel.style.display = 'none';
+            if (dwoPane) dwoPane.style.display = 'none';
+            if (rightLabel) rightLabel.textContent = 'Live Formatted Note Preview';
+            const pickers = document.getElementById('cust-custom-pickers-container');
+            const previewDiv = document.getElementById('cust-note-preview');
+            if (pickers) pickers.style.display = 'contents';
+            if (previewDiv) previewDiv.style.display = 'block';
+            renderProsthDeliveryLoader();
+        }
+    };
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', injectProsthTemplateAndHooks);
+    } else {
+        injectProsthTemplateAndHooks();
+    }
+})();
 </script>
 </body>
 </html>
