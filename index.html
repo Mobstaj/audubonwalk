@@ -1439,7 +1439,10 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                     <div id="lcode-cat-pills" class="lcode-cat-pills"></div>
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--muted);">
                         <span id="lcode-results-summary">Loading HCPCS database...</span>
-                        <span>&#128161; Click any code to copy, click a template pill to open it, or click <strong>+ Calc</strong> to add to Medicare Calculator.</span>
+                        <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                            <button type="button" id="lcode-open-calc-pill" onclick="switchDrawerTab('medicare')" style="display:none; background:#198754; color:#fff; border:none; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:700; cursor:pointer; align-items:center; gap:5px; box-shadow:0 1px 3px rgba(0,0,0,0.12);" title="Open Medicare Fee Calculator with queued codes"></button>
+                            <span id="lcode-usage-hint">&#128161; Click any code to copy, click a template pill to open it, or click <strong>+ Calc</strong> to queue codes.</span>
+                        </div>
                     </div>
                 </div>
                 <div id="lcode-groups-container"></div>
@@ -12074,6 +12077,7 @@ const PERMANENT_TEMPLATES = [
         } else {
             if (discRow) discRow.style.display = 'none';
         }
+        if (typeof updateLcodeCalcIndicators === 'function') updateLcodeCalcIndicators();
     }
 
     function copyCalcToClipboard() {
@@ -13029,26 +13033,98 @@ const PERMANENT_TEMPLATES = [
         }
     }
 
-    function addLcodeToCalcFromRef(code) {
-        if (typeof calcItems !== 'undefined') {
-            const emptyRow = calcItems.find(it => !it.lcode);
-            let targetRow = emptyRow;
-            if (!targetRow) {
-                const newId = Date.now();
-                calcItems.push({ id: newId, lcode: '', qty: 1, description: '', price: 0, lineTotal: 0 });
-                targetRow = calcItems[calcItems.length - 1];
+    function getCalcCodeQtyMap() {
+        const qtyMap = {};
+        if (typeof calcItems === 'undefined' || !Array.isArray(calcItems)) return qtyMap;
+        calcItems.forEach(it => {
+            const c = String((it && it.lcode) || '').toUpperCase().trim();
+            if (!c) return;
+            const q = Math.max(1, parseInt(it.qty, 10) || 1);
+            qtyMap[c] = (qtyMap[c] || 0) + q;
+        });
+        return qtyMap;
+    }
+
+    function updateLcodeCalcIndicators(flashedCode) {
+        const qtyMap = getCalcCodeQtyMap();
+        const codeKeys = Object.keys(qtyMap);
+        const totalUnits = codeKeys.reduce((sum, k) => sum + qtyMap[k], 0);
+        const totalAmt = (typeof calculateCalcTotal === 'function') ? calculateCalcTotal() : 0;
+
+        const hdrMedBtn = document.getElementById('hdr-tab-medicare');
+        if (hdrMedBtn) {
+            hdrMedBtn.textContent = codeKeys.length > 0 ? `Medicare (${codeKeys.length})` : 'Medicare';
+        }
+
+        const openPill = document.getElementById('lcode-open-calc-pill');
+        if (openPill) {
+            if (codeKeys.length > 0) {
+                const countLabel = (totalUnits > codeKeys.length)
+                    ? `${codeKeys.length} code${codeKeys.length === 1 ? '' : 's'} (${totalUnits} units)`
+                    : `${codeKeys.length} code${codeKeys.length === 1 ? '' : 's'}`;
+                openPill.innerHTML = `&#129518; Open Calc: ${countLabel} &bull; $${totalAmt.toFixed(2)} &rarr;`;
+                openPill.style.display = 'inline-flex';
+            } else {
+                openPill.style.display = 'none';
             }
-            targetRow.lcode = code;
+        }
+
+        document.querySelectorAll('#lcode-groups-container [data-lcode-calc-btn]').forEach(btn => {
+            const code = String(btn.getAttribute('data-lcode-calc-btn') || '').toUpperCase().trim();
+            const q = qtyMap[code] || 0;
+            if (flashedCode && code === flashedCode) {
+                if (btn._calcFlashTimer) clearTimeout(btn._calcFlashTimer);
+                btn.style.background = '#157347';
+                btn.textContent = q > 0 ? `✓ Added (×${q})` : '✓ Added';
+                btn._calcFlashTimer = setTimeout(() => {
+                    btn._calcFlashTimer = null;
+                    const curQ = (getCalcCodeQtyMap()[code] || 0);
+                    btn.style.background = curQ > 0 ? '#198754' : '#007BFF';
+                    btn.textContent = curQ > 0 ? `+ Calc (×${curQ})` : '+ Calc';
+                }, 950);
+                return;
+            }
+            if (!btn._calcFlashTimer) {
+                btn.style.background = q > 0 ? '#198754' : '#007BFF';
+                btn.textContent = q > 0 ? `+ Calc (×${q})` : '+ Calc';
+            }
+        });
+    }
+
+    function addLcodeToCalcFromRef(code) {
+        const normCode = String(code || '').toUpperCase().trim();
+        if (!normCode) return;
+        if (typeof calcItems !== 'undefined') {
             let activePrices = {};
             let activeDescs = {};
             try { activePrices = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
             try { activeDescs = JSON.parse(localStorage.getItem('cmsDescriptions') || '{}'); } catch(e){}
-            const p = (activePrices[code] !== undefined) ? Number(activePrices[code]) : (BUILTIN_CMS_PRICE_MAP[code] || 0);
-            targetRow.price = p;
-            targetRow.lineTotal = (targetRow.qty || 1) * p;
-            targetRow.description = activeDescs[code] || BUILTIN_CMS_DESCRIPTIONS[code] || (typeof BUILTIN_HCPCS_LONG_DESCRIPTIONS !== 'undefined' && BUILTIN_HCPCS_LONG_DESCRIPTIONS[code]) || '';
+            const p = (activePrices[normCode] !== undefined) ? Number(activePrices[normCode]) : (BUILTIN_CMS_PRICE_MAP[normCode] || 0);
+            const desc = activeDescs[normCode] || BUILTIN_CMS_DESCRIPTIONS[normCode] || (typeof BUILTIN_HCPCS_LONG_DESCRIPTIONS !== 'undefined' && BUILTIN_HCPCS_LONG_DESCRIPTIONS[normCode]) || '';
+
+            const existingRow = calcItems.find(it => String(it.lcode || '').toUpperCase().trim() === normCode);
+            if (existingRow) {
+                existingRow.qty = Math.max(1, parseInt(existingRow.qty, 10) || 1) + 1;
+                if (!existingRow.price && p) existingRow.price = p;
+                if (!existingRow.description && desc) existingRow.description = desc;
+                existingRow.lineTotal = existingRow.qty * existingRow.price;
+            } else {
+                const emptyRow = calcItems.find(it => !it.lcode || !String(it.lcode).trim());
+                let targetRow = emptyRow;
+                if (!targetRow) {
+                    const nextId = calcItems.length > 0 ? (Math.max(...calcItems.map(i => Number(i.id) || 0)) + 1) : 1;
+                    calcItems.push({ id: nextId, lcode: '', qty: 1, description: '', price: 0, lineTotal: 0 });
+                    targetRow = calcItems[calcItems.length - 1];
+                }
+                targetRow.lcode = normCode;
+                targetRow.qty = Math.max(1, parseInt(targetRow.qty, 10) || 1);
+                targetRow.price = p;
+                targetRow.lineTotal = targetRow.qty * p;
+                targetRow.description = desc;
+            }
         }
-        switchDrawerTab('medicare');
+        if (typeof updateCalcTotals === 'function') updateCalcTotals();
+        updateLcodeCalcIndicators(normCode);
     }
 
     function setLcodeCategoryFilter(catId) {
@@ -13170,6 +13246,7 @@ const PERMANENT_TEMPLATES = [
 
         if (!filtered.length) {
             container.innerHTML = `<div style="padding:24px; text-align:center; color:var(--muted); border:1px dashed var(--input-border); border-radius:10px;">No HCPCS / L-codes match your current filter. Try clearing the search box or switching categories.</div>`;
+            updateLcodeCalcIndicators();
             return;
         }
 
@@ -13219,7 +13296,7 @@ const PERMANENT_TEMPLATES = [
                         <div class="lcode-price-col">
                             ${priceHtml}
                             <div style="display:flex; gap:4px;">
-                                <button type="button" class="action-btn" style="background:#007BFF; font-size:10.5px; padding:3px 8px;" onclick="addLcodeToCalcFromRef('${it.code}')" title="Send to Medicare Fee Calculator">+ Calc</button>
+                                <button type="button" class="action-btn" data-lcode-calc-btn="${it.code}" style="background:#007BFF; font-size:10.5px; padding:3px 8px;" onclick="addLcodeToCalcFromRef('${it.code}')" title="Queue in Medicare Fee Calculator">+ Calc</button>
                                 <button type="button" class="action-btn" style="background:#6c757d; font-size:10.5px; padding:3px 8px;" onclick="editLcodeUserNote('${it.code}')" title="Add/edit personal clinic note">&#9998;</button>
                             </div>
                         </div>
@@ -13239,6 +13316,7 @@ const PERMANENT_TEMPLATES = [
                 </div>
             `;
         }).join('');
+        updateLcodeCalcIndicators();
     }
 
     if (document.readyState === 'loading') {
