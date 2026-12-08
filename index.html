@@ -1436,10 +1436,6 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                             <option value="clinic-first">Sort: Clinic-Used First</option>
                         </select>
                         <button type="button" id="lcode-clinic-only-btn" class="action-btn" style="background:#17a2b8; font-size:12px; padding:8px 11px;" onclick="toggleLcodeClinicOnly()">&#11088; Clinic-Used Only: OFF</button>
-                        <label class="action-btn" style="background:#007BFF; font-size:12px; padding:8px 11px; cursor:pointer; margin:0;" title="Upload a new CMS Fee Schedule CSV to update live prices &amp; codes">
-                            &#128194; Upload CMS CSV
-                            <input type="file" accept=".csv" onchange="loadPriceCSVFromInput(this)" style="display:none;">
-                        </label>
                     </div>
                     <div id="lcode-cat-pills" class="lcode-cat-pills"></div>
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; font-size:11.5px; color:var(--muted);">
@@ -7041,6 +7037,16 @@ const PERMANENT_TEMPLATES = [
                 localStorage.setItem('customNotes', JSON.stringify(cn));
                 localStorage.setItem('migrated_diabetic_unified_v4', '1');
             }
+            if (localStorage.getItem('migrated_diabetic_undelete_v44') !== '1') {
+                try {
+                    let dIds = JSON.parse(localStorage.getItem('deletedTemplateIds') || '[]');
+                    if (Array.isArray(dIds) && (dIds.includes('diabetic-shoe-eval') || dIds.includes('diabetic-shoe-delivery'))) {
+                        dIds = dIds.filter(id => id !== 'diabetic-shoe-eval' && id !== 'diabetic-shoe-delivery');
+                        localStorage.setItem('deletedTemplateIds', JSON.stringify(dIds));
+                    }
+                } catch(e){}
+                localStorage.setItem('migrated_diabetic_undelete_v44', '1');
+            }
             if (cn['abduction-sling'] && cn['abduction-sling'].text && (cn['abduction-sling'].text.includes('Breg Atlas, Breg Arc') || cn['abduction-sling'].text.includes('left/right'))) {
                 const permSling = PERMANENT_TEMPLATES.find(p => p.id === 'abduction-sling');
                 if (permSling) {
@@ -7422,12 +7428,29 @@ const PERMANENT_TEMPLATES = [
             .replace(/\{Skin Redness:\s*any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up\}/g, 'any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up');
     }
 
-    function analyzeTemplateSync(localNotes = {}, remoteNotes = {}) {
+    function unmarkTemplatesDeleted(ids = []) {
+        if (!Array.isArray(ids) || !ids.length) return;
+        try {
+            let deletedIds = JSON.parse(localStorage.getItem('deletedTemplateIds') || '[]');
+            if (!Array.isArray(deletedIds) || !deletedIds.length) return;
+            const removeSet = new Set(ids);
+            const filtered = deletedIds.filter(id => !removeSet.has(id));
+            if (filtered.length !== deletedIds.length) {
+                localStorage.setItem('deletedTemplateIds', JSON.stringify(filtered));
+            }
+        } catch(e){}
+    }
+
+    function analyzeTemplateSync(localNotes = {}, remoteNotes = {}, options = {}) {
         const baseline = loadSyncBaseline();
         const permMap = {};
         if (Array.isArray(PERMANENT_TEMPLATES)) {
             PERMANENT_TEMPLATES.forEach(p => { if (p && p.id) permMap[p.id] = p; });
         }
+        let deletedIds = [];
+        try { deletedIds = JSON.parse(localStorage.getItem('deletedTemplateIds') || '[]'); } catch(e){}
+        const deletedSet = new Set(Array.isArray(deletedIds) ? deletedIds : []);
+        const respectDeleted = options && options.respectDeleted === true;
 
         let mergedSafe = { ...localNotes };
         const items = [];
@@ -7461,14 +7484,20 @@ const PERMANENT_TEMPLATES = [
             }
 
             if (!l) {
+                const wasDeletedLocally = deletedSet.has(key);
+                if (wasDeletedLocally && respectDeleted) {
+                    return;
+                }
                 mergedSafe[key] = r;
                 updated = true;
                 const entry = {
                     id: key,
                     title: r.title || key,
-                    kind: 'added',
-                    actionLabel: 'New from Cloud',
-                    reason: 'Template exists remotely but is not on this PC yet.',
+                    kind: wasDeletedLocally ? 'conflict' : 'added',
+                    actionLabel: wasDeletedLocally ? 'Deleted Locally' : 'New from Cloud',
+                    reason: wasDeletedLocally
+                        ? 'Previously deleted on this PC; select Use Incoming to restore it to your template list.'
+                        : 'Template exists remotely but is not on this PC yet.',
                     defaultChoice: 'cloud',
                     localNote: null,
                     remoteNote: r
@@ -7651,24 +7680,51 @@ const PERMANENT_TEMPLATES = [
         }
         if (!owner || !repo) return;
 
-        // Fetch from GitHub raw with timestamp cache-buster to bypass 5-min CDN cache
-        const url = `https://raw.githubusercontent.com/${owner}/${repo}/main/custom_templates.json?t=${Date.now()}`;
+        const token = localStorage.getItem('github_pat') || '';
+        const rawUrl = `https://raw.githubusercontent.com/${owner}/${repo}/main/custom_templates.json?t=${Date.now()}`;
+        const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/custom_templates.json?ref=main&t=${Date.now()}`;
 
         try {
-            const res = await fetch(url);
-            if (!res.ok) {
-                saveSyncStatusInfo({ lastSyncAt: Date.now(), lastMode: 'startup', state: 'offline', message: `Startup cloud check returned HTTP ${res.status}.` });
-                updateSyncStatusIndicators();
-                return;
+            let cloudNotes = null;
+            if (token) {
+                try {
+                    const authHeader = token.startsWith('github_pat_') || token.startsWith('ghp_') ? `Bearer ${token}` : `token ${token}`;
+                    const apiRes = await fetch(apiUrl, {
+                        cache: 'no-store',
+                        headers: {
+                            "Authorization": authHeader,
+                            "Accept": "application/vnd.github.v3+json",
+                            "User-Agent": "Audubon-Walk-Sync"
+                        }
+                    });
+                    if (apiRes.ok) {
+                        const data = await apiRes.json();
+                        if (data && data.content) {
+                            const remoteText = decodeURIComponent(escape(atob(data.content.replace(/\s/g, ''))));
+                            cloudNotes = JSON.parse(remoteText);
+                        }
+                    }
+                } catch(apiErr) {
+                    console.log("GitHub API startup fetch fell back to raw URL:", apiErr);
+                }
             }
-            const cloudNotes = await res.json();
+
+            if (!cloudNotes) {
+                const res = await fetch(rawUrl, { cache: 'no-store' });
+                if (!res.ok) {
+                    saveSyncStatusInfo({ lastSyncAt: Date.now(), lastMode: 'startup', state: 'offline', message: `Startup cloud check returned HTTP ${res.status}.` });
+                    updateSyncStatusIndicators();
+                    return;
+                }
+                cloudNotes = await res.json();
+            }
             if (cloudNotes && typeof cloudNotes === 'object') {
                 let localNotes = {};
                 try {
                     localNotes = JSON.parse(localStorage.getItem('customNotes') || '{}');
                 } catch(e){}
 
-                const analysis = analyzeTemplateSync(localNotes, cloudNotes);
+                const analysis = analyzeTemplateSync(localNotes, cloudNotes, { respectDeleted: true });
                 const realStartupConflicts = analysis.conflicts.filter(c => c.kind === 'conflict' || (c.kind === 'local-newer' && !c.autoSkipStartup && c.localNote && c.localNote.localDirty));
 
                 if (analysis.updated) {
@@ -7782,7 +7838,7 @@ const PERMANENT_TEMPLATES = [
                     const remoteText = decodeURIComponent(escape(atob(data.content.replace(/\s/g, ''))));
                     const remoteNotes = JSON.parse(remoteText);
                     if (remoteNotes && typeof remoteNotes === 'object') {
-                        const analysis = analyzeTemplateSync(localNotes, remoteNotes);
+                        const analysis = analyzeTemplateSync(localNotes, remoteNotes, { respectDeleted: true });
                         const blockingConflicts = analysis.conflicts.filter(c => c.kind === 'conflict');
                         if (blockingConflicts.length > 0) {
                             savePendingCloudConflicts(blockingConflicts.map(c => ({
@@ -9981,6 +10037,7 @@ const PERMANENT_TEMPLATES = [
                 });
 
                 if (review.mode === 'github-push') {
+                    unmarkTemplatesDeleted(syncedIds);
                     const cleanPayload = await pushMergedNotesToGitHubApi(
                         review.owner, review.repo, review.token, review.sha, nextNotes,
                         "Resolve sync conflicts and merge templates"
@@ -9998,6 +10055,7 @@ const PERMANENT_TEMPLATES = [
                     });
                     alert("Success! Sync conflicts resolved and pushed cleanly to GitHub Cloud.");
                 } else {
+                    unmarkTemplatesDeleted(syncedIds);
                     localStorage.setItem('customNotes', JSON.stringify(nextNotes));
                     if (syncedIds.length > 0) {
                         updateBaselineFromNotes(nextNotes, syncedIds);
@@ -10023,6 +10081,7 @@ const PERMANENT_TEMPLATES = [
                 if (conflictArea) conflictArea.style.display = 'none';
                 if (window.initializeTemplateNotes) initializeTemplateNotes();
                 if (window.loadAllNotes) loadAllNotes();
+                if (document.getElementById('manage-popup')?.classList.contains('open')) openManagePopup();
                 if (window.updateDisplay) updateDisplay();
                 renderGitHubSyncBanner();
                 renderSyncSnapshotsList();
@@ -10030,28 +10089,33 @@ const PERMANENT_TEMPLATES = [
                 return;
             }
 
-            // Local O:\ Network Drive import flow
+            // Local file import flow
             const data = (review && review.networkData) || pendingNetworkImportData;
             if (!data) return;
             const importedNotes = data.customNotes || data;
             createSyncSnapshot('Before Master File Import', Object.keys(importedNotes || {}).length, localNotes);
 
+            const restoredLocalIds = [];
             if (review && review.items && review.items.length > 0 && resolvedStrategy === 'selected') {
                 review.items.forEach((item, idx) => {
                     const radio = document.querySelector(`input[name="sync-choice-${idx}"]:checked`);
                     const choice = radio ? radio.value : (item.defaultChoice || 'local');
                     if (choice === 'cloud' && item.remoteNote) {
                         localNotes[item.id] = item.remoteNote;
+                        restoredLocalIds.push(item.id);
                     }
                 });
             } else if (resolvedStrategy === 'overwrite-remote') {
                 for (let key in importedNotes) {
                     localNotes[key] = importedNotes[key];
+                    restoredLocalIds.push(key);
                 }
             } else {
                 const { merged } = mergeTemplateObjects(localNotes, importedNotes);
                 localNotes = merged;
+                Object.keys(localNotes).forEach(k => restoredLocalIds.push(k));
             }
+            unmarkTemplatesDeleted(restoredLocalIds);
 
             clearLocalDirtyFlags(localNotes);
             localStorage.setItem('customNotes', JSON.stringify(localNotes));
