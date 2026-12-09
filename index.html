@@ -10842,13 +10842,12 @@ const PERMANENT_TEMPLATES = [
 
         // Compartment replacement (only when compartment selector is active for this note)
         const compGroup = document.getElementById('cust-group-compartment');
-        const compActive = compGroup && compGroup.style.display !== 'none';
+        const compActive = !!(compGroup && compGroup.style.display !== 'none');
+        const compVal = currentCustOptions.compartment;
+        const compCapText = compVal === 'lateral' ? 'Lateral' : 'Medial';
+        const compLowerText = compVal === 'lateral' ? 'lateral' : 'medial';
+        const compUpperText = compVal === 'lateral' ? 'LAT' : 'MED';
         if (compActive) {
-            const compVal = currentCustOptions.compartment;
-            const compCapText = compVal === 'lateral' ? 'Lateral' : 'Medial';
-            const compLowerText = compVal === 'lateral' ? 'lateral' : 'medial';
-            const compUpperText = compVal === 'lateral' ? 'LAT' : 'MED';
-
             result = result.replace(/Medial\/Lateral/g, wrapHighlight(compCapText));
             result = result.replace(/medial\/lateral/g, wrapHighlight(compLowerText));
             result = result.replace(/MED\/LAT/g, wrapHighlight(compUpperText));
@@ -10882,8 +10881,10 @@ const PERMANENT_TEMPLATES = [
                 processedP = processedP.replace(/Left\s*\/\s*Right/gi, sideCapText);
                 processedP = processedP.replace(/Right\s*\/\s*Left/gi, sideCapText);
                 processedP = processedP.replace(/L\/R/g, sideCapText);
-                processedP = processedP.replace(/Medial\/Lateral/g, compCapText);
-                processedP = processedP.replace(/medial\/lateral/g, compLowerText);
+                if (compActive) {
+                    processedP = processedP.replace(/Medial\/Lateral/g, compCapText);
+                    processedP = processedP.replace(/medial\/lateral/g, compLowerText);
+                }
 
                 // Pronoun replacements for ad-hoc quick phrases
                 processedP = applyPronounReplacements(processedP, isMale, str => str);
