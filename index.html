@@ -1441,6 +1441,92 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             background: rgba(49, 130, 206, 0.14);
             border-color: rgba(99, 179, 237, 0.35);
         }
+        .prosth-sup-panel {
+            background: rgba(0, 123, 255, 0.04);
+            border: 1px solid rgba(0, 123, 255, 0.22);
+            border-radius: 8px;
+            padding: 9px 10px;
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            margin-bottom: 6px;
+        }
+        body.dark .prosth-sup-panel {
+            background: rgba(49, 130, 206, 0.10);
+            border-color: rgba(99, 179, 237, 0.30);
+        }
+        .prosth-sup-row {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 6px;
+            padding: 6px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .prosth-sup-row.is-active {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 1px rgba(13, 110, 253, 0.2);
+        }
+        .prosth-sup-row-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+        .prosth-sup-qty-pills {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            flex-wrap: wrap;
+        }
+        .prosth-sup-pill {
+            border: 1px solid var(--input-border);
+            background: transparent;
+            color: var(--text);
+            border-radius: 4px;
+            padding: 2px 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .prosth-sup-pill.active {
+            background: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+        }
+        .prosth-sup-input {
+            padding: 4px 7px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            background: var(--input-bg);
+            color: var(--input-text);
+            font-size: 11.5px;
+            box-sizing: border-box;
+        }
+        .prosth-sup-misc-row {
+            display: grid;
+            grid-template-columns: 1fr 74px 52px 68px 24px;
+            gap: 5px;
+            align-items: center;
+        }
+        .prosth-sup-summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 6px;
+            padding: 6px 9px;
+            border-radius: 6px;
+            background: rgba(40, 167, 69, 0.12);
+            border: 1px solid rgba(40, 167, 69, 0.35);
+            font-size: 11.5px;
+            font-weight: 700;
+        }
         #customize-note-popup.prosth-eval-active #cust-custom-pickers-container > div:has(> select.cust-select-dropdown) {
             flex: 1 1 210px !important;
             min-width: 0 !important;
@@ -6536,7 +6622,8 @@ const PERMANENT_TEMPLATES = [
   {"id":"custom-1792017337239","title":"Soft cervical collar","price":30.5,"category":"Spine / LSO","lcodes":["L0120"],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a prefabricated soft cervical collar from {Brand / Manufacturer: EZwrap/ Breg / DonJoy/ ProCare}. \n\nClinical Indications \u0026 Subjective Evaluation:\nPatient presents with neck pain and stiffness secondary to {Indication: Acute Cervical Strain/Sprain (Whiplash) / Cervical Radiculopathy with muscle spasm / Cervical Spondylosis flare-up / Post-Operative soft tissue support/ Degenerative disc disease/ severe arthritis}. {+ Muscle Spasm \u0026 Strain: Patient demonstrates significant paracervical and upper trapezius muscle spasms with palpable tenderness and guarded cervical range of motion that impairs daily functional activities.} {+ Radiculopathy Symptoms: Patient reports radiating pain and paresthesias into the upper extremity aggravated by cervical extension/rotation and relieved with neutral alignment.}\n\nFitting, Measurement \u0026 Adjustments:\nHe/she was fit with a {Collar Height: 2 inch/ 2.5 inch / 3.0 inch / 3.5 inch / 4.0 inch} height) {Collar Style: Contoured Foam Cervical Collar / Universal Soft Foam Collar / High-Density Cervical Collar}. The collar was positioned under the mandible and contoured along the jawline down to the sternal notch and clavicles. Rear contact closures were adjusted to provide supportive alignment in neutral cervical posture without restricting swallowing, airway exchange, or vascular structures.\n\nMedical Necessity:\nThe flexible cervical orthosis is reasonable and medically necessary to support fatigued paracervical musculature, provide a kinesthetic reminder to restrict end-range cervical flexion, extension, and rotation, relieve painful muscle spasms, and promote soft tissue healing during functional recovery.\n\nPatient Education \u0026 Safety Guidelines:\nHe/she demonstrated independence with proper donning, doffing, and alignment. {+ Weaning \u0026 Safety Protocol: Patient was instructed on a progressive weaning schedule to avoid muscle atrophy or dependence, limiting wear to acute symptom flare-ups, travel, or resting periods as directed by the physician.} {+ Stockinette Cover: An additional breathable cotton stockinette cover was provided along with laundering instructions for skin protection and hygiene.} Verbal and written care instructions provided; follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Provide external spinal/trunk or joint stabilization, restrict contraindicated planes of motion, maintain anatomical alignment, protect healing structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved proper anatomical contour and fit without respiratory, neurovascular, or skin compromise; patient demonstrated improved postural stability and safe functional mobility during transfers and Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"custom-1793749554684","title":"Cane delivery","price":28,"category":"General","lcodes":[],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a single-point cane to assist with functional ambulation.\n\nCLINICAL INDICATION \u0026 MEDICAL NECESSITY:\nA single-point cane is medically necessary to provide an expanded base of support, partially offload weight-bearing forces from the affected Left/Right lower extremity, reduce fall risk, and improve stability during household and community ambulation.\n\nTECHNICAL FITTING \u0026 CALIBRATION:\nHe/She was fitted with an adjustable single-point aluminum cane.\nHeight Adjustment: With patient standing upright in standard supportive footwear and arms relaxed at sides, overall cane height was adjusted via push-button telescoping shaft so the handle rests at the level of the patient\u0027s greater trochanter / ulnar styloid process.\n\nBiomechanical Verification: Elbow flexion verified at approximately 15°–20° with hand on the grip.\n\nHardware \u0026 Integrity: Brass locking pin securely engaged, anti-rattle safety collar tightened, and slip-resistant rubber tip inspected for secure seating and full floor contact.\n\nGAIT TRAINING \u0026 PATIENT EDUCATION:\nhe/she was instructed on proper gait kinematics, positioning, and safety:\n\nGait Technique: Instructed to hold the cane in the hand opposite the affected Left/Right lower extremity, advancing the cane concurrently with the affected leg, followed by the sound leg.\n\nStair Navigation: Educated on step navigation (\"up with the good, down with the bad\"), leading with the unaffected leg when ascending and the cane alongside the affected leg when descending.\n\nInspection \u0026 Care: Educated on routine maintenance, including monitoring the rubber tip for wear, checking pin engagement before use, and navigating wet or uneven terrain.\n\nHe/She demonstrated independent, steady gait with the device and verbalized understanding of all safety instructions. Manufacturer warranty information provided and delivery documentation completed. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793749554690},
   {"id":"custom-1793910253778","title":"Prosthetic Lower Evaluation","price":0,"category":"Lower Prosthetics","lcodes":[],"fabricationType":"custom","text":"Patient was seen at the North/South office for a comprehensive Left/Right lower extremity prosthetic evaluation for an {Evaluation Case: Initial Prosthesis / Replacement Prosthesis / Replacement Socket Only / Preparatory Prosthesis} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Etiology, Medical History \u0026 Prior Prosthetic Use:\n- Primary Etiology \u0026 Date: {Etiology: Dysvascular peripheral arterial disease / Diabetic complications / Traumatic injury / Oncologic resection / Congenital limb difference / Post-infectious revision} (Date of Amputation: [Amputation Date]).\n- Medical Necessity Basis: {Necessity Basis: Initial definitive or preparatory prosthesis following healed residual limb maturation / Replacement required due to irreversible physiological volume atrophy and bottoming out / Replacement required due to structural fatigue and non-repairable component wear / Documented change in patient functional mobility and residual limb contours}.\n- Comorbidities Affecting Ambulation: {Comorbidities: None significant affecting safe prosthetic ambulation / Type 2 diabetes mellitus with peripheral neuropathy / Peripheral vascular disease (PVD) / Controlled cardiopulmonary disease / Musculoskeletal pain or osteoarthritis / History of falls or balance impairment}.\n- Prior Prosthetic \u0026 Mobility History: {Prior Prosthetic History: Primary prosthetic candidate with no prior prosthesis / Experienced prosthetic user transitioning to updated design / Previous prosthesis over 5 years old or structurally fatigued}. Patient is currently {Assistive Devices: ambulating with an existing worn prosthesis and single-point cane / transferring and ambulating with rolling walker / participating in gait-training physical therapy / utilizing wheelchair prior to fitting}.\n{+Prior Prosthesis Failure Details: Existing prosthesis ([Prior Device \u0026 Age]) exhibits [Socket or Component Deficit], resulting in unsafe fit and compromised ambulation.}\n{+Limb Volume Change Details: Residual limb volume has changed by [Circumferential Change (Increase or Decrease)] with [Sock Ply Count or Change], resulting in compromised socket fit and requiring replacement.}\n\n*Functional K-Level, Motivation \u0026 Environment:\n- Current Functional Level: {Current K-Level: K3 (Community ambulator — variable cadence) / K2 (Limited community ambulator — curbs and stairs) / K1 (Household ambulator — transfers and level surfaces) / K0 (Non-ambulatory — initial post-op fitting or no current prosthesis) / K4 (High-activity ambulator — high impact demands)}.\n- Expected Functional Potential: {Expected K-Level: K3 (Community ambulator — variable cadence and environmental barriers) / K2 (Limited community ambulator — curbs, stairs, and uneven terrain) / K1 (Household ambulator — level surfaces and fixed cadence) / K4 (High-impact activity — exceeds basic ambulation skills)}.\n- K-Level Rationale: {K-Level Progression Rationale: Current and expected functional K-levels are concordant / Expected higher K-level is supported by documented rehabilitation potential, physical therapy participation, intact upper-body strength, and patient motivation}.\n- Motivation \u0026 Goals: {Patient Motivation: Patient expresses a strong desire and motivation to ambulate independently with a prosthesis / Patient expresses motivation to perform safe household transfers and assisted ambulation / Patient is motivated to resume community, vocational, and daily living activities}.\n- Home \u0026 Community Demands: {Home \u0026 Community Environment: Single-story home with entry steps and outdoor uneven terrain / Multi-level home with interior stairs and railings / Regular community ambulation involving curbs, ramps, slopes, and uneven surfaces / Active vocational or caregiving demands requiring prolonged standing and variable cadence}.\n{+Outcome Measures (AMPPRO, TUG, Walk Test): Objective functional testing completed ([Outcome Tool \u0026 Score]), supporting the assigned K-level and balance capacity.}\n{+K2 MPK Fall-Risk Criteria (L5856): Patient satisfies K2 microprocessor knee criteria with documented fall-risk reduction on slopes, stairs, and uneven terrain plus cognitive ability to utilize stumble recovery.}\n\n*Residual Limb \u0026 Contralateral Limb Exam:\n- Shape \u0026 Volume Stability: Residual limb shape is {Limb Shape: conical / cylindrical / bulbous post-op with shrinker compliance / irregular with redundant distal soft tissue}, demonstrating {Volume Stability: stable mature limb volume / moderate diurnal volume fluctuations / active post-operative edema managed with shrinker}.\n- Incision \u0026 Skin Integrity: Surgical incision is {Incision Status: fully healed without erythema or drainage / mature well-healed scar / adherent distal scar requiring elastomeric shear protection}. Skin condition is {Skin Condition: intact without lesions or pressure breakdown / thin fragile scar tissue over bony prominences / localized callusing over pressure-tolerant areas / history of skin grafts or healed ulceration}.\n- Sensation \u0026 Phantom Status: {Sensation \u0026 Phantom Pain: intact protective sensation without limiting phantom pain / diminished distal sensation / mild intermittent non-limiting phantom sensation / localized distal neuroma tenderness accommodated in socket relief}.\n- Proximal ROM \u0026 Strength: Proximal joint range of motion shows {Joint ROM: full anatomical ROM without flexion contracture / mild 5-10 degree flexion contracture accommodated in bench alignment / moderate flexion contracture accommodated biomechanically}. Residual limb MMT is {Limb MMT: 5 of 5 throughout / 4+ of 5 proximal musculature / 4 of 5 with strengthening}; upper-extremity strength and balance are sufficient for safe donning and doffing.\n- Contralateral (Sound) Limb: {Contralateral Limb: intact skin, palpable pulses, full weight-bearing tolerance, and stable single-limb balance / diabetic peripheral neuropathy present requiring protective footwear / mild osteoarthritis or vascular disease benefiting from energy-return shock reduction / bilateral amputee — both lower extremities evaluated}.\n{+Residual Limb Measurements: - Residual Limb Measurements: Length [Limb Length], Circumferences [Limb Circumferences].}\n\n*Impression, Coding \u0026 Component Justification:\n- Impression Method: {Impression Method: 3D digital optical topography scan / Plaster wrap cast / Fiberglass cast / Anatomical caliper measurements}.\n{{AUTO_PROSTH_CODES}}\n\n*Physician Concurrence, Treatment Goals \u0026 Plan:\n- Physician Concurrence: {Physician Concurrence: Ordering physician has evaluated the patient, documented matching K-level and medical necessity in concurrent records, and will co-sign the Detailed Written Order (DWO) / Pending ordering physician face-to-face concurrence records and signed Standard Written Order (SWO) prior to delivery}.\n- Treatment Goals \u0026 Expected Outcomes: Restore comfortable total-contact weight-bearing, optimize triplanar alignment and limb symmetry, prevent shear breakdown, and achieve independent donning, sock-ply management, and safe K-level ambulation. Follow-up scheduled for diagnostic test socket / definitive delivery.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796780000000},
-  {"id":"prosthetic-lower-delivery","lcodes":[],"title":"Prosthetic Lower Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right {Delivery Type: definitive lower extremity prosthesis / preparatory lower extremity prosthesis / custom replacement prosthetic socket mounted to existing components} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Delivered Prosthesis \u0026 Components:\n- Socket \u0026 Interface Design: {Socket Design: Custom laminated carbon fiber total surface bearing socket with flexible inner liner / Custom laminated total surface bearing socket / Custom ischial containment socket with flexible inner liner / Custom sub-ischial socket with flexible inner liner / Custom thermoplastic diagnostic or preparatory socket}.\n- Suspension System: {Suspension System: Suction suspension with sealing sleeve and expulsion valve / Elevated vacuum suspension system / Shuttle lock pin suspension with locking gel liner / Lanyard or strap suspension / Silesian belt or TES belt auxiliary suspension}.\n{{AUTO_PROSTH_DELIVERY_COMPONENTS}}\n\n*Static \u0026 Dynamic Fit, Alignment \u0026 Gait Verification:\n- Socket Fit \u0026 Suspension: Socket demonstrated intimate total-contact weight-bearing with appropriate relief over bony prominences and secure suspension without pistoning, rotation, or focal pressure points.\n- Static \u0026 Dynamic Alignment: Bench, static, and dynamic triplanar alignment were optimized for balanced limb length, smooth rollover, and symmetrical stance-to-swing progression. {+ Knee Unit Verification: Prosthetic knee stance stability, swing phase cadence response, and flexion/extension stops were verified and fine-tuned.}\n- Gait Assessment: Patient ambulated comfortably over {Ambulation Distance: 300 feet / 150 feet / 50 feet / clinic hallway with assistive device} demonstrating {Gait Quality: safe, stable, symmetrical ambulation without significant gait deviations / stable household ambulation with assistive device and steady balance / safe community-level ambulation with variable cadence}.\n- Post-Ambulation Skin Inspection: Residual limb inspected immediately following trial ambulation; skin remained intact without blanching, abrasion, or excessive erythema.\n\n*Supplies Issued, Patient Education \u0026 Follow-Up:\n- Supplies \u0026 Accessories Issued: {*Supplies Issued: Prosthetic ply socks (1-ply, 3-ply, 5-ply) / Gel liners / Suspension sleeves / Liner sheaths / Shrinker or donning aid / Manufacturer charger and documentation (MPK)}.\n- Patient Education: He/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written instructions covering proper donning and doffing sequence, sock-ply volume management, liner and socket hygiene, progressive wearing schedule, daily skin inspection (reporting any redness lasting longer than 15-20 minutes), and warranty/maintenance protocols. {+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n- Follow-Up: Scheduled follow-up {Follow-Up: in 2 weeks for fit and alignment check / in 1 week for initial wear check / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis and delivered components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796800000000}
+  {"id":"prosthetic-lower-delivery","lcodes":[],"title":"Prosthetic Lower Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right {Delivery Type: definitive lower extremity prosthesis / preparatory lower extremity prosthesis / custom replacement prosthetic socket mounted to existing components} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Delivered Prosthesis \u0026 Components:\n- Socket \u0026 Interface Design: {Socket Design: Custom laminated carbon fiber total surface bearing socket with flexible inner liner / Custom laminated total surface bearing socket / Custom ischial containment socket with flexible inner liner / Custom sub-ischial socket with flexible inner liner / Custom thermoplastic diagnostic or preparatory socket}.\n- Suspension System: {Suspension System: Suction suspension with sealing sleeve and expulsion valve / Elevated vacuum suspension system / Shuttle lock pin suspension with locking gel liner / Lanyard or strap suspension / Silesian belt or TES belt auxiliary suspension}.\n{{AUTO_PROSTH_DELIVERY_COMPONENTS}}\n\n*Static \u0026 Dynamic Fit, Alignment \u0026 Gait Verification:\n- Socket Fit \u0026 Suspension: Socket demonstrated intimate total-contact weight-bearing with appropriate relief over bony prominences and secure suspension without pistoning, rotation, or focal pressure points.\n- Static \u0026 Dynamic Alignment: Bench, static, and dynamic triplanar alignment were optimized for balanced limb length, smooth rollover, and symmetrical stance-to-swing progression. {+ Knee Unit Verification: Prosthetic knee stance stability, swing phase cadence response, and flexion/extension stops were verified and fine-tuned.}\n- Gait Assessment: Patient ambulated comfortably over {Ambulation Distance: 300 feet / 150 feet / 50 feet / clinic hallway with assistive device} demonstrating {Gait Quality: safe, stable, symmetrical ambulation without significant gait deviations / stable household ambulation with assistive device and steady balance / safe community-level ambulation with variable cadence}.\n- Post-Ambulation Skin Inspection: Residual limb inspected immediately following trial ambulation; skin remained intact without blanching, abrasion, or excessive erythema.\n\n*Supplies Issued, Patient Education \u0026 Follow-Up:\n- Supplies \u0026 Accessories Issued: {*Supplies Issued: Prosthetic ply socks (1-ply, 3-ply, 5-ply) / Gel liners / Suspension sleeves / Liner sheaths / Shrinker or donning aid / Manufacturer charger and documentation (MPK)}.\n- Patient Education: He/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written instructions covering proper donning and doffing sequence, sock-ply volume management, liner and socket hygiene, progressive wearing schedule, daily skin inspection (reporting any redness lasting longer than 15-20 minutes), and warranty/maintenance protocols. {+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n- Follow-Up: Scheduled follow-up {Follow-Up: in 2 weeks for fit and alignment check / in 1 week for initial wear check / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis and delivered components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796800000000},
+  {"id":"custom-1795449959103","lcodes":[],"title":"Prosthetic Supplies Misc","category":"Lower Prosthetics","price":0,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of Left/Right {Amputation Level: Transtibial (BK) / Transfemoral (AK)} prosthetic replacement supplies and components.\n\n*Delivered Prosthetic Supplies \u0026 Components:\n{{AUTO_PROSTH_SUPPLIES}}\n\n*Clinical Fit, Verification \u0026 Medical Necessity:\n- Replacement Rationale: {Replacement Rationale: Routine replacement of worn prosthetic consumables to maintain intimate socket fit, suspension integrity, and residual limb skin protection / Residual limb volume change requiring updated liners, sleeves, or sock plies / Structural wear or damage to prosthetic foot shell or componentry requiring replacement to maintain safe ambulation}.\n- Fit \u0026 Function Check: {Fit Verification: Delivered items were donned and verified in clinic for proper sizing, intimate total-contact fit, secure suspension, and safe ambulation without focal pressure or pistoning / Delivered supplies were sized to match existing prosthetic system specifications; patient verbalized comfort and demonstrated proper application}.\n- Residual Limb Skin Check: {Skin Check: Residual limb skin inspected and noted intact without erythema, breakdown, or irritation / No acute skin concerns reported by patient}.\n\n*Patient Education \u0026 Follow-Up:\n- Care \u0026 Hygiene Instructions: He/she {+ Caregiver Present: and caregiver present }was educated on proper donning and doffing, daily liner/sleeve washing and drying, sock-ply volume management, routine inspection of components for wear, and daily residual limb skin checks (reporting any redness lasting longer than 15-20 minutes). {+ Proof of Delivery Signed: Proof of Delivery signed by patient and placed in chart.}\n- Follow-Up: Follow-up {Follow-Up: PRN / in 2 weeks if fit or volume issues arise}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthetic supplies and components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796810000000}
 ];
 
     const BUILTIN_DESCRIPTIONS = {
@@ -8347,6 +8434,14 @@ const PERMANENT_TEMPLATES = [
                     if (template.id === 'custom-1793910253778' && (!finalText || !finalText.includes('{{AUTO_PROSTH_CODES}}') || existing.category === 'General')) {
                         finalText = template.text;
                         existing.category = template.category || 'Lower Prosthetics';
+                        existing.lastUpdated = Math.max(Number(existing.lastUpdated || 0), Number(template.lastUpdated || Date.now()));
+                        existing.isTemplate = true;
+                    }
+                    if (template.id === 'custom-1795449959103' && (!finalText || !finalText.includes('{{AUTO_PROSTH_SUPPLIES}}') || existing.category === 'General')) {
+                        finalText = template.text;
+                        existing.category = template.category || 'Lower Prosthetics';
+                        existing.title = template.title;
+                        existing.price = 0;
                         existing.lastUpdated = Math.max(Number(existing.lastUpdated || 0), Number(template.lastUpdated || Date.now()));
                         existing.isTemplate = true;
                     }
@@ -13632,6 +13727,7 @@ const PERMANENT_TEMPLATES = [
 (function() {
     const PROSTH_EVAL_ID = 'custom-1793910253778';
     const PROSTH_DELIVERY_ID = 'prosthetic-lower-delivery';
+    const PROSTH_SUPPLIES_ID = 'custom-1795449959103';
     const PROSTH_PRESETS_KEY = 'audubon_prosth_presets';
     const PROSTH_PRESETS_DEL_KEY = 'audubon_prosth_presets_deleted';
     const PROSTH_RECENT_KEY = 'audubon_prosth_recent_builds';
@@ -13952,6 +14048,388 @@ const PERMANENT_TEMPLATES = [
     let activeProsthDeliveryBuild = null;
     let prosthDeliveryIncludeComponents = true;
     let isSyncingProsth = false;
+
+    const PROSTH_LINER_TYPES = [
+        { code: 'L5673', label: 'Locking Gel Liner' },
+        { code: 'L5679', label: 'Cushion / Non-Locking Liner' },
+        { code: 'L5681', label: 'Custom Locking Liner' },
+        { code: 'L5683', label: 'Custom Cushion Liner' }
+    ];
+
+    function createDefaultProsthSuppliesState() {
+        return {
+            level: 'transtibial',
+            liners: { qty: 0, type: 'L5673', note: '' },
+            sleeves: { qty: 0, note: '' },
+            sheaths: { qty: 0, note: '' },
+            singlePly: { qty: 0, note: '' },
+            multiPly: { qty: 0, note: '' },
+            shrinkers: { qty: 0, note: '' },
+            footShell: { qty: 0, note: '' },
+            spectraSock: { qty: 0, note: '', unitPrice: 0 },
+            miscItems: []
+        };
+    }
+    let prosthSuppliesState = createDefaultProsthSuppliesState();
+
+    function getProsthSupplyCatalogDefs(level) {
+        const isAK = (level === 'transfemoral');
+        const linerType = PROSTH_LINER_TYPES.find(t => t.code === prosthSuppliesState.liners.type) || PROSTH_LINER_TYPES[0];
+        return [
+            {
+                key: 'liners',
+                title: 'Gel Liners',
+                code: linerType.code,
+                itemLabel: linerType.label,
+                pills: [0, 1, 2, 3, 4],
+                placeholder: 'Brand / model / size / part #...',
+                hasLinerType: true
+            },
+            {
+                key: 'sleeves',
+                title: 'Suspension Sleeves',
+                code: isAK ? 'L5695' : 'L5685',
+                itemLabel: isAK ? 'Above-Knee Suspension Sleeve' : 'Below-Knee Suspension Sleeve',
+                pills: [0, 1, 2, 3, 4],
+                placeholder: 'Brand / part # / size...'
+            },
+            {
+                key: 'sheaths',
+                title: 'Sheaths (Liner-Liner Socks)',
+                code: isAK ? 'L8410' : 'L8400',
+                itemLabel: 'Liner-Liner Sheath',
+                pills: [0, 2, 4, 6, 12],
+                allowCustomQty: true,
+                placeholder: 'Brand / size (optional)...'
+            },
+            {
+                key: 'singlePly',
+                title: 'Single-Ply Socks (Liner-Liner)',
+                code: isAK ? 'L8480' : 'L8470',
+                itemLabel: 'Liner-Liner Single-Ply Sock',
+                pills: [0, 2, 4, 6, 12],
+                allowCustomQty: true,
+                placeholder: 'Brand / size (optional)...'
+            },
+            {
+                key: 'multiPly',
+                title: 'Multi-Ply Socks',
+                code: isAK ? 'L8430' : 'L8420',
+                itemLabel: 'Multi-Ply Prosthetic Sock',
+                pills: [0, 2, 4, 6, 12],
+                allowCustomQty: true,
+                placeholder: 'Ply / brand / cut (optional)...'
+            },
+            {
+                key: 'shrinkers',
+                title: 'Shrinkers',
+                code: isAK ? 'L8460' : 'L8440',
+                itemLabel: isAK ? 'Above-Knee Shrinker' : 'Below-Knee Shrinker',
+                pills: [0, 1, 2, 3, 4],
+                placeholder: 'Brand / compression / size...'
+            },
+            {
+                key: 'footShell',
+                title: 'Prosthetic Foot Shell',
+                code: 'L5992',
+                itemLabel: 'Prosthetic Foot Shell',
+                pills: [0, 1, 2],
+                placeholder: 'Foot model / cm size / side / part #...'
+            },
+            {
+                key: 'spectraSock',
+                title: 'Spectra Sock',
+                code: '',
+                itemLabel: 'Spectra Sock',
+                pills: [0, 1, 2, 3, 4],
+                placeholder: 'Size / part # (optional)...',
+                hasCustomPrice: true
+            }
+        ];
+    }
+
+    function computeProsthSuppliesSummary() {
+        const defs = getProsthSupplyCatalogDefs(prosthSuppliesState.level);
+        const items = [];
+        const lcodes = [];
+        let total = 0;
+
+        defs.forEach(def => {
+            const st = prosthSuppliesState[def.key] || {};
+            const qty = Math.max(0, parseInt(st.qty, 10) || 0);
+            if (!qty) return;
+            const unitPrice = def.hasCustomPrice ? Math.max(0, Number(st.unitPrice) || 0) : getProsthPrice(def.code);
+            const lineTotal = Math.round(unitPrice * qty * 100) / 100;
+            total += lineTotal;
+            if (def.code) {
+                for (let i = 0; i < qty; i++) lcodes.push(def.code);
+            }
+            items.push({
+                key: def.key,
+                label: def.itemLabel,
+                code: def.code,
+                qty,
+                note: String(st.note || '').trim(),
+                unitPrice,
+                lineTotal
+            });
+        });
+
+        (prosthSuppliesState.miscItems || []).forEach(m => {
+            const qty = Math.max(0, parseInt(m.qty, 10) || 0);
+            if (!qty) return;
+            const cleanCode = String(m.code || '').toUpperCase().trim();
+            const unitPrice = Math.max(0, Number(m.unitPrice) || 0);
+            const lineTotal = Math.round(unitPrice * qty * 100) / 100;
+            const desc = String(m.desc || '').trim() || (cleanCode ? getProsthCodeDescription(cleanCode) : 'Miscellaneous Prosthetic Component');
+            total += lineTotal;
+            if (cleanCode) {
+                for (let i = 0; i < qty; i++) lcodes.push(cleanCode);
+            }
+            items.push({
+                key: 'misc_' + m.id,
+                label: desc,
+                code: cleanCode,
+                qty,
+                note: '',
+                unitPrice,
+                lineTotal
+            });
+        });
+
+        return { items, lcodes, total: Math.round(total * 100) / 100 };
+    }
+
+    function formatProsthSuppliesNoteBlock() {
+        const summary = computeProsthSuppliesSummary();
+        if (!summary.items.length) return '';
+        return summary.items.map(it => {
+            const notePart = it.note ? ` — ${it.note}` : '';
+            const codePart = it.code ? ` (${it.code})` : '';
+            return `- ${it.qty} x ${it.label}${notePart}${codePart}`;
+        }).join('\n');
+    }
+
+    function refreshProsthSuppliesOutputs() {
+        const summary = computeProsthSuppliesSummary();
+        const defs = getProsthSupplyCatalogDefs(prosthSuppliesState.level);
+        defs.forEach(def => {
+            const el = document.querySelector(`[data-sup-price-key="${def.key}"]`);
+            if (!el) return;
+            const st = prosthSuppliesState[def.key] || {};
+            const qty = Math.max(0, parseInt(st.qty, 10) || 0);
+            const unit = def.hasCustomPrice ? Math.max(0, Number(st.unitPrice) || 0) : getProsthPrice(def.code);
+            if (qty > 0) {
+                el.textContent = def.code
+                    ? `${def.code} • $${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}`
+                    : `$${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}`;
+                el.style.color = '#198754';
+            } else {
+                el.textContent = def.code ? `${def.code} • $${unit.toFixed(2)}/ea` : 'No code • set $ if billed';
+                el.style.color = 'var(--muted)';
+            }
+        });
+        const sumEl = document.getElementById('prosth-sup-summary-bar');
+        if (sumEl) {
+            sumEl.innerHTML = `
+                <span>Selected Supplies (${summary.items.length} line${summary.items.length === 1 ? '' : 's'})</span>
+                <span style="color:#198754;">Estimated Revenue on Copy: $${summary.total.toFixed(2)}</span>
+            `;
+        }
+        if (typeof refreshCustPriceBadge === 'function') refreshCustPriceBadge();
+        if (typeof updateCustNotePreview === 'function') updateCustNotePreview();
+    }
+
+    function renderProsthSuppliesPanel() {
+        const panel = document.getElementById('prosth-supplies-panel');
+        if (!panel) return;
+        const defs = getProsthSupplyCatalogDefs(prosthSuppliesState.level);
+        const rowsHtml = defs.map(def => {
+            const st = prosthSuppliesState[def.key] || {};
+            const qty = Math.max(0, parseInt(st.qty, 10) || 0);
+            const unit = def.hasCustomPrice ? Math.max(0, Number(st.unitPrice) || 0) : getProsthPrice(def.code);
+            const pillsHtml = def.pills.map(n =>
+                `<button type="button" class="prosth-sup-pill ${qty === n ? 'active' : ''}" onclick="setProsthSupplyQty('${def.key}', ${n})">${n}</button>`
+            ).join('');
+            const customQtyInput = def.allowCustomQty
+                ? `<input type="number" class="prosth-sup-input" min="0" value="${qty}" style="width:46px; text-align:center;" oninput="setProsthSupplyQty('${def.key}', this.value, true)">`
+                : '';
+            const linerSelect = def.hasLinerType
+                ? `<select class="prosth-sup-input" style="flex:1; min-width:140px;" onchange="setProsthSupplyLinerType(this.value)">
+                    ${PROSTH_LINER_TYPES.map(lt => `<option value="${lt.code}" ${st.type === lt.code ? 'selected' : ''}>${escapeSyncHtml(lt.label)} (${lt.code})</option>`).join('')}
+                   </select>`
+                : '';
+            const priceInput = def.hasCustomPrice
+                ? `<input type="number" class="prosth-sup-input" min="0" step="0.01" placeholder="Unit $" value="${unit || ''}" style="width:72px;" oninput="setProsthSupplyUnitPrice('${def.key}', this.value)">`
+                : '';
+            const priceLabel = qty > 0
+                ? (def.code ? `${def.code} • $${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}` : `$${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}`)
+                : (def.code ? `${def.code} • $${unit.toFixed(2)}/ea` : 'No code • set $ if billed');
+
+            return `
+                <div class="prosth-sup-row ${qty > 0 ? 'is-active' : ''}" data-sup-row="${def.key}">
+                    <div class="prosth-sup-row-top">
+                        <strong style="font-size:11.5px;">${escapeSyncHtml(def.title)}</strong>
+                        <span data-sup-price-key="${def.key}" style="font-size:11px; font-weight:700; color:${qty > 0 ? '#198754' : 'var(--muted)'};">${escapeSyncHtml(priceLabel)}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+                        <div class="prosth-sup-qty-pills">${pillsHtml}${customQtyInput}</div>
+                        ${linerSelect}
+                        ${priceInput}
+                    </div>
+                    <input type="text" class="prosth-sup-input" value="${escapeSyncHtml(st.note || '')}" placeholder="${escapeSyncHtml(def.placeholder)}" style="width:100%;" oninput="setProsthSupplyNote('${def.key}', this.value)">
+                </div>
+            `;
+        }).join('');
+
+        const miscRows = (prosthSuppliesState.miscItems || []).map(m => `
+            <div class="prosth-sup-misc-row">
+                <input type="text" class="prosth-sup-input" placeholder="Component / Brand / Part #" value="${escapeSyncHtml(m.desc || '')}" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'desc', this.value)">
+                <input type="text" class="prosth-sup-input" placeholder="L-code" value="${escapeSyncHtml(m.code || '')}" style="font-family:Consolas,monospace; text-transform:uppercase;" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'code', this.value)">
+                <input type="number" class="prosth-sup-input" min="1" value="${m.qty || 1}" title="Qty" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'qty', this.value)">
+                <input type="number" class="prosth-sup-input" min="0" step="0.01" placeholder="$" data-misc-price-id="${escapeSyncHtml(m.id)}" value="${m.unitPrice || ''}" title="Unit $" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'unitPrice', this.value)">
+                <button type="button" class="action-btn" style="background:#dc3545; padding:2px 6px; font-size:11px;" onclick="removeProsthMiscSupply('${escapeSyncHtml(m.id)}')" title="Remove">&times;</button>
+            </div>
+        `).join('');
+
+        panel.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+                <strong style="font-size:11.5px; color:#007BFF; text-transform:uppercase;">Prosthetic Supplies &amp; Components Builder</strong>
+                <div class="prosth-level-switch" style="flex:0 0 auto;">
+                    <button type="button" class="prosth-level-btn ${prosthSuppliesState.level === 'transtibial' ? 'active' : ''}" style="padding:3px 9px; font-size:11px;" onclick="setProsthSuppliesLevel('transtibial')">Below Knee (BK)</button>
+                    <button type="button" class="prosth-level-btn ${prosthSuppliesState.level === 'transfemoral' ? 'active' : ''}" style="padding:3px 9px; font-size:11px;" onclick="setProsthSuppliesLevel('transfemoral')">Above Knee (AK)</button>
+                </div>
+            </div>
+            <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                <button type="button" class="prosth-sup-pill" onclick="applyProsthSupplyQuickBundle('locking2')">+ 2x Locking Liners</button>
+                <button type="button" class="prosth-sup-pill" onclick="applyProsthSupplyQuickBundle('cushionSleeves')">+ 2x Cushion &amp; 2x Sleeves</button>
+                <button type="button" class="prosth-sup-pill" onclick="applyProsthSupplyQuickBundle('socks66')">+ Socks (6+6)</button>
+                <button type="button" class="prosth-sup-pill" onclick="applyProsthSupplyQuickBundle('footshell')">+ Foot Shell</button>
+                <button type="button" class="prosth-sup-pill" style="color:#dc3545;" onclick="applyProsthSupplyQuickBundle('clear')">Clear All</button>
+            </div>
+            ${rowsHtml}
+            <div class="prosth-sup-row">
+                <div class="prosth-sup-row-top">
+                    <strong style="font-size:11.5px;">Miscellaneous Prosthetic Components</strong>
+                    <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                        <button type="button" class="prosth-sup-pill" onclick="addProsthMiscSupply('Sealing Ring / Gasket', 'L7700')">+ Seal Ring (L7700)</button>
+                        <button type="button" class="prosth-sup-pill" onclick="addProsthMiscSupply('Shuttle Lock / Pin Mechanism', 'L5671')">+ Lock/Pin (L5671)</button>
+                        <button type="button" class="prosth-sup-pill" onclick="addProsthMiscSupply('Gel Cushion Sheath Sock', 'L8417')">+ Gel Sock (L8417)</button>
+                        <button type="button" class="prosth-sup-pill" onclick="addProsthMiscSupply('Prosthetic Repair Labor (15 min)', 'L7520')">+ Repair (L7520)</button>
+                        <button type="button" class="prosth-sup-pill" onclick="addProsthMiscSupply('', '')">+ Custom</button>
+                    </div>
+                </div>
+                ${miscRows ? `<div style="display:flex; flex-direction:column; gap:4px; margin-top:3px;">${miscRows}</div>` : `<span style="font-size:11px; color:var(--muted);">Add valves, locks, distal pads, hardware, or custom parts above.</span>`}
+            </div>
+            <div id="prosth-sup-summary-bar" class="prosth-sup-summary"></div>
+        `;
+        refreshProsthSuppliesOutputs();
+    }
+
+    window.setProsthSuppliesLevel = function(lvl, fromExam = false) {
+        const normLvl = (lvl === 'transfemoral') ? 'transfemoral' : 'transtibial';
+        prosthSuppliesState.level = normLvl;
+        if (!fromExam) syncProsthLevelToExam(normLvl);
+        renderProsthSuppliesPanel();
+    };
+
+    window.setProsthSupplyQty = function(key, qty, fromNumberInput = false) {
+        if (!prosthSuppliesState[key]) return;
+        const n = Math.max(0, parseInt(qty, 10) || 0);
+        prosthSuppliesState[key].qty = n;
+        if (fromNumberInput) {
+            const row = document.querySelector(`[data-sup-row="${key}"]`);
+            if (row) {
+                row.classList.toggle('is-active', n > 0);
+                row.querySelectorAll('.prosth-sup-pill').forEach(btn => {
+                    btn.classList.toggle('active', parseInt(btn.textContent, 10) === n);
+                });
+            }
+            refreshProsthSuppliesOutputs();
+        } else {
+            renderProsthSuppliesPanel();
+        }
+    };
+
+    window.setProsthSupplyLinerType = function(code) {
+        prosthSuppliesState.liners.type = code || 'L5673';
+        renderProsthSuppliesPanel();
+    };
+
+    window.setProsthSupplyNote = function(key, val) {
+        if (!prosthSuppliesState[key]) return;
+        prosthSuppliesState[key].note = String(val || '');
+        if (typeof updateCustNotePreview === 'function') updateCustNotePreview();
+    };
+
+    window.setProsthSupplyUnitPrice = function(key, val) {
+        if (!prosthSuppliesState[key]) return;
+        prosthSuppliesState[key].unitPrice = Math.max(0, parseFloat(val) || 0);
+        refreshProsthSuppliesOutputs();
+    };
+
+    window.applyProsthSupplyQuickBundle = function(bundle) {
+        if (bundle === 'clear') {
+            const curLvl = prosthSuppliesState.level;
+            prosthSuppliesState = createDefaultProsthSuppliesState();
+            prosthSuppliesState.level = curLvl;
+        } else if (bundle === 'locking2') {
+            prosthSuppliesState.liners.type = 'L5673';
+            prosthSuppliesState.liners.qty = 2;
+        } else if (bundle === 'cushionSleeves') {
+            prosthSuppliesState.liners.type = 'L5679';
+            prosthSuppliesState.liners.qty = 2;
+            prosthSuppliesState.sleeves.qty = 2;
+        } else if (bundle === 'socks66') {
+            prosthSuppliesState.singlePly.qty = 6;
+            prosthSuppliesState.multiPly.qty = 6;
+        } else if (bundle === 'footshell') {
+            prosthSuppliesState.footShell.qty = 1;
+        }
+        renderProsthSuppliesPanel();
+    };
+
+    window.addProsthMiscSupply = function(presetDesc = '', presetCode = '', presetPrice = null) {
+        const cleanCode = String(presetCode || '').toUpperCase().trim();
+        const price = (presetPrice !== null && presetPrice !== undefined)
+            ? Number(presetPrice) || 0
+            : (cleanCode ? getProsthPrice(cleanCode) : 0);
+        prosthSuppliesState.miscItems.push({
+            id: 'm' + Date.now() + Math.random().toString(36).slice(2, 5),
+            desc: String(presetDesc || ''),
+            code: cleanCode,
+            qty: 1,
+            unitPrice: price
+        });
+        renderProsthSuppliesPanel();
+    };
+
+    window.updateProsthMiscSupply = function(id, field, val) {
+        const item = (prosthSuppliesState.miscItems || []).find(m => m.id === id);
+        if (!item) return;
+        if (field === 'qty') {
+            item.qty = Math.max(1, parseInt(val, 10) || 1);
+        } else if (field === 'unitPrice') {
+            item.unitPrice = Math.max(0, parseFloat(val) || 0);
+        } else if (field === 'code') {
+            const cleanCode = String(val || '').toUpperCase().trim();
+            item.code = cleanCode;
+            const cmsPrice = cleanCode ? getProsthPrice(cleanCode) : 0;
+            if (cmsPrice > 0) {
+                item.unitPrice = cmsPrice;
+                const priceInp = document.querySelector(`[data-misc-price-id="${id}"]`);
+                if (priceInp) priceInp.value = cmsPrice;
+            }
+        } else {
+            item[field] = String(val || '');
+        }
+        refreshProsthSuppliesOutputs();
+    };
+
+    window.removeProsthMiscSupply = function(id) {
+        prosthSuppliesState.miscItems = (prosthSuppliesState.miscItems || []).filter(m => m.id !== id);
+        renderProsthSuppliesPanel();
+    };
 
     function getCatalogForLevel(lvl) {
         return PROSTHETIC_CATALOG[lvl === 'transtibial' ? 'transtibial' : 'transfemoral'] || [];
@@ -14322,7 +14800,7 @@ const PERMANENT_TEMPLATES = [
     }
 
     function isProsthDeliveryNote(noteId, note) {
-        if (!noteId || noteId === PROSTH_EVAL_ID) return false;
+        if (!noteId || noteId === PROSTH_EVAL_ID || noteId === PROSTH_SUPPLIES_ID) return false;
         const title = String((note && note.title) || '');
         const cat = String((note && note.category) || '');
         if (/\beval/i.test(noteId) || /\bevaluat/i.test(title)) return false;
@@ -14559,6 +15037,11 @@ const PERMANENT_TEMPLATES = [
             delLoader.id = 'prosth-delivery-loader';
             delLoader.className = 'prosth-del-loader';
             pickersContainer.parentNode.insertBefore(delLoader, pickersContainer);
+
+            const supPanel = document.createElement('div');
+            supPanel.id = 'prosth-supplies-panel';
+            supPanel.className = 'prosth-sup-panel';
+            pickersContainer.parentNode.insertBefore(supPanel, pickersContainer);
 
             const subtabs = document.createElement('div');
             subtabs.id = 'prosth-subtabs-bar';
@@ -14982,6 +15465,15 @@ const PERMANENT_TEMPLATES = [
                     summary: 'Evaluation'
                 };
             }
+            if (noteId === PROSTH_SUPPLIES_ID && noteId === currentCustNoteId) {
+                const supSummary = computeProsthSuppliesSummary();
+                return {
+                    lcodes: supSummary.lcodes,
+                    price: supSummary.total,
+                    isEval: false,
+                    summary: supSummary.items.length ? `${supSummary.items.length} supply item${supSummary.items.length === 1 ? '' : 's'}` : 'Select supplies below'
+                };
+            }
             if (isProsthDeliveryNote(noteId, note) && activeProsthDeliveryBuild && noteId === currentCustNoteId) {
                 const live = computeCodesTotalAndList(activeProsthDeliveryBuild.codes);
                 return {
@@ -15025,6 +15517,18 @@ const PERMANENT_TEMPLATES = [
                 } else {
                     const plainFormatted = prosthBlock || '[Select prosthetic L-codes in L-Code Builder tab]';
                     out = out.replace(/\{\{AUTO_PROSTH_CODES\}\}/g, plainFormatted);
+                }
+            } else if (out.includes('{{AUTO_PROSTH_SUPPLIES}}')) {
+                const supBlock = formatProsthSuppliesNoteBlock();
+                if (forHtmlDisplay) {
+                    const htmlSup = supBlock
+                        ? '<mark class="cust-highlight">' + escapeSyncHtml(supBlock).replace(/\n/g, '<br>') + '</mark>'
+                        : '<mark class="cust-pending">[Select prosthetic supplies above to populate delivered items]</mark>';
+                    out = out.replace(/\{\{AUTO_PROSTH_SUPPLIES\}\}/g, htmlSup);
+                } else {
+                    out = supBlock
+                        ? out.replace(/\{\{AUTO_PROSTH_SUPPLIES\}\}/g, supBlock)
+                        : out.replace(/\n?\{\{AUTO_PROSTH_SUPPLIES\}\}/g, '');
                 }
             } else if (out.includes('{{AUTO_PROSTH_DELIVERY_COMPONENTS}}')) {
                 const compBlock = (activeProsthDeliveryBuild && prosthDeliveryIncludeComponents)
@@ -15071,15 +15575,20 @@ const PERMANENT_TEMPLATES = [
     }
 
     function handleExamPickerChanged(fullTag) {
-        if (isSyncingProsth || currentCustNoteId !== PROSTH_EVAL_ID) return;
+        if (isSyncingProsth) return;
         const val = String((currentCustOptions.customPickers && currentCustOptions.customPickers[fullTag]) || '');
-        if (/amputation\s*level/i.test(fullTag)) {
-            let mapped = 'transtibial';
-            if (/disarticulation|\bKD\b/i.test(val)) mapped = 'kd';
-            else if (/transfemoral|\bAK\b/i.test(val)) mapped = 'transfemoral';
-            switchProsthLevel(mapped, true);
-        } else if (/k-?level/i.test(fullTag)) {
-            renderProsthCoderPanel();
+        if (currentCustNoteId === PROSTH_EVAL_ID) {
+            if (/amputation\s*level/i.test(fullTag)) {
+                let mapped = 'transtibial';
+                if (/disarticulation|\bKD\b/i.test(val)) mapped = 'kd';
+                else if (/transfemoral|\bAK\b/i.test(val)) mapped = 'transfemoral';
+                switchProsthLevel(mapped, true);
+            } else if (/k-?level/i.test(fullTag)) {
+                renderProsthCoderPanel();
+            }
+        } else if (currentCustNoteId === PROSTH_SUPPLIES_ID && /amputation\s*level/i.test(fullTag)) {
+            const mapped = /transfemoral|\bAK\b/i.test(val) ? 'transfemoral' : 'transtibial';
+            window.setProsthSuppliesLevel(mapped, true);
         }
     }
 
@@ -15124,10 +15633,12 @@ const PERMANENT_TEMPLATES = [
         activeProsthDeliveryBuild = null;
         prosthDeliveryIncludeComponents = true;
         const isProsth = (id === PROSTH_EVAL_ID);
+        const isSupplies = (id === PROSTH_SUPPLIES_ID);
         const subBar = document.getElementById('prosth-subtabs-bar');
         const coderPanel = document.getElementById('prosth-coder-panel');
         const dwoPane = document.getElementById('prosth-dwo-pane');
         const delLoader = document.getElementById('prosth-delivery-loader');
+        const supPanel = document.getElementById('prosth-supplies-panel');
         const rightLabel = document.querySelector('.cust-right-col > label');
         const popupEl = document.getElementById('customize-note-popup');
 
@@ -15137,6 +15648,7 @@ const PERMANENT_TEMPLATES = [
         if (subBar) subBar.style.display = isProsth ? 'flex' : 'none';
         if (isProsth) {
             if (delLoader) delLoader.style.display = 'none';
+            if (supPanel) supPanel.style.display = 'none';
             prosthQtyMap = prosthQtyByLevel[prosthLevel] || {};
             const rawText = getCurrentCustRawText();
             const measPhrase = detectOptionalPhrases(rawText).find(p => /Residual Limb Measurements/i.test(p.label));
@@ -15160,6 +15672,15 @@ const PERMANENT_TEMPLATES = [
             if (pickers) pickers.style.display = 'contents';
             if (previewDiv) previewDiv.style.display = 'block';
             renderProsthDeliveryLoader();
+            if (supPanel) {
+                if (isSupplies) {
+                    prosthSuppliesState = createDefaultProsthSuppliesState();
+                    supPanel.style.display = 'flex';
+                    renderProsthSuppliesPanel();
+                } else {
+                    supPanel.style.display = 'none';
+                }
+            }
         }
     };
 

@@ -1235,17 +1235,18 @@
   },
   "custom-1795449959103": {
     "id": "custom-1795449959103",
-    "title": "Prosthetic supplies Misc",
-    "price": 800,
-    "category": "General",
     "lcodes": [],
-    "text": "",
+    "title": "Prosthetic Supplies Misc",
+    "category": "Lower Prosthetics",
+    "price": 0,
+    "fabricationType": "prefab",
+    "text": "Patient was seen at the North/South office for fitting and delivery of Left/Right {Amputation Level: Transtibial (BK) / Transfemoral (AK)} prosthetic replacement supplies and components.\n\n*Delivered Prosthetic Supplies & Components:\n{{AUTO_PROSTH_SUPPLIES}}\n\n*Clinical Fit, Verification & Medical Necessity:\n- Replacement Rationale: {Replacement Rationale: Routine replacement of worn prosthetic consumables to maintain intimate socket fit, suspension integrity, and residual limb skin protection / Residual limb volume change requiring updated liners, sleeves, or sock plies / Structural wear or damage to prosthetic foot shell or componentry requiring replacement to maintain safe ambulation}.\n- Fit & Function Check: {Fit Verification: Delivered items were donned and verified in clinic for proper sizing, intimate total-contact fit, secure suspension, and safe ambulation without focal pressure or pistoning / Delivered supplies were sized to match existing prosthetic system specifications; patient verbalized comfort and demonstrated proper application}.\n- Residual Limb Skin Check: {Skin Check: Residual limb skin inspected and noted intact without erythema, breakdown, or irritation / No acute skin concerns reported by patient}.\n\n*Patient Education & Follow-Up:\n- Care & Hygiene Instructions: He/she {+ Caregiver Present: and caregiver present }was educated on proper donning and doffing, daily liner/sleeve washing and drying, sock-ply volume management, routine inspection of components for wear, and daily residual limb skin checks (reporting any redness lasting longer than 15-20 minutes). {+ Proof of Delivery Signed: Proof of Delivery signed by patient and placed in chart.}\n- Follow-Up: Follow-up {Follow-Up: PRN / in 2 weeks if fit or volume issues arise}.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthetic supplies and components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).",
     "excludeAutoPrice": false,
-    "isTemplate": false,
+    "isTemplate": true,
     "isCustomEdited": true,
     "userCustomizedText": true,
     "userCustomizedPrice": true,
-    "lastUpdated": 1795449959110
+    "lastUpdated": 1796810000000
   },
   "custom-1795562114684": {
     "id": "custom-1795562114684",
