@@ -1197,7 +1197,10 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
         .prosth-subtabs {
             display: flex;
             gap: 6px;
-            margin: 6px 0 10px 0;
+            margin: 0;
+            width: 100%;
+            box-sizing: border-box;
+            flex-shrink: 0;
             background: rgba(0, 123, 255, 0.08);
             padding: 4px;
             border-radius: 8px;
@@ -1835,7 +1838,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
                 <div style="background:rgba(0,0,0,0.03); border:1px solid rgba(0,0,0,0.08); border-radius:8px; padding:10px 14px; display:flex; flex-direction:column; gap:8px; flex-shrink:0;">
                     
                     <!-- TOP ROW: ENCOUNTER DEMOGRAPHICS -->
-                    <div style="display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center;">
+                    <div id="cust-demographics-row" style="display:flex; flex-wrap:wrap; gap:8px 16px; align-items:center;">
                         <!-- LOCATION -->
                         <div style="flex: 0 0 auto;">
                             <label style="font-size:10px; font-weight:bold; color:var(--muted); text-transform:uppercase; display:block; margin-bottom:2px;">Office Location</label>
@@ -14496,10 +14499,15 @@ const PERMANENT_TEMPLATES = [
             subtabs.className = 'prosth-subtabs';
             subtabs.style.display = 'none';
             subtabs.innerHTML = `
-                <button type="button" id="prosth-tab-coder" class="prosth-subtab-btn active" onclick="switchProsthSubTab('coder')">1. L-Code Builder &amp; DWO (<span id="prosth-coder-count">0</span>)</button>
-                <button type="button" id="prosth-tab-clinical" class="prosth-subtab-btn" onclick="switchProsthSubTab('clinical')">2. Clinical Exam &amp; Eval Note</button>
+                <button type="button" id="prosth-tab-coder" class="prosth-subtab-btn active" onclick="switchProsthSubTab('coder')">L-code Builder (<span id="prosth-coder-count">0</span>)</button>
+                <button type="button" id="prosth-tab-clinical" class="prosth-subtab-btn" onclick="switchProsthSubTab('clinical')">Clinical Eval</button>
             `;
-            pickersContainer.parentNode.insertBefore(subtabs, pickersContainer);
+            const demoRow = document.getElementById('cust-demographics-row');
+            if (demoRow && demoRow.parentNode) {
+                demoRow.parentNode.insertBefore(subtabs, demoRow);
+            } else {
+                pickersContainer.parentNode.insertBefore(subtabs, pickersContainer);
+            }
 
             const coderPanel = document.createElement('div');
             coderPanel.id = 'prosth-coder-panel';
@@ -14654,6 +14662,8 @@ const PERMANENT_TEMPLATES = [
         const isCoder = (tab === 'coder');
         document.getElementById('prosth-tab-coder')?.classList.toggle('active', isCoder);
         document.getElementById('prosth-tab-clinical')?.classList.toggle('active', !isCoder);
+        const demoRow = document.getElementById('cust-demographics-row');
+        const divider = document.getElementById('cust-options-divider');
         const pickers = document.getElementById('cust-custom-pickers-container');
         const optContainer = document.getElementById('cust-optional-phrases-container');
         const fields = document.getElementById('cust-fields-container');
@@ -14662,6 +14672,8 @@ const PERMANENT_TEMPLATES = [
         const dwoPane = document.getElementById('prosth-dwo-pane');
         const rightLabel = document.querySelector('.cust-right-col > label');
 
+        if (demoRow) demoRow.style.display = isCoder ? 'none' : 'flex';
+        if (divider) divider.style.display = isCoder ? 'none' : 'block';
         if (pickers) pickers.style.display = isCoder ? 'none' : 'contents';
         if (optContainer) optContainer.style.display = 'none';
         if (fields) fields.style.display = isCoder ? 'none' : (fields.dataset.origDisplay || fields.style.display);
@@ -15060,6 +15072,8 @@ const PERMANENT_TEMPLATES = [
             switchProsthSubTab('coder');
             updateProsthOutputs();
         } else {
+            const demoRow = document.getElementById('cust-demographics-row');
+            if (demoRow) demoRow.style.display = 'flex';
             if (coderPanel) coderPanel.style.display = 'none';
             if (dwoPane) dwoPane.style.display = 'none';
             if (rightLabel) rightLabel.textContent = 'Live Formatted Note Preview';
