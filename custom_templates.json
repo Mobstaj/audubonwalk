@@ -479,17 +479,6 @@
     "userCustomizedPrice": true,
     "lastUpdated": 1792706500000
   },
-  "bk-suction-prosthesis-w-all-pro-foot-delivery": {
-    "id": "bk-suction-prosthesis-w-all-pro-foot-delivery",
-    "lcodes": [],
-    "title": "BK suction prosthesis w flex walk foot",
-    "category": "Foot & Ankle",
-    "price": 0,
-    "fabricationType": "custom",
-    "text": "The patient was seen at the North/South office for definitive Left/Right transtibial (BK) prosthesis delivery. Fit with a custom laminated socket, flexible inner liner, suction suspension system, and dynamic response foot. Socket demonstrated total surface bearing contact and secure suction suspension without pistoning. Static and dynamic gait alignment evaluated over 300 feet ambulation. Issued prosthetic socks, liner sheaths, and care instructions. Scheduled follow-up in 2 weeks.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Restore and maintain optimal orthotic fit, anatomical alignment, joint stabilization, and pressure relief to reduce pain and prevent skin breakdown.\nFunctional Outcomes: Device achieved secure, comfortable fit without focal impingement; patient demonstrated improved stability, comfort, and safe functional use during Activities of Daily Living (ADLs).",
-    "excludeAutoPrice": false,
-    "isTemplate": true
-  },
   "afo-articulated-del": {
     "id": "afo-articulated-del",
     "lcodes": [
@@ -889,17 +878,6 @@
     "userCustomizedText": true,
     "userCustomizedPrice": true,
     "lastUpdated": 1795015504184
-  },
-  "bk-socket-lock-delivery": {
-    "id": "bk-socket-lock-delivery",
-    "lcodes": [],
-    "title": "BK socket with lock delivery",
-    "category": "Foot & Ankle",
-    "price": 0,
-    "fabricationType": "custom",
-    "text": "Pt. seen at North/South office for delivery of Left/Right transtibial replacement socket. New carbon fiber custom socket mounted to existing prosthetic foot. Total surface bearing socket with shuttle lock pin suspension system. Patient ambulated comfortably over 300 ft. Instructed on skin inspection.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Restore and maintain optimal orthotic fit, anatomical alignment, joint stabilization, and pressure relief to reduce pain and prevent skin breakdown.\nFunctional Outcomes: Device achieved secure, comfortable fit without focal impingement; patient demonstrated improved stability, comfort, and safe functional use during Activities of Daily Living (ADLs).",
-    "excludeAutoPrice": false,
-    "isTemplate": true
   },
   "bk-supplies-delivery": {
     "id": "bk-supplies-delivery",
@@ -1321,5 +1299,20 @@
     "userCustomizedPrice": true,
     "lastUpdated": 1796580000000,
     "text": "*Delivered Items & Specifications:\nPatient was seen at the North/South office for in-person fitting and delivery of {Shoes Delivered: bilateral therapeutic extra-depth diabetic shoes (A5500 x 2) / left therapeutic extra-depth diabetic shoe (A5500 x 1) / right therapeutic extra-depth diabetic shoe (A5500 x 1) / bilateral custom-molded therapeutic diabetic shoes (A5501 x 2) / inserts or toe filler only (None)} with {Inserts Delivered: custom-molded multi-density inserts (A5513) / direct-carved custom multi-density inserts (A5514) / prefabricated direct-formed multi-density inserts (A5512) / None}{Insert Quantity: Auto / 6 units (3 pairs) / 4 units (2 pairs) / 3 units / 2 units (1 pair) / 1 unit / 0 units (None)}{Partial Foot Toe Filler: None / Left partial-foot shoe insert with custom toe filler (L5000 x 1) / Right partial-foot shoe insert with custom toe filler (L5000 x 1) / Bilateral partial-foot shoe inserts with custom toe fillers (L5000 x 2)}{sub: toe filler | Amputation Level Accommodated | Hallux / 2nd toe / 3rd toe / 4th toe / 5th toe / Transmetatarsal / Lisfranc}, fit to {Shoe Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Drew / Xcelero / Apis / Mt. Emey} [Model or Style] (Size {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15}, Width {Width: Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E}).\n\n*Medical Necessity & Fitting Verification:\nTherapeutic footwear and prescribed components are medically necessary due to {*Qualifying Rationale: diabetes mellitus with peripheral neuropathy / structural foot deformity / history of pre-ulcerative callus formation / history of previous foot ulceration / poor peripheral circulation / history of partial foot amputation}. Devices redistribute plantar pressures off bony prominences, reduce shear and friction, and prevent skin breakdown.\n\nFitting & Verification:\n- Footwear Fit: Verified adequate distal toe box clearance (approx. 3/8\" to 1/2\"), snug heel seat without slippage, and non-binding width across metatarsal heads.\n- Inserts & Accommodation: Multi-density inserts were trimmed, heat-molded, and seated flush within footwear providing total contact longitudinal arch support and accommodation of foot anatomy.\n{+ In-Office Pressure Reliefs: - In-Office Modifications: Localized plantar pressure reliefs and accommodation adjustments performed at [Relief Location].}\n{+ Functional Gait Check: - Gait Verification: Weight-bearing gait and balance evaluated in clinic demonstrating uniform pressure distribution without focal impingement.}\n\n*Patient Education & Sign-Off:\nHe/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written diabetic foot care instructions covering progressive break-in schedule (1-2 hours on day one), daily visual foot inspection using a mirror, wearing clean seamless diabetic socks, never walking barefoot, and reporting any redness lasting longer than 15-20 minutes.\n{+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n\nDevices delivered complete, properly adjusted, and accepted in satisfactory condition. Follow-up as needed.\n\nTreatment Goals & Expected Outcomes:\nTreatment Goals: Optimize biomechanical alignment and total-contact fit, redistribute plantar pressures off bony prominences, protect soft tissue and any partial-foot residual limb integrity, and support safe ambulation.\nExpected Functional Outcomes: Footwear and prescribed components achieved intimate fit without focal pressure areas; patient demonstrated improved comfort, postural stability, and functional tolerance during Activities of Daily Living."
+  },
+  "prosthetic-lower-delivery": {
+    "id": "prosthetic-lower-delivery",
+    "lcodes": [],
+    "title": "Prosthetic Lower Delivery",
+    "category": "Lower Prosthetics",
+    "price": 0,
+    "fabricationType": "custom",
+    "text": "Patient was seen at the North/South office for fitting and delivery of a Left/Right {Delivery Type: definitive lower extremity prosthesis / preparatory lower extremity prosthesis / custom replacement prosthetic socket mounted to existing components} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Delivered Prosthesis & Components:\n- Socket & Interface Design: {Socket Design: Custom laminated carbon fiber total surface bearing socket with flexible inner liner / Custom laminated total surface bearing socket / Custom ischial containment socket with flexible inner liner / Custom sub-ischial socket with flexible inner liner / Custom thermoplastic diagnostic or preparatory socket}.\n- Suspension System: {Suspension System: Suction suspension with sealing sleeve and expulsion valve / Elevated vacuum suspension system / Shuttle lock pin suspension with locking gel liner / Lanyard or strap suspension / Silesian belt or TES belt auxiliary suspension}.\n{{AUTO_PROSTH_DELIVERY_COMPONENTS}}\n\n*Static & Dynamic Fit, Alignment & Gait Verification:\n- Socket Fit & Suspension: Socket demonstrated intimate total-contact weight-bearing with appropriate relief over bony prominences and secure suspension without pistoning, rotation, or focal pressure points.\n- Static & Dynamic Alignment: Bench, static, and dynamic triplanar alignment were optimized for balanced limb length, smooth rollover, and symmetrical stance-to-swing progression. {+ Knee Unit Verification: Prosthetic knee stance stability, swing phase cadence response, and flexion/extension stops were verified and fine-tuned.}\n- Gait Assessment: Patient ambulated comfortably over {Ambulation Distance: 300 feet / 150 feet / 50 feet / clinic hallway with assistive device} demonstrating {Gait Quality: safe, stable, symmetrical ambulation without significant gait deviations / stable household ambulation with assistive device and steady balance / safe community-level ambulation with variable cadence}.\n- Post-Ambulation Skin Inspection: Residual limb inspected immediately following trial ambulation; skin remained intact without blanching, abrasion, or excessive erythema.\n\n*Supplies Issued, Patient Education & Follow-Up:\n- Supplies & Accessories Issued: {*Supplies Issued: Prosthetic ply socks (1-ply, 3-ply, 5-ply) / Gel liners / Suspension sleeves / Liner sheaths / Shrinker or donning aid / Manufacturer charger and documentation (MPK)}.\n- Patient Education: He/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written instructions covering proper donning and doffing sequence, sock-ply volume management, liner and socket hygiene, progressive wearing schedule, daily skin inspection (reporting any redness lasting longer than 15-20 minutes), and warranty/maintenance protocols. {+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n- Follow-Up: Scheduled follow-up {Follow-Up: in 2 weeks for fit and alignment check / in 1 week for initial wear check / PRN}.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis and delivered components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).",
+    "excludeAutoPrice": false,
+    "isTemplate": true,
+    "isCustomEdited": true,
+    "userCustomizedText": true,
+    "userCustomizedPrice": true,
+    "lastUpdated": 1796800000000
   }
 }
