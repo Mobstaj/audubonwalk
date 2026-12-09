@@ -13936,7 +13936,7 @@ const PERMANENT_TEMPLATES = [
     };
     let prosthQtyMap = prosthQtyByLevel[prosthLevel];
     let prosthCodeSearch = '';
-    let selectedCustomPresetName = '';
+    let selectedPresetName = '';
     let activeProsthDeliveryBuild = null;
     let isSyncingProsth = false;
 
@@ -14132,7 +14132,15 @@ const PERMANENT_TEMPLATES = [
     }
     window.pullProsthDataFromGitHubCloud = pullProsthDataFromGitHubCloud;
 
-    async function pushProsthDataToGitHubCloud(opts = {}) {
+    let prosthPushChain = Promise.resolve();
+    function pushProsthDataToGitHubCloud(opts = {}) {
+        prosthPushChain = prosthPushChain.catch(() => false).then(() => _doPushProsthDataToGitHubCloud(opts));
+        return prosthPushChain;
+    }
+    window.pushProsthDataToGitHubCloud = pushProsthDataToGitHubCloud;
+    window.getProsthPushQueue = () => prosthPushChain;
+
+    async function _doPushProsthDataToGitHubCloud(opts = {}) {
         const owner = localStorage.getItem('github_owner') || 'Mobstaj';
         const repo = localStorage.getItem('github_repo') || 'audubonwalk';
         const token = localStorage.getItem('github_pat') || '';
@@ -14164,6 +14172,9 @@ const PERMANENT_TEMPLATES = [
                     try {
                         const remoteData = JSON.parse(decodeURIComponent(escape(atob(existing.content.replace(/\s/g, '')))));
                         if (remoteData && Number(remoteData.version) === 1 && typeof remoteData.presets === 'object') {
+                            if (Array.isArray(opts.skipRemoteDeletedKeys) && remoteData.deletedPresets) {
+                                opts.skipRemoteDeletedKeys.forEach(k => { delete remoteData.deletedPresets[k]; });
+                            }
                             mergeProsthCloudPayload(remoteData);
                         }
                     } catch(e){}
@@ -14185,7 +14196,6 @@ const PERMANENT_TEMPLATES = [
             return false;
         }
     }
-    window.pushProsthDataToGitHubCloud = pushProsthDataToGitHubCloud;
 
     function getSelectedProsthItems() {
         const items = [];
@@ -14507,19 +14517,26 @@ const PERMANENT_TEMPLATES = [
     }
 
     function loadAllProsthPresets() {
-        return { ...BUILTIN_PROSTH_PRESETS, ...loadUserProsthPresets() };
+        const userPresets = loadUserProsthPresets();
+        const deleted = loadDeletedProsthPresets();
+        const combined = { ...BUILTIN_PROSTH_PRESETS, ...userPresets };
+        Object.keys(combined).forEach(name => {
+            const delTs = Number(deleted[name] || 0);
+            if (!delTs) return;
+            const userTs = Number((userPresets[name] && userPresets[name].updatedAt) || 0);
+            if (delTs >= userTs) {
+                delete combined[name];
+            }
+        });
+        return combined;
     }
 
     window.applyProsthPreset = function(name) {
-        selectedCustomPresetName = '';
+        selectedPresetName = name || '';
         if (!name) { renderProsthCoderPanel(); return; }
-        const userPresets = loadUserProsthPresets();
-        if (Object.prototype.hasOwnProperty.call(userPresets, name)) {
-            selectedCustomPresetName = name;
-        }
         const all = loadAllProsthPresets();
         const preset = all[name];
-        if (!preset) return;
+        if (!preset) { selectedPresetName = ''; renderProsthCoderPanel(); return; }
         const targetLvl = preset.level || prosthLevel;
         prosthLevel = targetLvl;
         prosthQtyByLevel[targetLvl] = { ...(preset.codes || {}) };
@@ -14537,6 +14554,21 @@ const PERMANENT_TEMPLATES = [
         updateProsthOutputs();
     };
 
+    window.updateSelectedProsthPreset = function() {
+        if (!selectedPresetName) return;
+        const codes = {};
+        getSelectedProsthItems().forEach(it => { codes[it.code] = it.qty; });
+        if (!Object.keys(codes).length) { alert('Select at least 1 L-code before updating this preset.'); return; }
+        const userPresets = loadUserProsthPresets();
+        userPresets[selectedPresetName] = { level: prosthLevel, kLevel: getExamExpectedKLevel(), codes, updatedAt: Date.now() };
+        saveUserProsthPresets(userPresets);
+        const deleted = loadDeletedProsthPresets();
+        if (deleted[selectedPresetName]) { delete deleted[selectedPresetName]; saveDeletedProsthPresets(deleted); }
+        renderProsthCoderPanel();
+        pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+        alert(`Updated preset "${selectedPresetName}"!`);
+    };
+
     window.saveCustomProsthPreset = function() {
         const inp = document.getElementById('prosth-new-preset-name');
         const name = (inp ? inp.value : '').trim();
@@ -14549,31 +14581,50 @@ const PERMANENT_TEMPLATES = [
         saveUserProsthPresets(userPresets);
         const deleted = loadDeletedProsthPresets();
         if (deleted[name]) { delete deleted[name]; saveDeletedProsthPresets(deleted); }
-        selectedCustomPresetName = name;
+        selectedPresetName = name;
         renderProsthCoderPanel();
         pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
         alert(`Saved preset "${name}"!`);
     };
 
     window.deleteCustomProsthPreset = function(name) {
-        const target = name || selectedCustomPresetName;
+        const target = name || selectedPresetName;
         if (!target) return;
+        const allPresets = loadAllProsthPresets();
+        if (!Object.prototype.hasOwnProperty.call(allPresets, target)) return;
+        if (!confirm(`Delete preset "${target}"?`)) return;
         const userPresets = loadUserProsthPresets();
-        if (!Object.prototype.hasOwnProperty.call(userPresets, target)) return;
-        if (!confirm(`Delete custom preset "${target}"?`)) return;
-        delete userPresets[target];
-        saveUserProsthPresets(userPresets);
+        if (Object.prototype.hasOwnProperty.call(userPresets, target)) {
+            delete userPresets[target];
+            saveUserProsthPresets(userPresets);
+        }
         const deleted = loadDeletedProsthPresets();
         deleted[target] = Date.now();
         saveDeletedProsthPresets(deleted);
-        selectedCustomPresetName = '';
+        selectedPresetName = '';
         renderProsthCoderPanel();
         pushProsthDataToGitHubCloud({ onlyIfLocalData: true }).catch(() => {});
+    };
+
+    window.restoreDefaultProsthPresets = function() {
+        const builtinKeys = Object.keys(BUILTIN_PROSTH_PRESETS);
+        const deleted = loadDeletedProsthPresets();
+        const hiddenKeys = builtinKeys.filter(k => !!deleted[k]);
+        if (!hiddenKeys.length) return;
+        if (!confirm(`Restore ${hiddenKeys.length} hidden built-in preset(s)?`)) return;
+        hiddenKeys.forEach(k => delete deleted[k]);
+        saveDeletedProsthPresets(deleted);
+        renderProsthCoderPanel();
+        pushProsthDataToGitHubCloud({ skipRemoteDeletedKeys: builtinKeys }).catch(() => {});
     };
 
     window.switchProsthLevel = function(lvl, fromExam = false) {
         const normLvl = ['transtibial', 'transfemoral', 'kd'].includes(lvl) ? lvl : 'transtibial';
         prosthLevel = normLvl;
+        if (selectedPresetName) {
+            const cur = loadAllProsthPresets()[selectedPresetName];
+            if (!cur || cur.level !== normLvl) selectedPresetName = '';
+        }
         if (!prosthQtyByLevel[normLvl]) prosthQtyByLevel[normLvl] = {};
         prosthQtyMap = prosthQtyByLevel[normLvl];
         if (!fromExam) syncProsthLevelToExam(normLvl);
@@ -14631,11 +14682,13 @@ const PERMANENT_TEMPLATES = [
         if (!panel) return;
         const allPresets = loadAllProsthPresets();
         const userPresets = loadUserProsthPresets();
+        const deletedPresets = loadDeletedProsthPresets();
+        const deletedBuiltinsCount = Object.keys(BUILTIN_PROSTH_PRESETS).filter(k => !!deletedPresets[k] && !(allPresets[k])).length;
         const presetOpts = Object.keys(allPresets)
             .filter(k => allPresets[k].level === prosthLevel)
             .map(k => {
                 const isUser = Object.prototype.hasOwnProperty.call(userPresets, k);
-                const sel = (selectedCustomPresetName === k) ? 'selected' : '';
+                const sel = (selectedPresetName === k) ? 'selected' : '';
                 return `<option value="${escapeSyncHtml(k)}" ${sel}>${escapeSyncHtml(isUser ? '★ ' + k : k)}</option>`;
             })
             .join('');
@@ -14696,7 +14749,7 @@ const PERMANENT_TEMPLATES = [
             `;
         }).join('');
 
-        const showDelPresetBtn = selectedCustomPresetName && Object.prototype.hasOwnProperty.call(userPresets, selectedCustomPresetName);
+        const showPresetActions = !!(selectedPresetName && Object.prototype.hasOwnProperty.call(allPresets, selectedPresetName));
 
         panel.innerHTML = `
             <div class="prosth-coder-bar">
@@ -14712,12 +14765,13 @@ const PERMANENT_TEMPLATES = [
                 </div>
                 ${bilatBannerHtml}
                 ${kCheckHtml}
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                    <select id="prosth-preset-select" onchange="applyProsthPreset(this.value)" style="flex:1; min-width:140px; padding:5px 8px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                <div style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                    <select id="prosth-preset-select" onchange="applyProsthPreset(this.value)" style="flex:1; min-width:130px; padding:5px 8px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
                         <option value="">-- Load Quick Preset --</option>
                         ${presetOpts}
                     </select>
-                    ${showDelPresetBtn ? `<button type="button" class="action-btn" style="background:#6c757d; font-size:11px; padding:5px 8px;" onclick="deleteCustomProsthPreset('${escapeSyncHtml(selectedCustomPresetName)}')" title="Delete selected custom preset">&times; Del</button>` : ''}
+                    ${showPresetActions ? `<button type="button" id="prosth-update-preset-btn" class="action-btn" style="background:#0d6efd; font-size:11px; padding:5px 8px;" onclick="updateSelectedProsthPreset()" title="Overwrite selected preset with current codes">Update</button>` : ''}
+                    ${showPresetActions ? `<button type="button" id="prosth-del-preset-btn" class="action-btn" style="background:#6c757d; font-size:11px; padding:5px 8px;" onclick="deleteCustomProsthPreset('${escapeSyncHtml(selectedPresetName)}')" title="Delete selected preset">&times; Del</button>` : ''}
                     <button type="button" class="action-btn" style="background:#dc3545; font-size:11px; padding:5px 9px;" onclick="clearProsthCoderSelections()">Clear All</button>
                 </div>
                 <div style="display:flex; gap:6px; flex-wrap:wrap;">
@@ -14731,9 +14785,10 @@ const PERMANENT_TEMPLATES = [
                 <div style="display:flex; gap:6px;">
                     <input type="text" value="${escapeSyncHtml(prosthCodeSearch)}" placeholder="Filter codes (e.g. L5976, vacuum, gel)..." oninput="prosthCodeSearch=this.value; renderProsthCoderPanel();" style="flex:1; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
                 </div>
-                <div style="display:flex; gap:6px;">
-                    <input type="text" id="prosth-new-preset-name" placeholder="New preset name..." style="flex:1; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
+                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                    <input type="text" id="prosth-new-preset-name" placeholder="New preset name..." style="flex:1; min-width:130px; padding:5px 9px; border-radius:6px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:11.5px;">
                     <button type="button" class="action-btn" style="background:#6f42c1; font-size:11px; padding:5px 10px;" onclick="saveCustomProsthPreset()">Save Preset</button>
+                    ${deletedBuiltinsCount > 0 ? `<button type="button" id="prosth-restore-defaults-btn" class="cust-discreet-toggle" onclick="restoreDefaultProsthPresets()" title="Restore deleted built-in presets">Restore defaults (${deletedBuiltinsCount})</button>` : ''}
                 </div>
             </div>
             ${catBlocks}
