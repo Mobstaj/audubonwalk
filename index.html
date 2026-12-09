@@ -1642,9 +1642,9 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
     </div>
 
     <!-- STATIONARY VERTICAL TABS DOCKED ON RIGHT EDGE -->
-    <div class="docked-edge-tab" id="docked-tab-medicare" style="top: 70px;" onclick="toggleDrawerTab('medicare')" title="Click to open Medicare Fee Calculator">Medicare</div>
-    <div class="docked-edge-tab" id="docked-tab-directory" style="top: 175px;" onclick="toggleDrawerTab('directory')" title="Click to open Phone Directory">Directory</div>
-    <div class="docked-edge-tab" id="docked-tab-accounts" style="top: 280px;" onclick="toggleDrawerTab('accounts')" title="Click to open Vendor Accounts">Accounts</div>
+    <div class="docked-edge-tab" id="docked-tab-directory" style="top: 70px;" onclick="toggleDrawerTab('directory')" title="Click to open Phone Directory">Directory</div>
+    <div class="docked-edge-tab" id="docked-tab-accounts" style="top: 175px;" onclick="toggleDrawerTab('accounts')" title="Click to open Vendor Accounts">Accounts</div>
+    <div class="docked-edge-tab" id="docked-tab-medicare" style="top: 280px;" onclick="toggleDrawerTab('medicare')" title="Click to open Medicare Fee Calculator">Medicare</div>
     <div class="docked-edge-tab" id="docked-tab-lcodes" style="top: 385px;" onclick="toggleDrawerTab('lcodes')" title="Click to open HCPCS / L-Code Reference Database">Lcodes</div>
 
     <!-- SLIDE-OUT RIGHT DRAWER PANEL (MEDICARE CALCULATOR, DIRECTORY, ACCOUNTS) -->
@@ -1652,7 +1652,7 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
     <div class="slide-panel" id="dme-drawer-panel">
         
         <!-- SINGLE ACTIVE TAB HANDLE THAT SLIDES WITH THE PANEL -->
-        <div class="slide-panel-tab" id="drawer-active-tab" style="top: 70px;" onclick="closeDmeDrawer()" title="Click to close panel">
+        <div class="slide-panel-tab" id="drawer-active-tab" style="top: 280px;" onclick="closeDmeDrawer()" title="Click to close panel">
             Medicare
         </div>
 
@@ -1663,9 +1663,9 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
                 <div style="display:flex; gap:4px; background:rgba(0,0,0,0.2); padding:3px; border-radius:8px;">
-                    <button type="button" id="hdr-tab-medicare" class="hdr-btn" style="padding:3px 9px; font-size:11px; border:none;" onclick="switchDrawerTab('medicare')">Medicare</button>
                     <button type="button" id="hdr-tab-directory" class="hdr-btn" style="padding:3px 9px; font-size:11px; border:none;" onclick="switchDrawerTab('directory')">Directory</button>
                     <button type="button" id="hdr-tab-accounts" class="hdr-btn" style="padding:3px 9px; font-size:11px; border:none;" onclick="switchDrawerTab('accounts')">Accounts</button>
+                    <button type="button" id="hdr-tab-medicare" class="hdr-btn" style="padding:3px 9px; font-size:11px; border:none;" onclick="switchDrawerTab('medicare')">Medicare</button>
                     <button type="button" id="hdr-tab-lcodes" class="hdr-btn" style="padding:3px 9px; font-size:11px; border:none;" onclick="switchDrawerTab('lcodes')">Lcodes</button>
                 </div>
                 <button onclick="closeDmeDrawer()" style="background:none; border:none; color:var(--header-text); font-size:24px; cursor:pointer; padding:0 6px;">&times;</button>
@@ -6706,9 +6706,9 @@ const PERMANENT_TEMPLATES = [
     let drawerCloseTimer = null;
 
     const DRAWER_TAB_META = {
-        medicare: { label: 'Medicare', top: '70px' },
-        directory: { label: 'Directory', top: '175px' },
-        accounts: { label: 'Accounts', top: '280px' },
+        directory: { label: 'Directory', top: '70px' },
+        accounts: { label: 'Accounts', top: '175px' },
+        medicare: { label: 'Medicare', top: '280px' },
         lcodes: { label: 'Lcodes', top: '385px' }
     };
 
