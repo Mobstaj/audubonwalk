@@ -548,12 +548,13 @@
   },
   "carbon-plate": {
     "id": "carbon-plate",
-    "title": "Carbon Plate",
-    "price": 80,
-    "category": "Foot & Ankle",
     "lcodes": [
       "L3030"
     ],
+    "title": "Carbon Plate",
+    "category": "Foot & Ankle",
+    "price": 80,
+    "fabricationType": "prefab",
     "text": "Patient was seen at the North/South office for fitting and delivery of a {size: 23.5, 25.5, 27.5, 29.5, 31.5} Left/Right rigid carbon foot plate insert. Fit underneath shoe insole. The carbon plate is reasonable and necessary to restrict hazardous forefoot/MTP joint motion, offload painful metatarsal heads, and relieve pain during propulsion phase of gait.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Restore and maintain optimal orthotic fit, anatomical alignment, joint stabilization, and pressure relief to reduce pain and prevent skin breakdown.\nFunctional Outcomes: Device achieved secure, comfortable fit without focal impingement; patient demonstrated improved stability, comfort, and safe functional use during Activities of Daily Living (ADLs).",
     "excludeAutoPrice": true,
     "isTemplate": true,
@@ -648,20 +649,19 @@
   },
   "tscope-rom": {
     "id": "tscope-rom",
+    "title": "Tscope ROM Knee brace",
+    "price": 698.63,
+    "category": "Knee",
     "lcodes": [
       "L1832"
     ],
-    "title": "Tscope ROM Knee brace",
-    "category": "Knee",
-    "price": 698.63,
-    "fabricationType": "prefab",
     "text": "Patient was seen at the North/South office for fitting and delivery of a Left/Right post-operative Range of Motion (ROM) telescoping knee orthosis (TScope) from Breg for {Indication: Post-Operative ACL/PCL Reconstruction / Meniscal Repair Immobilization / Patellar Tendon Repair / Tibial Plateau Fracture Post-Op Care / Acute Multi-Ligament Knee Trauma/post operative rehabilitation}.\n\nClinical Indications & Post-Surgical Protocol:\nPatient requires rigid sagittal and coronal plane external knee stabilization and controlled ROM restriction to protect surgically repaired ligamentous/tendinous tissues and prevent weight-bearing joint collapse.\n\nTechnical Fitting & ROM Calibration:\nHe/she was fit with a Breg Tscope telescoping post-op knee brace. Bilateral aluminum upright lengths were adjusted to patient's anatomical thigh and calf lengths. Bars were also contoured for appropriate fit.  Foam padding and strap closures were contoured and tensioned circumferentially. Dual-axis ROM hinges were calibrated and locked per orthopedic surgeon's explicit protocol to:{ROM: locked in extension/0-30 degrees flexion/0-60 degrees flexion/0-90 degrees flexion}. Hinge drop-lock engaged and verified.\n\nMedical Necessity:\nThe adjustable ROM knee orthosis is reasonable and medically necessary to restrict knee flexion-extension within strict therapeutic limits, provide rigid coronal and sagittal plane stability, prevent hyperextension and buckling, protect surgical repair sites, and permit safe early rehabilitation. \n\nPatient Education:\nHe/she was instructed on proper hinge locking mechanisms, strap tightening sequence, sleep positioning, and skin inspection. Advised never to alter ROM hinge pin settings without MD clearance. Follow-up PRN.\n\nTreatment Goals & Functional Outcomes:\nTreatment Goals: Stabilize the knee joint across target planes of motion, control ligamentous instability or unicompartmental load, protect healing tissues, and reduce mechanical knee pain.\nFunctional Outcomes: Orthosis achieved secure anatomical fit and suspension without neurovascular or skin impingement; patient demonstrated improved knee stability, reduced pain, and safe functional ambulation for Activities of Daily Living (ADLs).",
     "excludeAutoPrice": false,
     "isTemplate": true,
     "isCustomEdited": true,
     "userCustomizedText": true,
     "userCustomizedPrice": true,
-    "lastUpdated": 1792706500000
+    "lastUpdated": 1796858544600
   },
   "even-up": {
     "id": "even-up",
