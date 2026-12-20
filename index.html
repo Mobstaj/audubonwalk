@@ -1770,7 +1770,10 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
             <div id="drawer-view-lcodes" style="display:none;">
                 <div class="lcode-toolbar">
                     <div class="lcode-controls-row">
-                        <input type="text" id="lcode-search-input" placeholder="&#128269; Search L-code (e.g. L1845, L1970, A5513), clinical terms, or template name..." oninput="renderLcodesReferenceView()" style="flex:1; min-width:220px; padding:8px 12px; border-radius:8px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:13px;">
+                        <div style="position:relative; flex:1; min-width:220px; display:flex; align-items:center;">
+                            <input type="text" id="lcode-search-input" placeholder="&#128269; Search L-code (e.g. L1845, L1970, A5513), clinical terms, or template name..." oninput="renderLcodesReferenceView()" style="width:100%; padding:8px 30px 8px 12px; border-radius:8px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:13px; box-sizing:border-box;">
+                            <button type="button" id="lcode-search-clear" onclick="clearLcodeSearch()" title="Clear L-code search" style="position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:15px; color:#888; cursor:pointer; padding:0; display:none; margin:0; width:22px; height:22px; justify-content:center; align-items:center;">&#10005;</button>
+                        </div>
                         <select id="lcode-fab-filter" onchange="renderLcodesReferenceView()" style="padding:8px 10px; border-radius:8px; border:1px solid var(--input-border); background:var(--input-bg); color:var(--input-text); font-size:12px;">
                             <option value="all">All Fabrication Types</option>
                             <option value="custom">Custom-Fabricated Only</option>
@@ -1981,6 +1984,9 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
 
                     <!-- BOTTOM ROW: TEMPLATE-SPECIFIC PICKERS & OPTIONAL PHRASES -->
                     <div id="cust-template-options-row" style="display:flex; flex-wrap:wrap; gap:8px 16px; align-items:flex-start; width:100%;">
+                        <!-- AUTO-CODED AFO BILLING SUMMARY BAR (SHOWN FOR AFO DELIVERY) -->
+                        <div id="cust-afo-billing-bar" style="display:none; width:100%; background:rgba(0,123,255,0.06); border:1px solid rgba(0,123,255,0.22); border-radius:6px; padding:6px 10px; box-sizing:border-box;"></div>
+
                         <!-- OPTIONAL PHRASE TOGGLES CONTAINER -->
                         <div id="cust-optional-phrases-container" style="display:none; width: 100%; max-width: 100%; box-sizing: border-box;"></div>
 
@@ -6564,7 +6570,8 @@ const BUILTIN_HCPCS_LONG_DESCRIPTIONS = {"L0112":"Cranial cervical orthosis, con
 const PERMANENT_TEMPLATES = [
   {"id":"acl-delivery","lcodes":["L1845"],"title":"ACL Delivery","category":"Knee","price":970.06,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of  Left/Right {Knee Brace Type: Functional Double Upright Knee Orthosis / Unloader Knee Orthosis / Custom Ligament Knee Orthosis / Post-Op ROM Knee Orthosis} ({Brand / Manufacturer: Breg / DonJoy / Ossur / Townsend / DJO} [Model Name]).\nHe/she was fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL/custom/ custom to 3 measurement} knee brace. \n\nFitting \u0026 Adjustments:\nAll straps were trimmed to length, suspension pads were aligned, and rigid upright sub-structures were contoured to patient\u0027s anatomical leg alignment. {+ Unloader Settings: Dynamic unloader mechanism was dialed in to apply corrective 3-point leverage across the affected compartment to reduce joint load and relieve pain during weight-bearing.}\n\nIndication \u0026 Biomechanical Function:\n{*Brace Function: The functional double upright knee orthosis provides sagittal and coronal plane stabilization/ controls ligamentous laxity/ prevents hyperextension, and protects against ACL,PCL, collateral ligament instability during weight-bearing ADLs / The unloader knee orthosis applies a corrective 3-point bending moment to offload the affected compartment, reducing joint contact forces, decreasing mechanical irritation, and improving coronal alignment / The posterior cruciate ligament (PCL) orthosis applies a dynamic anterior-directed force to the posterior proximal tibia, counteracting posterior tibial sag and protecting the healing PCL graft during flexion}.\n\nPatient Education \u0026 Compliance:\nHe/she {+ Caregiver Present: and caregiver present} received comprehensive verbal and written care instructions:\n1. Donning/Doffing: Instructed on proper strap sequence, ensuring the hinge centers align accurately with the anatomical knee axis (mid-patella/adductor tubercle) and suspension is secured to prevent distal migration.\n2. Break-in Schedule: Advised to follow a progressive wear schedule (starting 1–2 hours per day, increasing gradually by 1 hour daily as tolerated) to build skin and tissue tolerance.\n3. Skin Checks \u0026 Precautions: Instructed to inspect the skin immediately upon removal for localized pressure areas or excessive redness. Directed to discontinue wear and contact the clinic if irritation, blistering, or redness persisting longer than 20 minutes occurs.\n4. Maintenance: Advised on strap and liner cleaning, routine hinge lubrication, and hardware inspections.\n\nThe knee orthosis was delivered complete, fully functional, verified for fit and suspension in standing and ambulation, and accepted in satisfactory condition. Follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize the knee joint across target planes of motion, control ligamentous instability or unicompartmental load, protect healing tissues, and reduce mechanical knee pain.\nFunctional Outcomes: Orthosis achieved secure anatomical fit and suspension without neurovascular or skin impingement; patient demonstrated improved knee stability, reduced pain, and safe functional ambulation for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"acl-measurement","lcodes":[],"title":"ACL Measurement","category":"Knee","price":0,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for an orthopedic evaluation, clinical assessment, and anatomical measurement for a rigid, double-upright functional Left/Right knee orthosis.\n\nSubjective \u0026 Clinical History:\nPatient reports ongoing Left/Right knee pain, instability, and episodes of subjective \"giving way\" affecting daily ambulation and functional mobility secondary to {Diagnosis: ACL Rupture / ACL Reconstruction / Combined ACL and Meniscal Tear / MCL/LCL Instability / PCL Tear / Multi-Ligamentous Laxity / Post-Traumatic Knee Instability / Knee OA}. Prior conservative treatments have been insufficient in providing necessary multi-planar stability.\n\nObjective Clinical Assessment:\nJoint Laxity -Physical Examination: {Clinical Signs: Anterior Drawer test is positive / Lachman test is positive / Pivot Shift is positive / Medial Joint Laxity is positive / Lateral Joint Laxity is positive/ Varus-Valgus Instability is positive/ Pt. is post ACL reconstruction/ Pt. is post meniscus repair/ Pt. is post knee  replacement}.\n\nAnatomical Measurements \u0026 Sizing:\nKnee orthosis measurements taken today:\nthigh circumference: [Thigh Circumference]\nKnee center ML width: [Knee Center ML Width]\ncalf circumference: [Calf Circumference]\n\nDevice Selection:\nSelected Model: {Brand / Model: Ossur CTi / Ossur Rebound DLG / DonJoy Defiance / DonJoy Armor / Breg Fusion / Thusane Rebel/ Medi M4s} \n{+ Custom Casting / Scanning: Anatomical mold / digital 3D topography scan of Left/Right lower extremity obtained for custom device fabrication.}\n\nPlan \u0026 Medical Necessity:\nA functional double upright knee brace is reasonable and necessary to stabilize the Left/Right knee joint in sagittal and coronal planes for daily ambulation, prevent progressive joint collapse/injury, and control multi-planar instability. Measurements and order specifications have been finalized. Patient was educated on the fitting process and lead time, and agreed to return for delivery upon completion. {+ Parent Present: Parent was present during evaluation and measurement and agreed with the treatment plan.}\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Provide external sagittal and coronal plane knee joint stabilization, restrict pathological ligamentous laxity or joint translation, and protect joint structures from further injury.\nExpected Functional Outcomes: Improve dynamic knee stability, reduce likelihood of ACL re-injury, and restore safe weight-bearing mobility during Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793655327539},
-  {"id":"afo-evaluation","lcodes":[],"title":"AFO Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Patient seen at the North/South office for Left/Right evaluation for a custom {Device: Supramalleolar Orthosis (SMO) / Solid AFO / Articulated AFO with Free Motion / Articulated AFO with Dorsiflexion Assist / Articulated AFO with Plantarflexion Stop / AFO with Molded Inner Boot / Arizona-Style Gauntlet AFO with Custom Lacer / Posterior Leaf Spring AFO / Floor Reaction AFO}. Patient presented ambulating {Ambulation: unaided / with a cane / with a walker / with crutches / with caregiver assistance}.\n\nAMBULATORY STATUS \u0026 CLINICAL INDICATION:\nPatient is a {Ambulatory Status: community ambulator / household ambulator / developing pediatric ambulator} presenting with {Diagnosis: pes planovalgus / hypotonia with ligamentous laxity / foot drop / hypertonia with dynamic equinus / equinovarus / chronic subtalar instability / posterior tibial tendon dysfunction (PTTD) / severe ankle and hindfoot osteoarthritis / Charcot neuroarthropathy}.\n\nFUNCTIONAL DEFICITS \u0026 GAIT DEVIATIONS:\nhe/she demonstrates functional deficits during weight-bearing on the Left/Right lower extremity:\n- Primary Gait Deviation: {Gait Deviation: excessive pronation and midfoot collapse in stance / drop-foot with poor swing clearance and steppage gait / foot slap at heel strike / premature heel rise and toe-walking / lateral ankle instability and supination / painful hindfoot motion during stance rollover / knee hyperextension (recurvatum) in stance / knee buckling in stance}.\n- Functional Impact: {Functional Impact: frequent tripping, stumbling, and fall risk / impaired balance and poor stability / early gait fatigue / severe foot and ankle pain during weight-bearing / delayed gross motor skills}.\n{+ Toe Walking: Patient exhibits persistent toe-walking with lack of heel-to-toe gait pattern.}\n\nPHYSICAL ASSESSMENT \u0026 BIOMECHANICS:\n- Hindfoot \u0026 Midfoot Alignment: {Foot Alignment: calcaneal valgus with arch collapse / calcaneal valgus with forefoot abduction / calcaneal varus with high cavus arch / equinovarus alignment / medial ankle collapse with prominent malleolus / neutral alignment}.\n- Deformity Correction: Deformity is {Flexibility: flexible and reducible to neutral / partially reducible / rigid and fixed}.\n- Passive Ankle Dorsiflexion: {Passive DF: full range (\u003e10 degrees) / neutral (0 to 5 degrees) / restricted (\u003c0 degrees equinus) / restricted with gastrocnemius tightness}.\n- Muscle Tone: {Tone: normal tone / hypotonia / mild spasticity / moderate to severe spasticity}.\n- Dorsiflexion Strength: {DF Strength: 0 out of 5 / 1 out of 5 / 2 out of 5 / 3 out of 5 / 4 out of 5 / 5 out of 5}.\n- Plantarflexion \u0026 Inversion-Eversion Strength: {Ankle Strength: 5 out of 5 (normal) / 4 out of 5 (good) / 3 out of 5 (fair) / 2 out of 5 (poor) / generalized weakness}.\n- Skin \u0026 Anatomy: Skin is intact without ulceration. {Sensation \u0026 Landmarks: Normal protective sensation / Diminished protective sensation / Prominent navicular and medial malleolus / Fluctuating lower extremity edema / Disproportionate limb contours}.\n\nCUSTOM-FABRICATION JUSTIFICATION:\nA prefabricated orthosis is contraindicated and insufficient for the Left/Right lower extremity due to {Custom Justification: need for intimate total-contact triplanar control of the foot and ankle / disproportionate foot-to-calf dimensions / prominent bony landmarks at high risk for pressure breakdown in a stock shell / dynamic tone requiring custom structural rigidity / semi-rigid or fixed deformity that cannot fit a prefabricated mold / severe midfoot and hindfoot collapse requiring total-contact hydrostatic containment}.\n\nPLAN \u0026 BIOMECHANICAL OBJECTIVES:\n- Biomechanical Goal: The goal of the device is to {Primary Goal: align the subtalar joint in neutral while allowing free ankle motion / provide active dorsiflexion assist for swing clearance / allow free dorsiflexion while blocking plantarflexion at 90 degrees / provide circumferential triplanar immobilization of the subtalar and midtarsal joints / provide intimate total-contact containment with a flexible inner boot and rigid outer frame / provide rigid triplanar immobilization of the ankle and foot / stabilize the ankle to prevent knee buckling or hyperextension}.\n- Impression Taken: {Impression: 3D optical scan taken in subtalar neutral / Fiberglass cast taken in subtalar neutral / Plaster cast taken in subtalar neutral / Detailed anatomical measurements taken}.\n- Design Features: {Design Features: Standard SMO trimlines with circumferential compression / Free-motion ankle joints with 90-degree plantarflexion stop / Dorsiflexion-assist Tamarack flexure joints / Custom molded flexible inner boot within rigid polypropylene frame / Leather gauntlet shell with custom lace-up closure and polypropylene internal frame / Rigid solid-ankle shell / Flexible posterior leaf spring strut / Intrinsic posting and relief over bony prominences}.\n\nTREATMENT GOALS \u0026 EXPECTED OUTCOMES:\n- Treatment Goals: Provide biomechanical alignment and stabilization of the foot and ankle complex, redistribute plantar and bony pressures, protect skin integrity, and reduce pain during weight-bearing.\n- Expected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in Activities of Daily Living (ADLs).\n\n{+ Parent Present: Parent or caregiver was present during the evaluation and agreed with the treatment plan.}\n{+ Patient Educated: Patient or caregiver was educated on the custom fabrication timeline, fitting expectations, break-in schedule, and skin inspection protocol.} Follow-up scheduled for fitting and delivery.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793922292255},
+  {"id":"afo-evaluation","lcodes":[],"title":"AFO Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Patient seen at the North/South office for Left/Right evaluation for a \u003c\u003cAUTO_AFO_EVAL_FAB\u003e\u003e {Device: Solid AFO / Articulated AFO (Dorsiflexion Assist) / Articulated AFO (Free Motion or Plantarflexion Stop) / Articulated DAFO (with Molded Inner Boot) / Solid DAFO (with Molded Inner Boot) / Arizona-Style Gauntlet AFO with Custom Lacer / Supramalleolar Orthosis (SMO) / Supramalleolar Orthosis (SMO) with Molded Inner Boot / Posterior Leaf Spring AFO / Floor Reaction AFO / Spiral Carbon AFO with Posterior Band / Anterior Carbon AFO}. Patient presented ambulating {Ambulation: unaided / with a cane / with a walker / with crutches / with caregiver assistance}.\n\nAMBULATORY STATUS \u0026 CLINICAL INDICATION:\nPatient is a {Ambulatory Status: community ambulator / household ambulator / developing pediatric ambulator} presenting with {*Diagnosis: foot drop / peripheral neuropathy / Charcot-Marie-Tooth (CMT) / anterior tibialis tear or weakness / peroneal tendon tear or weakness / peroneal nerve palsy / post-stroke hemiplegia / lumbar radiculopathy (L4-L5) / multiple sclerosis / spinal stenosis / muscular dystrophy / incomplete spinal cord injury / cerebral palsy / pes planovalgus / hypotonia with ligamentous laxity / hypertonia with dynamic equinus / equinovarus / chronic subtalar instability / posterior tibial tendon dysfunction (PTTD) / severe ankle and hindfoot osteoarthritis / Charcot neuroarthropathy}.\n\nFUNCTIONAL DEFICITS \u0026 GAIT DEVIATIONS:\nHe/she demonstrates functional deficits during weight-bearing on the Left/Right lower extremity:\n- Primary Gait Deviation: {*Gait Deviation: excessive pronation and midfoot collapse in stance / foot drop with poor swing clearance, steppage gait, or hip hiking / foot slap at heel strike / premature heel rise and toe-walking / lateral ankle instability and supination / painful hindfoot motion during stance rollover / knee hyperextension (recurvatum) in stance / knee buckling in stance}.\n- Functional Impact: {*Functional Impact: frequent tripping, stumbling, and fall risk / impaired balance and poor stability / early gait fatigue / severe foot and ankle pain during weight-bearing / delayed gross motor skills}.\n{+ Limited Endurance / Fatigue: Patient reports lower extremity muscle fatigue limiting ambulation to short distances prior to rest, impairing community mobility.}\n{+ Toe Walking: Patient exhibits persistent toe-walking with lack of heel-to-toe gait pattern.}\n\nPHYSICAL ASSESSMENT \u0026 BIOMECHANICS:\n- Hindfoot \u0026 Midfoot Alignment: {Foot Alignment: calcaneal valgus with arch collapse / calcaneal valgus with forefoot abduction / calcaneal varus with high cavus arch / equinovarus alignment / medial ankle collapse with prominent malleolus / neutral alignment}.\n- Deformity Correction: Deformity is {Flexibility: flexible and reducible to neutral / partially reducible / rigid and fixed}.\n- Passive Ankle Dorsiflexion: {Passive DF: full range (\u003e10 degrees) / neutral (0 to 5 degrees) / restricted (\u003c0 degrees equinus) / restricted with gastrocnemius tightness}.\n- Muscle Tone: {Tone: normal tone / hypotonia / mild spasticity / moderate to severe spasticity}.\n- Dorsiflexion Strength: {DF Strength: 0 out of 5 / 1 out of 5 / 2 out of 5 / 3 out of 5 / 4 out of 5 / 5 out of 5}.\n- Plantarflexion \u0026 Inversion-Eversion Strength: {Ankle Strength: 5 out of 5 (normal) / 4 out of 5 (good) / 3 out of 5 (fair) / 2 out of 5 (poor) / generalized weakness}.\n- Knee Extensor Strength: {Knee Ext Strength: 5 out of 5 (normal) / 4 out of 5 (good) / 3+ out of 5 (fair+) / 3 out of 5 (fair) / generalized weakness}.\n- Skin \u0026 Anatomy: Skin is intact without ulceration. {*Sensation \u0026 Landmarks: Normal protective sensation / Diminished protective sensation / Prominent navicular and medial malleolus / Fluctuating lower extremity edema / Disproportionate limb contours}.\n\n\u003c\u003cAUTO_AFO_EVAL_JUST_HEADER\u003e\u003e\n\u003c\u003cAUTO_AFO_EVAL_JUST_BODY\u003e\u003e {Custom Justification: need for intimate total-contact triplanar control of the foot and ankle / disproportionate foot-to-calf dimensions / prominent bony landmarks at high risk for pressure breakdown in a stock shell / dynamic tone requiring custom structural rigidity / semi-rigid or fixed deformity that cannot fit a prefabricated mold / severe midfoot and hindfoot collapse requiring total-contact hydrostatic containment}. {+ Failed Conservative Care: Prior conservative measures (including OTC insoles, prefabricated ankle braces, supportive footwear, and physical therapy) have failed to control symptoms or prevent deformity collapse.}\u003c\u003cAUTO_AFO_EVAL_INNER_BOOT\u003e\u003e {+ Molded Inner Boot: A custom-molded flexible inner boot within the rigid outer shell is medically necessary to provide intimate, total-contact hydrostatic compression and triplanar control of the calcaneus and midfoot, stabilize flexible ligamentous laxity or dynamic tone, distribute pressure evenly over prominent malleoli and navicular landmarks to reduce shear and skin breakdown risk, and improve orthotic tolerance and donning during daily activities.}\n\nPLAN \u0026 BIOMECHANICAL OBJECTIVES:\n- Biomechanical Goal: The goal of the device is to {Primary Goal: align the subtalar joint in neutral while allowing free ankle motion / provide active dorsiflexion assist for swing clearance / allow free dorsiflexion while blocking plantarflexion at 90 degrees / provide circumferential triplanar immobilization of the subtalar and midtarsal joints / provide intimate total-contact containment with a flexible inner boot and rigid outer frame / provide rigid triplanar immobilization of the ankle and foot / stabilize the ankle to prevent knee buckling or hyperextension / provide dynamic energy storage and return to assist swing-phase clearance and reduce fatigue}.\n- Impression Taken: {Impression: 3D optical scan taken in subtalar neutral / Fiberglass cast taken in subtalar neutral / Plaster cast taken in subtalar neutral / Detailed anatomical measurements taken}.\n- Design Features: {*Design Features: Rigid solid-ankle shell / Dorsiflexion-assist Tamarack flexure joints / Free-motion ankle joints with 90-degree plantarflexion stop / Custom molded flexible inner boot within rigid polypropylene frame / Custom molded flexible inner boot within rigid SMO frame / Leather gauntlet shell with custom lace-up closure and polypropylene internal frame / Standard SMO trimlines with circumferential compression / Flexible posterior leaf spring strut / Spiral carbon-composite frame with posterior band / Anterior-shell total carbon fiber dynamic response frame / Intrinsic posting and relief over bony prominences}.\n\nTREATMENT GOALS \u0026 EXPECTED OUTCOMES:\n- Treatment Goals: Provide biomechanical alignment and stabilization of the foot and ankle complex, redistribute plantar and bony pressures, protect skin integrity, and reduce pain during weight-bearing.\n- Expected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in Activities of Daily Living (ADLs).\n\n{+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; orthotic design accommodates anticipated growth, pediatric footwear integration, and developmental, school, and play mobility demands.}\n{+ Parent Present: Parent or caregiver was present during the evaluation and agreed with the treatment plan.}\n{+ Patient Educated: Patient or caregiver was educated on the custom fabrication timeline, fitting expectations, break-in schedule, and skin inspection protocol.} Follow-up scheduled for fitting and delivery.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200004000},
+  {"id":"afo-delivery","lcodes":["L1960","L2820"],"title":"AFO Delivery","category":"Foot \u0026 Ankle","price":770,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right {AFO Type: Solid AFO (L1960) / Articulated AFO (L1970) / Articulated DAFO with Molded Inner Boot (L1970 + L2280) / Solid DAFO with Molded Inner Boot (L1960 + L2280) / Arizona-Style Gauntlet AFO with Custom Lacer (L1940 + L2330 + L2820) / Spiral Carbon AFO with Posterior Band (L1951) / Anterior Carbon AFO (L1932)}\u003c\u003cAUTO_AFO_FAB_NOTE\u003e\u003e for {*Indication: Drop Foot secondary to Peroneal Nerve Palsy / Peripheral Neuropathy / Charcot-Marie-Tooth (CMT) / Anterior Tibialis Tear or Weakness / Peroneal Tendon Tear or Weakness / Post-Stroke Hemiplegia / Lumbar Radiculopathy (L4-L5) / Multiple Sclerosis / Spinal Stenosis / Muscular Dystrophy / Incomplete Spinal Cord Injury / Pes Planovalgus \u0026 Hindfoot Collapse / Posterior Tibial Tendon Dysfunction (PTTD) / Severe Subtalar \u0026 Ankle Osteoarthritis / Charcot Neuroarthropathy / Cerebral Palsy / Chronic Ankle Instability}.\n\nBiomechanical Specifications, Modifications \u0026 Fitting:\n{{AUTO_AFO_SPECS}}{Ankle Joint Type: Tamarack Flexure Dorsiflexion Assist (L2210 x 2) / Plantarflexion Stop or Limited Motion (L2200 x 2) / Dual Dorsi \u0026 Plantarflexion Assist-Resist (L2220 x 2) / Free Motion Hinges (No Joint Add-on)}{Soft Interface: Included (L2820) / None} {+ Varus/Valgus T-Strap (+L2270): Varus/valgus correction padded T-strap was positioned and tensioned to control frontal-plane calcaneal alignment.} {+ Varus/Valgus Plastic Mod (+L2275): Varus/valgus correction plastic modification with padded/lined relief was fabricated to control frontal-plane alignment and offload bony prominences.} {+ Molded Pre-Tibial Shell (+L2340): Custom-molded rigid anterior pre-tibial shell was fitted to distribute tibial contact forces and enhance sagittal knee-ankle stability.} {+ Molded Inner Boot (+L2280): Custom-molded flexible inner boot was fitted within the outer frame for intimate total-contact containment.} {+ Custom Molded Lacer (+L2330): Custom-molded leather lace-up gauntlet closure was tensioned for circumferential midfoot and hindfoot stabilization.}\n\nMedical Necessity:\n{{AUTO_AFO_NECESSITY}}\n\nPatient Education \u0026 Follow-Up:\nHe/she was educated on proper donning, progressive break-in protocol (increasing wear by 1 hour daily), appropriate supportive footwear pairing, and daily skin inspection over bony landmarks (reporting any redness lasting longer than 20 minutes). {+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; orthosis trimlines, padding, and footwear clearance accommodate anticipated growth and safe mobility for school, play, and age-appropriate ADLs.} {+ Caregiver Present: Caregiver was present and instructed on proper donning, strap sequencing, and daily skin inspection.} {+ Include HCPCS Summary: Delivered HCPCS Coding: \u003c\u003cAUTO_AFO_CODES\u003e\u003e.} Follow-up scheduled in {Follow-Up: 2 weeks / 2-3 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200003000},
   {"id":"ankle-laceup","lcodes":["L1902"],"title":"Ankle Laceup ASO","category":"Foot \u0026 Ankle","price":91.73,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right lace-up ankle (ASO) brace with figure-8 stabilizing straps from Medspec for {Indication: Chronic Ankle Instability / Acute Ankle Sprain / Subtalar Joint Inversion Strain / Peroneal Tendinitis/ Posterior tibial tendinitis/ Post-Fracture Rehabilitation/ post surgical stabilization / severe Arthritis/ ankle pain}.\n\nClinical Presentation \u0026 Biomechanical Need:\nPatient demonstrates coronal plane ankle joint laxity, recurrent giving-way episodes, lateral ligament tenderness, and pain with inversion/eversion during weight-bearing activities.\n\nFitting \u0026 Custom Adjustments:\nHe/she was fit with a size {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} ankle orthosis. Internal tongue and medial-lateral ballistic nylon figure-8 straps were tensioned and secured to replicate therapeutic athletic taping. Non-elastic circumferential cuff was fastened to lock the calcaneus in neutral subtalar alignment without impeding normal sagittal plantarflexion/dorsiflexion. Fit verified within patient\u0027s standard walking footwear.\n\nMedical Necessity:\nThe prefabricated ankle orthosis is reasonable and medically necessary to restrict hazardous coronal plane subtalar inversion and eversion, stabilize the talocrural joint against recurrent subluxation, decrease joint pain, and prevent re-injury during ambulatory ADLs.  {+ Post surgical use: ASO will help to stabilize the ankle and allow for healing post surgery.}\n\nEducation \u0026 Follow-up:\nHe/she was educated on proper lace tensioning, strapping technique, footwear selection, and skin care. Follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"arc-sling","lcodes":["L3960"],"title":"Arc Sling","category":"Upper Extremity","price":826.41,"fabricationType":"prefab","text":"Pt. was seen at the North/South office for Left/Right Arc shoulder immobilizer delivery. He/she was fit with a universal arc shoulder orthosis. Positioning posts and straps adjusted for proper joint alignment. The shoulder orthosis with abduction positioning is reasonable and necessary to immobilize the glenohumeral joint, maintain prescribed shoulder abduction/rotation, offload rotator cuff tendons, and facilitate post-surgical soft tissue healing. Instructed on donning/doffing and skin inspection.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"hip-abduction","lcodes":["L1686"],"title":"Hip Abduction Brace","category":"Spine / LSO","price":1181.45,"fabricationType":"prefab","text":"Patient was seen at the North/South office for evaluation, custom fitting, and delivery of a left/right post-operative hip abduction Range of Motion (ROM) orthosis:\n\nDevice Selection: {Device: Breg T-Scope Hip / Trend QuickForm Hip Orthosis / Orthomerica Newport / DonJoy VersaROM Hip}\n\nIndication: {Diagnosis: Post-Operative Hip Arthroscopy / Labral Repair  / Total Hip Arthroplasty (THA) Dislocation Prophylaxis / Revision THA Stabilization / Recurrent Hip Instability / Chronic Dislocation / Gluteus Medius or Minimus Repair / Proximal Femoral Fracture Post-Op Care / Post-Operative Rehabilitation}\n\nClinical Indications \u0026 Post-Surgical Protocol:\nPatient requires rigid multi-planar external hip joint stabilization- controlling sagittal plane, coronal plane, and transverse plane - to protect repaired articular labrum, capsular tissue, and muscular/tendinous repairs, as well as to eliminate adduction/internal rotation movements that place the hip at high risk for dislocation or component subluxation during early healing.\n\nTechnical Fitting \u0026 ROM Calibration:\nAnatomical Alignment \u0026 Sizing: The pelvic band/waist girdle was fitted and aligned superior to the greater trochanter and anchored securely over the iliac crests. The proximal thigh cuff was contoured circumferentially to match the patient’s anatomical thigh girth.\n\nUpright Adjustment: Telescoping lateral hinge bar was adjusted to patient’s femur length, aligning the mechanical joint center directly with the anatomical hip joint center (greater trochanter).\n\nClosure \u0026 Suspension: Circumferential straps and quick-release/buckle closures were tensioned to ensure secure suspension without neurovascular impingement, excessive soft tissue compression, or migration during ambulation.\n\nROM \u0026 Alignment Calibration (per Orthopedic Protocol):\nAbduction/Adduction Control: Set to {Abduction angle: 0° / 5° / 10° / 15° / 20°/ 30°} abduction to prevent leg crossing.\nRange of motion: Calibrated to {ROM: Locked in neutral (0°) / 0°–30°/ 0°–60° / 0°–90°} flexion.\nHinge Lock: {Lock: Free ROM within set stops / Drop-lock engaged at 0° for ambulation}.\n\nMedical Necessity:\nThe adjustable post-operative ROM hip abduction orthosis is reasonable and medically necessary to restrict hip flexion-extension within strict therapeutic limits, prevent hip adduction past neutral, limit rotation, prevent post-operative dislocation or instability, protect surgical repair sites (labral/capsular/tendinous), and facilitate protected, safe functional weight-bearing and ambulation during rehabilitation.\n\nPatient Education \u0026 Precautions:\nPatient was thoroughly educated on:\nDonning \u0026 Doffing: Proper sequence of pelvic belt positioning over the iliac crests followed by distal thigh cuff and strap tensioning.\nPost-Surgical Precautions: Adherence to movement restrictions (e.g., do not bend past set flexion angle, do not cross legs, do not internally rotate operative leg).\nSleeping \u0026 Sitting: Maintaining prescribed abduction alignment while seated or in bed.\nSkin \u0026 Neurovascular Care: Daily skin inspection over bony prominences (iliac crests, greater trochanter, lateral femoral condyle) for redness, irritation, or numbness/tingling.\nSafety: He/She was explicitly instructed never to modify or tamper with hinge pins, stops, or abduction angle without direct orthopedic surgeon clearance. \n\nFollow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Maintain prescribed hip joint alignment across coronal and sagittal planes, protect structural surgical repairs/implants from excessive torque or tension, prevent hip dislocation, and reduce joint pain during rehabilitation.\n\nFunctional Outcomes: The orthosis achieved stable anatomical suspension and intimate fit without impingement or migration; patient demonstrated safe, assisted functional ambulation (ADLs) with prescribed assistive device, verbalized understanding of precautions, and exhibited marked improvement in joint protection and subjective stability.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1794334436527},
@@ -6593,10 +6600,7 @@ const PERMANENT_TEMPLATES = [
   {"id":"hinged-knee-brace","lcodes":["L1820"],"title":"Hinged knee brace","category":"Knee","price":162.95,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, fitting, and delivery of a prefabricated Left/Right {Long/short: long/short} hinged knee orthosis.\n\nSubjective \u0026 Clinical Rationale:\nPatient presents with Left/Right knee {Indication: medial joint laxity / lateral joint laxity / mild MCL sprain / mild LCL sprain / knee pain with mild instability / meniscal tear/ degenerative joint disease}, affecting his/her ability to ambulate and complete daily functional activities safely.\n\nObjective Assessment \u0026 Device Fitting:\nSize Selected: {Size: XS / Small / Medium / Large / XL / 2XL / 3XL / 4XL}\n\nDevice Adjustments: The Ossur Rebound hinged wraparound brace was aligned to the anatomical axis of the Left/Right knee. The dual aluminum uprights and hinges were contoured and adjusted for intimate fit. Straps and wraparound closures were tensioned to provide medial-lateral stability, resist hyperextension, and prevent distal migration during ambulation without impinging popliteal structures or neurovascular bundles.\n\nFunctional Assessment \u0026 Patient Education:\nGait Evaluation: Ambulation was evaluated in clinic; patient demonstrated improved coronal plane stability, reduced subjective knee giving-way, and an improved gait pattern.\n\nDonning / Doffing: Patient was instructed on proper application, strap sequencing, and positioning. he/she successfully completed an independent return demonstration of donning and doffing.\n\nCare \u0026 Safety: Patient was educated on wearing schedule, skin inspection protocols (redness lasting \u003e20 min), hygiene/care instructions, and warranty terms. {+ Caregiver Present: Caregiver was present and also instructed on proper donning/doffing and skin checks.}\n\nAll questions were answered, and the patient verbalized full understanding. Device was delivered in proper working order.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize the knee joint across target planes of motion, control ligamentous instability or unicompartmental load, protect healing tissues, and reduce mechanical knee pain.\nFunctional Outcomes: Orthosis achieved secure anatomical fit and suspension without neurovascular or skin impingement; patient demonstrated improved knee stability, reduced pain, and safe functional ambulation for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"abduction-sling","lcodes":["L3670"],"title":"Abduction Sling","category":"Upper Extremity","price":127.15,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a left/right {Sling Model: Breg Atlas/ Breg Arc with pillow/ Breg Slingshot 2/ Donjoy ultrasling pro} shoulder orthosis for {Indication: Post-Operative Rotator Cuff Repair / Bankart Labral Repair / Glenohumeral Subluxation / Proximal Humerus Fracture / Shoulder Arthroplasty / Osteoarthritis}.\n\nClinical \u0026 Post-Surgical Indication:\nPatient requires external glenohumeral joint immobilization and abduction positioning to protect surgically repaired tendinous/labral tissues and prevent tension across the healing rotator cuff.\n\nBiomechanical Fitting \u0026 Position Verification:\nHe/she was fit with a left/right {Sling Model: Breg Atlas/ Breg Arc with pillow/ Breg Slingshot 2/ Donjoy ultrasling pro} shoulder abduction orthosis. The contoured high-density foam abduction pillow was positioned at the patient\u0027s iliac crest to maintain 20-30 degrees abduction with neutral rotation. Padded neck/shoulder strap and waist belt were adjusted to evenly distribute upper extremity weight across the contralateral shoulder and pelvis, eliminating cervical strain. Padded wrist/thumb cuff supported the forearm in neutral alignment.\n\nMedical Necessity:\nThe shoulder abduction orthosis is reasonable and medically necessary to immobilize the glenohumeral joint in the prescribed plane of abduction, prevent adduction/internal rotation stress on the repaired rotator cuff, offload the shoulder girdle, and promote soft tissue union.\n\nSafety \u0026 Patient Education:\nHe/she was instructed on proper sling donning/doffing with assistance, maintaining pillow positioning during sitting and sleeping, performing pendulum exercises as permitted by MD, and inspecting axillary and neck skin. Follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Immobilize or stabilize the affected upper extremity joint(s) in functional anatomical alignment, protect healing bone and soft-tissue structures, reduce mechanical strain/edema, and alleviate pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit with preserved distal circulation and sensation; patient demonstrated improved joint support, pain reduction, and safe functional use during Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"diabetic-shoe-delivery","lcodes":["A5500","A5500","A5513","A5513","A5513","A5513","A5513","A5513"],"title":"Diabetic Shoe Delivery","category":"Foot \u0026 Ankle","price":512.22,"fabricationType":"prefab","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796580000000,"text":"*Delivered Items \u0026 Specifications:\nPatient was seen at the North/South office for in-person fitting and delivery of {Shoes Delivered: bilateral therapeutic extra-depth diabetic shoes (A5500 x 2) / left therapeutic extra-depth diabetic shoe (A5500 x 1) / right therapeutic extra-depth diabetic shoe (A5500 x 1) / bilateral custom-molded therapeutic diabetic shoes (A5501 x 2) / inserts or toe filler only (None)} with {Inserts Delivered: custom-molded multi-density inserts (A5513) / direct-carved custom multi-density inserts (A5514) / prefabricated direct-formed multi-density inserts (A5512) / None}{Insert Quantity: Auto / 6 units (3 pairs) / 4 units (2 pairs) / 3 units / 2 units (1 pair) / 1 unit / 0 units (None)}{Partial Foot Toe Filler: None / Left partial-foot shoe insert with custom toe filler (L5000 x 1) / Right partial-foot shoe insert with custom toe filler (L5000 x 1) / Bilateral partial-foot shoe inserts with custom toe fillers (L5000 x 2)}{sub: toe filler | Amputation Level Accommodated | Hallux / 2nd toe / 3rd toe / 4th toe / 5th toe / Transmetatarsal / Lisfranc}, fit to {Shoe Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Drew / Xcelero / Apis / Mt. Emey} [Model or Style] (Size {Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15}, Width {Width: Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E}).\n\n*Medical Necessity \u0026 Fitting Verification:\nTherapeutic footwear and prescribed components are medically necessary due to {*Qualifying Rationale: diabetes mellitus with peripheral neuropathy / structural foot deformity / history of pre-ulcerative callus formation / history of previous foot ulceration / poor peripheral circulation / history of partial foot amputation}. Devices redistribute plantar pressures off bony prominences, reduce shear and friction, and prevent skin breakdown.\n\nFitting \u0026 Verification:\n- Footwear Fit: Verified adequate distal toe box clearance (approx. 3/8\" to 1/2\"), snug heel seat without slippage, and non-binding width across metatarsal heads.\n- Inserts \u0026 Accommodation: Multi-density inserts were trimmed, heat-molded, and seated flush within footwear providing total contact longitudinal arch support and accommodation of foot anatomy.\n{+ In-Office Pressure Reliefs: - In-Office Modifications: Localized plantar pressure reliefs and accommodation adjustments performed at [Relief Location].}\n{+ Functional Gait Check: - Gait Verification: Weight-bearing gait and balance evaluated in clinic demonstrating uniform pressure distribution without focal impingement.}\n\n*Patient Education \u0026 Sign-Off:\nHe/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written diabetic foot care instructions covering progressive break-in schedule (1-2 hours on day one), daily visual foot inspection using a mirror, wearing clean seamless diabetic socks, never walking barefoot, and reporting any redness lasting longer than 15-20 minutes.\n{+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n\nDevices delivered complete, properly adjusted, and accepted in satisfactory condition. Follow-up as needed.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Optimize biomechanical alignment and total-contact fit, redistribute plantar pressures off bony prominences, protect soft tissue and any partial-foot residual limb integrity, and support safe ambulation.\nExpected Functional Outcomes: Footwear and prescribed components achieved intimate fit without focal pressure areas; patient demonstrated improved comfort, postural stability, and functional tolerance during Activities of Daily Living."},
-  {"id":"afo-articulated-del","lcodes":["L1970","L2820","L2210","L2210"],"title":"AFO Articulated delivery","category":"Foot \u0026 Ankle","price":1198.05,"fabricationType":"custom","text":"Patient was seen at the North/South location for delivery of a custom-molded Left/Right articulated Ankle-Foot Orthosis (AFO) custom fabricated from a patient anatomical model for {Indication: Drop Foot secondary to Peroneal Nerve Palsy / Post-Stroke Hemiplegia / Lumbar Radiculopathy (L4/L5) / Multiple Sclerosis / Cerebral Palsy/ Lower Extremity Muscle Weakness}.\n\nBiomechanical Specifications \u0026 In-Office Modifications:\nThe custom AFO features a lightweight molded polypropylene/carbon shell, soft inner interface, and bilateral articulated {Joint Type: Tamarack Flexure Dorsiflexion Assist / Free Motion Hinges with Plantarflexion Stop / Adjustable Spring-Loaded Assist} ankle joints. Proximal calf band, anterior tibial strap, and footplate were inspected. Minor distal trimline adjustments performed to optimize shoe fit and toe clearance. Gait analysis demonstrated immediate correction of foot drop, smooth heel-to-toe progression, and restored swing phase clearance without joint buckle or hyperextension.\n\nMedical Necessity:\nThe custom articulated AFO is reasonable and medically necessary to assist ankle dorsiflexion during swing phase, prevent foot drop, resist hazardous plantarflexion, maintain coronal subtalar stability, improve gait symmetry, and prevent fall-related trauma during community ambulation.\n\nPatient Education \u0026 Compliance:\nHe/she was educated on proper donning with shoe horn, progressive break-in protocol (1 hour increments daily), footwear matching, and daily skin checks over bony landmarks. Follow-up scheduled in 2 weeks.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
-  {"id":"afo-az-eval","lcodes":[],"title":"AFO/AZ evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Pt. was seen at the North/South office for custom Left/Right Arizona AFO evaluation. He/she has a history of severe ankle/hindfoot arthritis and instability. Complains of severe pain and inability to ambulate functional distances. Examination reveals subtalar joint pain, arch collapse along medial longitudinal arch, and hindfoot valgus position. Conservative non-custom bracing has failed. A custom Arizona AFO is medically necessary to eliminate subtalar joint motion and stabilize foot/ankle. A cast was taken today in subtalar neutral position with bony landmarks identified. Cast sent for custom fabrication. Patient will be scheduled for delivery upon receipt.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"ulnar-gutter","lcodes":["L3807"],"title":"Ulnar gutter splint","category":"Upper Extremity","price":282.7,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a left/right rigid Ulnar Gutter Wrist/Hand Orthosis from {Brand / Manufacturer: Medspec / Hely \u0026 Weber / } for {Indication: 4th or 5th Metacarpal Fracture (Boxer\u0027s Fracture) / 4th or 5th Proximal/Middle Phalanx Fracture / Ulnar Hand Soft Tissue Trauma}.\n\nClinical Rationale:\nPatient presents with an acute fracture or severe ligamentous injury to the ulnar column of the hand (digits 4 and 5) requiring rigid immobilization in the intrinsic-plus position of function to maintain anatomical reduction and prevent rotational deformity.\n\nFitting \u0026 Position of Function:\nHe/she was fit with a size {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} left/right rigid ulnar gutter splint. Thermoplastic/aluminum gutter shell was contoured along the ulnar border of the forearm, wrist, and 4th/5th rays. The orthosis was adjusted to immobilize the wrist in 15–20 degrees extension, MCP joints 4 and 5 in 70–90 degrees flexion, and PIP/DIP joints in extension (intrinsic-plus / safe position). Radial digits (thumb, index, middle) verified completely free for functional grasp.\n\nMedical Necessity:\nThe ulnar gutter orthosis is reasonable and medically necessary to immobilize the 4th and 5th metacarpals and phalanges in functional position, prevent angular/rotational displacement of fracture fragments, relieve acute pain, and promote osseous union.\n\nCare Instructions:\nHe/she was instructed on strap management, keeping the extremity elevated to control swelling, monitoring digital circulation and sensation, and routine skin inspection. Follow-up with treating physician.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Immobilize or stabilize the affected upper extremity joint(s) in functional anatomical alignment, protect healing bone and soft-tissue structures, reduce mechanical strain/edema, and alleviate pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit with preserved distal circulation and sensation; patient demonstrated improved joint support, pain reduction, and safe functional use during Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
-  {"id":"afo-arizona-del","lcodes":["L1940","L2820","L2330"],"title":"AFO Arizona Delivery","category":"Foot \u0026 Ankle","price":1198.68,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a custom-molded Left/Right Arizona-type Ankle-Foot Orthosis (AFO) custom fabricated from a positive anatomical model of the patient\u0027s lower extremity for {Indication: Posterior Tibial Tendon Dysfunction / Severe Subtalar and Talonavicular Osteoarthritis / Chronic Hindfoot Valgus Deformity / Charcot Neuroarthropathy}.\n\nClinical Justification \u0026 Prior Conservative Measures:\nPatient exhibits severe medial longitudinal arch collapse, fixed/flexible calcaneal valgus, subtalar hypermobility, and severe midfoot/rearfoot pain that severely limits functional ambulation. Prior conservative therapies (including OTC insoles, prefabricated ankle braces, physical therapy, and NSAIDs) have failed to control joint collapse and pain.\n\nTechnical Inspection \u0026 Fitting:\nThe custom AFO was fabricated with a molded thermoplastic shell, total-contact medical grade leather lining, and high medial and lateral longitudinal arch reinforcements. The device was donned and laced securely. Trimlines around the malleoli and navicular were inspected to ensure total surface bearing contact without focal shear. Bony prominences were fully relieved. Subtalar joint was held securely in neutral anatomical alignment. Patient trialed the device in extra-depth footwear across 200 feet of in-office ambulation with marked reduction in pain and elimination of pathological pronation collapse.\n\nMedical Necessity:\nThe custom molded AFO is reasonable and medically necessary to immobilize and stabilize the subtalar, talocalcaneal, and midtarsal joints in the sagittal, coronal, and transverse planes, offload the degenerated posterior tibial tendon, realign the skeletal structure of the foot/ankle, prevent progressive deformity collapse, and restore ambulatory function.\n\nPatient Instructions:\nHe/she was provided with verbal and written use/care instructions, taught proper donning/lacing technique, and placed on a strict break-in schedule (increasing wear by 1 hour daily). Instructed to inspect skin daily for redness. Scheduled follow-up in 2-3 weeks.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"carbon-plate","lcodes":["L3030"],"title":"Carbon Plate","category":"Foot \u0026 Ankle","price":80,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right rigid carbon foot plate insert. Fit underneath shoe insole. The carbon plate is reasonable and necessary to restrict hazardous forefoot/MTP joint motion, offload painful metatarsal heads, and relieve pain during propulsion phase of gait.","excludeAutoPrice":true,"isTemplate":true},
   {"id":"knee-unloader","lcodes":["L1845"],"title":"Knee Unloader delivery","category":"Knee","price":970.06,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right single/double upright Osteoarthritis Unloader Knee Orthosis from {Brand: Breg / DonJoy / Ossur / Townsend} for {Indication: Severe Unicompartmental Medial Knee Osteoarthritis / Severe Unicompartmental Lateral Knee Osteoarthritis / Post-Meniscectomy Chondral Defect}.\n\nClinical Documentation:\nPatient presents with chronic, debilitating unicompartmental joint pain, varus/valgus deformity, and joint space narrowing confirmed on weight-bearing radiographs. Prior conservative treatments (including physical therapy, NSAIDs, intra-articular injections, and unloader sleeves) have failed to provide adequate functional pain relief.\n\nBiomechanical Fitting \u0026 Correction Mechanism:\nHe/she was fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL}  {Brand: Breg / DonJoy / Ossur / Townsend} {Model: Fusion OA/Rebel Reliever/Oadjuster/Z12/Z13/Unireliever} rigid unloader knee brace. Aircraft aluminum uprights were contoured to patient\u0027s thigh and calf anatomy. Dynamic corrective leverage strapping and condylar pads were adjusted to apply a 3-point pressure moment, offloading the affected Medial/Lateral compartment and opening joint space during weight-bearing. Condyle pads and non-slip liners aligned to ensure hinge tracking matches anatomical knee center. In-office ambulation trialed across 200 feet; patient reported reduction in focal joint compartment pain and improved gait stability.\n\nMedical Necessity:\nThe unloader knee orthosis is reasonable and medically necessary to reduce compressive mechanical loads across the damaged Medial/Lateral knee compartment, stabilize the joint in the coronal plane, decrease arthritic pain, and improve functional ambulatory capacity during daily living activities.\n\nWear Protocol \u0026 Education:\nHe/she was educated on proper strap sequencing, gradual wearing progression (start with 1-2 hours daily, building to full daily weight-bearing tolerance), and skin inspection under condyle pads and cuffs. Verbal/written instructions provided; follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize the knee joint across target planes of motion, control ligamentous instability or unicompartmental load, protect healing tissues, and reduce mechanical knee pain.\nFunctional Outcomes: Orthosis achieved secure anatomical fit and suspension without neurovascular or skin impingement; patient demonstrated improved knee stability, reduced pain, and safe functional ambulation for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"lso-measurement","lcodes":[],"title":"LSO Measure- Penrose","category":"Spine / LSO","price":0,"fabricationType":"prefab","text":"Pt. seen at North/South office for LSO measurement and trial fitting. Waist/hip circumferences measured [abdominal measurement] ; fit today with trial LSO size {Size: 0/.5/1/1.5/2/2.5/3/3.5/4/4.5/5/5.5/6}. He/She. was educated on donning, doffing, use, and care of orthosis.  Fit was appropriate today.  LSO will be delivered at hospital.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Immobilize and support the spinal segment, restrict hazardous trunk motion, offload intervertebral and paraspinal structures, and protect post-operative or injured tissues.\nExpected Functional Outcomes: Reduce spinal pain, maintain safe anatomical alignment during transfers and mobility, and facilitate safe participation in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
@@ -6614,18 +6618,14 @@ const PERMANENT_TEMPLATES = [
   {"id":"gel-heel-cups","lcodes":["L2999"],"title":"Gel heel cups","category":"Foot \u0026 Ankle","price":27,"fabricationType":"prefab","text":"Pt. was seen at the North/South office for delivery of gel heel cups.  Pt. was fit with size {Size: Small/Med/Large/XL} gel heel cups.  Devices will help to reduce heel pressure and prevent pain associated with {Diagnosis: plantar fasciitis/heel spur/arthritis}.  He/She was educated on use/care of gel heel cups.  Devices fit appropriately in shoes today.  F/up PRN.","excludeAutoPrice":true,"isTemplate":true},
   {"id":"hammertoe-strap-budin","lcodes":[],"title":"Hammertoe strap Budin","category":"Foot \u0026 Ankle","price":26,"fabricationType":"prefab","text":"Patient was seen at the North/South office for delivery of Budin/hammertoe splint.  He/She has hammertoe deformity of the {Affected Digits: 2nd/3rd/4th/5th/2nd and 3rd/2nd, 3rd, and 4th/3rd and 4th} digits.  Pt. was fit with {Single, double, triple: single/double/triple} hammertoe splint.  Device will help to reduce hammertoe deformity, prevent progression of this deformity, and reduce associated pain.  \n\nPt. was educated on donning, doffing, use, and care of hammertoe splint.  He/She was also given written instructions.  F/up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":true},
   {"id":"knee-immobilizer","lcodes":["L1830"],"title":"Knee Immobilizer","category":"Knee","price":64.38,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right tri-panel rigid knee immobilizer from {Brand / Manufacturer: Breg / DonJoy / Ossur / DJO / Medline} for acute knee injury / post-surgical stabilization. He/she was fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} knee immobilizer ({Length: 12 inch / 16 inch / 20 inch / 22 inch / 24 inch}). Posterior and medial/lateral contoured aluminum stays adjusted to hold knee in full extension. Device is reasonable and necessary to immobilize the knee in the sagittal plane, protect healing ligamentous/tendinous repairs, and prevent weightbearing collapse during early recovery. Instructed on proper donning/doffing and skin checks.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"afo-carbon-del","lcodes":["L1951"],"title":"AFO/Carbon Delivery","category":"Foot \u0026 Ankle","price":1043.45,"fabricationType":"prefab","text":"Patient was seen at the North/South location for fitting and delivery of a Left/Right energy-storing carbon fiber Ankle-Foot Orthosis {HCPCS Code: L1932 (Custom Fitted Carbon Fiber) / L1951 (Spiral Prefab Custom Fitted) / L1945 (Custom Molded Rigid Anterior Tibial Section)}).\n\nSubjective \u0026 Clinical Rationale:\nPatient presents with Left/Right lower extremity weakness secondary to {Indication: Drop Foot secondary to Peroneal Nerve Palsy / Post-Stroke Hemiplegia / Lumbar Radiculopathy (L4,L5) / Multiple Sclerosis / Incomplete Spinal Cord Injury / Charcot-Marie-Tooth / Severe Dorsiflexion Weakness}. The carbon fiber AFO is medically necessary and reasonable to provide dynamic energy return, assist swing-phase toe clearance, prevent foot drop tripping falls, control sagittal plane progression, and stabilize the ankle complex during community ambulation.\n\nBiomechanical Specifications \u0026 In-Office Modifications:\nDevice Characteristics: Lightweight prepreg carbon fiber composite strut with {Strut Design: dynamic posterior strut / anterior lateral strut / rigid anterior tibial cuff / full-length dynamic footplate / sulcus-length flexible footplate}.\nCustom Modifications \u0026 Fit:\nProximal calf/tibial cuff interface aligned to anatomical contours with soft padding lining (L2820).\n\nFootplate positioned within patient’s standard footwear; minor footplate adjustments and insole seating completed to ensure intimate contact without edge digging or forefoot impingement.\n\nProximal hook-and-loop closure tensioned securely to maintain uncompromised tibial positioning without proximal fibular head or peroneal nerve pressure.\n{+ Added Soft Interface: Soft interface lining added to rigid carbon section for bony prominence relief.}\n\nFunctional Assessment \u0026 Patient Education:\nGait Evaluation: Dynamic gait analysis demonstrated immediate restoration of swing-phase dorsiflexion clearance, smooth heel strike to toe-off energy transfer, elimination of steppage gait / hip hiking, and improved step symmetry across uneven clinic surfaces.\n\nDonning / Doffing: Patient was educated on proper shoe insertion, donning techniques, and strap tensioning. he/she independently and accurately applied the device.\n\nCare \u0026 Safety Protocols: Patient was instructed on a progressive break-in schedule (increasing 1–2 hours daily), wearing over a clean moisture-wicking sock, footwear heel-height restrictions, and daily visual skin inspection over the anterior tibia, malleoli, and plantar surface. {+ Caregiver Present: Caregiver was present and instructed on proper application and skin safety.}\n\nAll questions were answered, and the patient verbalized complete understanding. Device delivered in proper working order. Follow-up scheduled in {Follow-up: 2 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
-  {"id":"afo-carbon-eval","lcodes":[],"title":"AFO/Carbon Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"prefab","text":"Patient presents at North/South office for evaluation of progressive gait instability, lower extremity weakness, and frequent tripping/falls impacting daily activities. He/She has been diagnosed with foot drop Left/Right due to {Diagnosis: Spinal stenosis/Muscular Dystrophy/Peripheral Neuropathy/Post-Stroke Hemiplegia/Multiple Sclerosis/Charcot-Marie-Tooth/CP}. Patient experiences persistent foot drop during the swing phase of gait and muscle fatigue after walking short distances. Current off-the-shelf bracing or lack of bracing provides inadequate energy return and insufficient stability to control dynamic gait deviations. Ambulation is limited to {Ambulation Distance: \u003c100 feet/100-300 feet/300+ feet/community distances} {Assistance: unassisted/with a cane/with a walker} before requiring rest due to fatigue.\n\nPt. was examined and Left/Right lower extremity assessment revealed dorsiflexion MMT strength of {MMT Dorsiflexion: 0/1/2/2+/3/3+/4/5}. Plantarflexion MMT strength was {MMT Plantarflexion: 0/1/2/2+/3/3+/4/5/WNL}. Knee extensor strength was {MMT Knee Extensors: 3/3+/4/4+/5}. Passive range of motion to neutral (0° dorsiflexion) is {ROM Neutral: achievable with knee extended/achievable with knee flexed/limited}. Severe fixed equinus deformity is {Fixed Deformity: absent/present} and dynamic fluctuating edema is {Edema: absent/present}. Skin integrity is {Skin Integrity: intact/intact with mild erythema/compromised}.\n\nGait evaluation reveals {Gait Pattern: steppage gait/slap foot at initial contact/knee hyperextension during stance phase/lack of heel-strike} affecting the Left/Right lower extremity during swing and stance phases.\n\nDue to lower extremity weakness and foot drop with high fall risk, patient requires a dynamic carbon fiber AFO (L1951). Standard polypropylene AFOs are inadequate due to the patient\u0027s need for dynamic energy storage and return during stance-to-swing transition to reduce fatigue and stabilize gait. Patient meets all Medicare LCD coverage criteria, including ambulatory status, absence of severe fixed deformity or severe edema, and adequate knee/hip strength to manage dynamic propulsion.\n\nPlan: Fit and adjust HCPCS L1951 (carbon fiber dynamic response AFO) to affected Left/Right lower extremity(ies). Custom modifications to include footplate trimming, heel height alignment, and shoe interface fitting. Patient instructed on donning/doffing, skin monitoring, and footwear requirements. Follow-up scheduled in {Follow-up: 2 weeks/4 weeks}.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"cervical-collar","lcodes":["L0174"],"title":"Cervical/Trend/Vista","category":"Spine / LSO","price":369.22,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, fitting, and delivery of a prefabricated rigid cervical orthosis.\n\nSubjective \u0026 Medical Rationale:\nPatient presents with severe cervical pain and cervical spine instability secondary to {Diagnosis: Cervical Spondylosis / Cervical Radiculopathy / Post-Traumatic Cervical Sprain/Strain / Cervical Disc Displacement / Post-Operative Cervical Fusion / Cervical Fracture / Degenerative Disc Disease of Cervical Spine}. The orthosis is medically necessary to provide rigid multi-planar immobilization (flexion, extension, rotation, and lateral bending), unload cervical vertebrae, facilitate tissue healing, and control movement-induced pain during daily functional activities.\n\nObjective Assessment \u0026 Fitting:\nDevice Fit: Fit with {Brand: Aspen Vista / Trend Medical Rigid Cervical Collar}.\n\nCustom Sizing \u0026 Adjustments:\nHeight adjustment dial/mechanism set to proper anatomical height to maintain the cervical spine in neutral alignment without hyper-extending the chin.  Occipital and mandibular supports contoured and centered to prevent pressure points.  Anterior and posterior sections secured with bilateral hook-and-loop closures to eliminate sagittal/rotational displacement while ensuring uncompromised airway, unobstructed tracheostomy access (if needed), and full swallowing capability.\n\nFunctional Assessment \u0026 Patient Education:\nImmobilization \u0026 Fit Verification: Verified cervical motion restriction in sitting and standing positions without excessive impingement on clavicles or mandible.\n\nDonning / Doffing: Patient was instructed on proper neutral alignment, strap sequencing, and donning/doffing procedures. he/she successfully demonstrated independent donning/doffing.\n\nCare \u0026 Safety Protocols: Patient was educated  on prescribed wear schedule, pad hygiene/replacement instructions, and skin inspection over bony contact areas (mandible, occiput, sternum, clavicles). {+ Caregiver Present: Caregiver was present and instructed on proper application, neutral positioning during collar changes, and skin checks.}\n\nAll questions were answered, and the patient verbalized complete understanding. The orthosis was delivered in proper working condition. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"diabetic-shoe-eval","lcodes":[],"title":"Diabetic Shoe Evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"prefab","excludeAutoPrice":true,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796600000000,"text":"Patient presents to the North/South office for a Comprehensive Diabetic Foot Exam and anatomical measurement for therapeutic diabetic footwear and total contact inserts. He/she is under active diabetic management by his/her certifying physician. Patient arrived to the office today {Ambulatory Status: ambulating unaided / ambulating with cane / ambulating with walker / in wheelchair}.\n\n*Qualifying Medical History:\nPatient has a documented diagnosis of {Diabetes Diagnosis: Type II Diabetes Mellitus / Type I Diabetes Mellitus} and meets Medicare therapeutic shoe qualifying criteria presenting with: {*Qualifying Condition: Peripheral neuropathy with evidence of callus formation / Foot deformity / History of pre-ulcerative callus / History of previous foot ulceration / Poor peripheral circulation / History of partial or complete amputation of the foot}. Diabetic foot risk classification: {Risk Category: Category 2 - Neuropathy with deformity or poor circulation / Category 1 - Peripheral neuropathy / Category 3 - History of ulceration or amputation / Category 0 - No neuropathy, poor circulation, or deformity}. Therapeutic extra-depth footwear and accommodative multi-density inserts are medically necessary to accommodate deformities, relieve shear and plantar pressures over bony prominences, and prevent ulceration.\n\n*Skin Integrity, Calluses \u0026 Ulcers:\nSkin condition is {Skin Condition: intact with localized callus formation / intact with moderate calluses / intact with pre-ulcerative callus formation / dry with heavy calluses / intact without active calluses or lesions / not intact due to superficial ulceration}{grid: Callus Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}; {Infection / Wound Status: no signs of acute infection present / signs of infection noted requiring physician evaluation / acute wound(s) requiring medical intervention}{subgrid: Infection / Wound Status | Infection / Urgent Wound Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}{sub: Infection / Wound Status | Physician Referral / Action | Referred to primary care or certifying physician / Referred to podiatry / Referred to wound care clinic / Urgent referral faxed to doctor / Footwear order held pending medical clearance}.\n{+ Prior Healed Ulcer: History of healed prior ulceration noted at [Prior Ulcer Location]; overlying skin is intact.}\n{+ Active Ulcer Accommodated: Superficial ulceration noted at [Active Ulcer Location]; currently receiving physician wound care and accommodated within footwear and insert design.}{subgrid: Active Ulcer | Active Ulcer Locations | 1st metatarsal head / 2nd-4th metatarsal heads / 5th metatarsal head / Great toe / Lesser toes / Plantar heel / Medial arch and navicular / Lateral midfoot}\n\n*Structural Foot Deformities:\nBilateral foot examination reveals {grid: Structural Deformities | Hallux valgus (bunion) / Hammer or claw toes / Prominent or plantarflexed metatarsal heads / Severe pes planus / Pes cavus / Charcot arthropathy / Partial foot or toe amputation}{sub: amputation | Partial Foot Amputation Level | Hallux / 2nd toe / 3rd toe / 4th toe / 5th toe / Transmetatarsal / Lisfranc}. Prescribed extra-depth footwear and accommodative inserts are required to relieve bony pressure and prevent skin breakdown.\n\n*Vascular \u0026 Neurological Exam:\nMonofilament testing demonstrated {Protective Sensation: loss of protective sensation / loss of protective sensation at toes, intact ankle up / diminished protective sensation / intact protective sensation} affecting the {*Affected Sensory Areas: toes and metatarsal heads / toes / metatarsal heads / heels}. Vascular examination reveals dorsalis pedis pulses {Dorsalis Pedis Pulse: normal bilaterally / diminished bilaterally / diminished right / diminished left / absent}, edema {Edema: none bilaterally / mild / moderate}, and skin discoloration {Skin Discoloration: none noted / mild discoloration / purple in color / pink in color / red in color}.\n\n*Foot Sizing, Impressions \u0026 Order Plan:\nBrannock Assessment (Weight-Bearing): Size {Brannock Shoe Size: 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width {Brannock Width: Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E}.\nFootwear Selected for Order: {Brand: Anodyne / Dr. Comfort / Orthofeet / Apex / Drew / Mt. Emey / Apis / Xcelero} [Model or Style] — Size {Ordered Shoe Size: Same as Brannock / 5 / 5.5 / 6 / 6.5 / 7 / 7.5 / 8 / 8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 12.5 / 13 / 14 / 15} / Width {Ordered Shoe Width: Same as Brannock / Medium / Wide / Extra Wide / XX-Wide / B / D / 2E / 4E / 6E / 9E} (extra-depth construction to accommodate inserts without dorsal friction).\nFoot Impression Method: {Impression Method: Foam impression boxes in subtalar neutral / Direct 3D volumetric scanner impressions / Plaster casting in subtalar neutral / None required}.\nOrder Placed: {Shoes Ordered: Pair of extra-depth therapeutic diabetic shoes / Single extra-depth therapeutic diabetic shoe / Pair of custom-molded therapeutic diabetic shoes / Inserts or toe filler only}; {Inserts Ordered: 3 pairs of custom-molded multi-density inserts / 3 pairs of prefabricated heat-molded multi-density inserts / None}{Partial Foot / Toe Filler: None / Left partial foot prosthesis with custom toe filler / Right partial foot prosthesis with custom toe filler / Bilateral partial foot prostheses with custom toe fillers}.\n\n*Coordination, Education \u0026 Follow-Up:\nCertifying Physician Coordination: Prior to delivery, supplier will ensure required certifying physician notes and a signed Statement of Certifying Physician are on file.\nEducation Provided: Patient was counseled on progressive break-in schedule (1-2 hours daily), daily visual foot inspection with a mirror, clean seamless diabetic socks, and reporting any redness lasting more than 20 minutes.\n{+ Caregiver Present: Caregiver was present and instructed on daily foot inspection and footwear safety.}\nFollow-up scheduled {Follow-Up: in 3-4 weeks for fitting and delivery / upon order arrival for fitting and delivery / after Statement of Certifying Physician is received}.\n\nTreatment Goals \u0026 Expected Outcomes:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot and ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living."},
   {"id":"elbow-gel","lcodes":["L3762"],"title":"Elbow Gel Rod","category":"Upper Extremity","price":121.55,"fabricationType":"prefab","text":"Patient was seen at our North / South office for evaluation, custom fitting, and delivery of a left/right static rigid elbow orthosis (L3762, Gel Rod - Elbow Immobilizer).\n\nMedical Necessity \u0026 Clinical Indications:\nThe orthosis is reasonable and medically necessary for the left/right upper extremity to provide rigid immobilization, joint alignment, and symptom relief.  Pt. has {Diagnosis: Cubital Tunnel Syndrome/ Carpal Tunnel Syndrome/ Tennis Elbow/ Elbow Fracture}. Conservative measures were evaluated and rigid positioning is indicated to prevent harmful flexion, decompress the nerves, and facilitate tissue healing.\n\nFitting, Customization \u0026 Delivery:\nDevice: Hely and Weber Gel rod elbow orthosis with rigid stays and gel conditioning pad.\nSize: {Size:  Small-Medium / Large - XL}\n\nThe device was contoured, applied, and adjusted to the patient\u0027s left/right upper extremity.\n\nStraps and rigid structural stays were modified to ensure proper joint alignment and total contact without neurovascular impingement.\n\nSkin was inspected following trial fitting; no excessive redness or pressure points were noted over bony prominences.\n\nPatient Education \u0026 Follow-Up:\nPatient demonstrated independent ability to safely don, doff, and adjust the brace.\nEducation provided regarding wearing schedule ({Schedule: Nighttime use only / Continuous except hygiene / As needed for pain \u0026 activity}), skin inspection, hygiene, and care instructions.\n\n{+ Caregiver: Caregiver / parent was present and trained on proper application and skin check protocol.}\n\nPatient expressed understanding of all instructions, and all questions were addressed. Follow-up scheduled as needed.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"general-orthosis-adjustment","lcodes":[],"title":"General orthosis adjustment","category":"General","price":0,"fabricationType":"prefab","text":"Patient presented to the North/South clinic for evaluation, clinical assessment, and adjustment/repair of his/her existing Left/Right {Device Type: Walking Boot/Abduction Sling/Ankle-Foot Orthosis / AFO / Night splint / Knee Orthosis (KO) / Lumbar-Sacral Orthosis (LSO) / Cervical Collar / Form Foot Orthotics / Custom Foot Orthotics/ Arch Rivals / Wrist-Hand Orthosis (WHO) / Knee-Ankle-Foot Orthosis (KAFO)}.\n\nSubjective Complaints \u0026 Clinical History:\nPatient reports {Issue: Pt. needs help re-adjusting strapping and fit / localized pressure and rubbing / straps losing adherence and failing to maintain compression / device migration during activity / skin redness over bony prominence / edge impingement during sitting/ambulation / anatomical volume changes affecting fit}. Adjustments are medically necessary to eliminate skin irritation, restore proper anatomical alignment, ensure structural integrity, and maintain prescribed joint stabilization/offloading during daily functional activities.\n\nObjective Assessment \u0026 Adjustments Performed:\nInspection of Existing Device: Evaluation of device reveals {Device Status: Fit is non optimal/worn/delaminated hook-and-loop straps / localized point pressure over bony prominence / edge digging / minor structural fatigue / padding compression}.\n\nModifications Performed Today:\n{Modification: Re-fit device and re-adjusted all strapping / Heat flared and remolded thermoplastic trimlines to relieve focal pressure / Replaced worn Velcro straps and re-anchored tension closures / Added relief padding over bony prominence / Realigned and contoured metal uprights / Ground down and smoothed plastic edge impingements / Added posting/wedging to optimize biomechanical alignment / Replaced worn closure hardware and re-tensioned pulleys}.\n\nLabor \u0026 Service Time: Repair and clinical adjustment completed requiring {Labor Units: 1 unit (15 min) / 2 units (30 min) / 3 units (45 min) / 4 units (60 min)} of custom bench modification and refitting labor (HCPCS L4205).\n{+ Replacement Straps/Materials: Replacement materials and closures installed to restore original function.}\n\nOutcome \u0026 Patient Verification:\nTrial \u0026 Fit Check: Device was re-donned; verified intimate total contact, restored structural security, and complete relief of prior pressure areas with zero active impingement during functional trials.\n\nSkin \u0026 Safety Assessment: Visual skin inspection after weight-bearing/motion trial confirmed no persistent erythema or tissue compromise.\n\nPatient Education: Patient was re-instructed on proper strap tensioning, donning alignment, and continued daily skin checks. {+ Caregiver Present: Caregiver was present and reviewed on adjusted fit and application.}\n\nPatient verbalized significant improvement in comfort and stability. Device returned in safe working order. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1794352005780},
   {"id":"met-pad-bar","lcodes":["L2999"],"title":"Met pad/bar","category":"Foot \u0026 Ankle","price":25,"fabricationType":"custom","text":"Pt. seen at North/South office for delivery of left/right {Metpad/bar: met bar(s)/met pad(s)} modification. Device custom positioned on foot {existing orthotic: existing factory/arch rivals/forms/custom} orthotic insert proximal to 2nd-4th metatarsal heads. Metatarsal modification is reasonable and necessary to offload painful metatarsal heads and redistribute forefoot plantar pressure during ambulation.  \n\nHe/She was educated on use and care of {Metpad/bar: met bar(s)/met pad(s)}.  Followup PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Optimize biomechanical foot and lower extremity alignment, redistribute plantar pressures, offload painful or at-risk anatomical structures, and reduce mechanical strain during weight-bearing.\nFunctional Outcomes: Device achieved proper fit and footwear integration with no focal pressure areas; patient demonstrated improved comfort, postural/gait stability, and functional tolerance for standing and ambulation during Activities of Daily Living (ADLs).","excludeAutoPrice":true,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"compression-glove","lcodes":["L2999"],"title":"Compression glove","category":"Upper Extremity","price":15,"fabricationType":"prefab","text":"Pt. seen at North/South office for fitting and delivery of Left/Right compression glove. Fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} compression glove. Device is reasonable and necessary to provide therapeutic edema control, manage swelling, and reduce pain in hand/digits.","excludeAutoPrice":true,"isTemplate":true},
-  {"id":"afo-solid-delivery","lcodes":["L1960","L2820"],"title":"AFO Solid Delivery","category":"Foot \u0026 Ankle","price":770,"fabricationType":"custom","text":"Pt. was seen at the North/South location for solid custom Left/Right AFO delivery. Device was custom molded from patient model with soft interface lining. Fit with the new Custom Solid AFO. The brace is reasonable and necessary to lock the ankle in neutral, prevent foot drop, clear toes during swing, eliminate ankle instability in coronal/sagittal planes, and prevent falls. Minor trimline adjustments performed. Progressive wearing schedule and skin checks instructed.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"afo-dafo-delivery","lcodes":["L1970","L2210","L2210","L2820","L2280"],"title":"AFO DAFO delivery","category":"Foot \u0026 Ankle","price":1718.38,"fabricationType":"custom","text":"Patient with history of [Diagnosis] was seen at the North/South location for custom articulated DAFO delivery for Left/Right leg. Custom molded to patient model with DF assist joints and molded heel cup. Supports ankle in frontal plane, prevents inversion/eversion collapse, assists swing phase clearance, and controls pes planovalgus alignment. Fit verified, donning instructed.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"tayco-brace-delivery","lcodes":["L1971"],"title":"Tayco brace delivery","category":"Foot \u0026 Ankle","price":582.34,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right Tayco over-the-shoe ankle orthosis. Fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} Tayco brace. External uprights and straps adjusted over patient footwear. The ankle orthosis is reasonable and necessary to provide coronal plane joint stability, prevent painful ankle sprain recurrence, and allow functional ambulation.","excludeAutoPrice":false,"isTemplate":true},
-  {"id":"smo-evaluation","lcodes":[],"title":"SMO evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Pt. seen at the North/South office for left/right evaluation for a custom supramalleolar orthosis(es) (L1907).\n\nCHIEF COMPLAINT \u0026 FUNCTIONAL DEFICIT:\nPatient presents with {Pathology: severe bilateral pes planovalgus / hypotonia / subtalar joint instability / pronation with dynamic arch collapse / dynamic calcaneal valgus / calcaneal varus and forefoot supination / toe walking / severe in-toeing}. He/she demonstrates difficulty with {Functional Deficits: delayed gross motor development / frequent tripping and loss of balance / toe-walking / gait fatigue / painful stance phase alignment}.\n\nPHYSICAL ASSESSMENT \u0026 BIOMECHANICS:\n* Subtalar \u0026 Midtarsal Alignment: {Subtalar Alignment: Severe calcaneal eversion reducible to neutral / Calcaneal valgus with forefoot abduction / Rigid pes valgus / Significant midfoot sag / calcaneal varus with forefoot supination}.\n* Tone \u0026 Range of Motion: {Tone: Hypotonia / mild hypotonia / hypertonia / Mild hypertonia / Normal tone}. Ankle dorsiflexion is {DF ROM: Full passive DF / Restricted DF with gastrocnemius tightness / Neutral}.\n* Triplanar Flexibility: {Flexibility: Deformity is fully reducible with manual correction / Partially reducible / Fixed}.\n* Skin Integrity / Edema: Skin is intact without breakdown over medial malleolus and navicular. {Edema: No edema / Mild fluctuating edema}.\n\nGAIT OBSERVATION:\nObservational gait analysis demonstrates {Gait Deviations: excessive pronation and arch flattening at midstance / lack of stable base of support / dynamic valgus thrust / out-toeing with medial heel whip / delayed push-off / in-toeing with lateral whip/ toe walking / ambulating with excessive lateral weight bearing}.  {+ Gait Evaluated: Observational gait assessment performed barefoot and in supportive footwear.}\n\nMEDICAL NECESSITY \u0026 CUSTOM JUSTIFICATION:\nA custom-fabricated SMO (L1907) is medically necessary to provide circumferential, triplanar control of the subtalar and midtarsal joints while allowing full sagittal plane ankle motion. Prefabricated arch supports or off-the-shelf orthoses were considered but are insufficient due to {Custom Justification: need for intimate hydrostatic compression and midfoot realignment / disproportionate pediatric foot dimensions / severe calcaneal valgus requiring specific triplanar correction}. \n\nCASTING, CUSTOM MEASURING:\n{+ 3d Scanned: Detailed anatomical impression obtained via 3D optical scanning.}{+ Fiber cast: Pt. was cast in subtalar neutral position with fiberglass wrap.} {+ Cust. Measure.: Detailed anatomical measurements were taken for custom made devices.}\n\nThe goal of the device is to align the hindfoot/forefoot complex, stabilize the base of support during dynamic stance, improve balance, and facilitate proper gait kinematics.\n\nTREATMENT GOALS \u0026 EXPECTED OUTCOMES:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot/ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living (ADLs).\n{+ Parent Present: Parent/guardian was present during the evaluation and agreed with the treatment goals.}\n{+ Patient Educated: Caregiver/patient instructed on expected outcomes and custom fabrication process.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
+  {"id":"tayco-brace-delivery","lcodes":["L1971"],"title":"Tayco Brace Delivery","category":"Foot \u0026 Ankle","price":582.34,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right prefabricated custom-fitted Tayco external ankle brace ({Model: RecoverX / AthleticX / AcuteX / External Ankle Brace}) for {*Indication: Chronic Ankle Instability / Lateral Ankle Sprain (Grade II or III) / High Ankle Sprain (Syndesmotic) / Peroneal Tendinitis or Tear / Posterior Tibial Tendon Dysfunction (PTTD) / Ankle Osteoarthritis / Subtalar Joint Instability / Post-Fracture or Post-Surgical Protection}.\n\nFitting \u0026 Custom Adjustments:\nHe/she was fit with a size {Size: Small / Medium / Large / XL / 2XL / Custom Measurement} Tayco prefabricated ankle orthosis featuring {Mounting Style: over-the-shoe strap mounting / athletic cleat mounting / low-profile external footwear mounting}. External contoured uprights, heel-hinge axis, and circumferential calf and instep straps were aligned with the anatomical ankle joint line and tensioned for secure suspension without fibular head, peroneal nerve, or malleolar pressure. Hinge configuration was set to {Hinge Setting: free motion (unrestricted sagittal DF and PF) / fixed immobilization (locked neutral) / limited ROM (restricted DF and PF)}.\n\nMedical Necessity \u0026 Biomechanical Function:\nThe prefabricated articulated ankle-foot orthosis (L1971) is reasonable and medically necessary to provide rigid coronal-plane medial and lateral ankle stabilization, prevent recurrent inversion/eversion sprains or painful joint translation, protect compromised ligamentous and tendinous structures, and allow safe functional ambulation during Activities of Daily Living (ADLs). {+ Post-Surgical Protection: Orthosis is additionally necessary to offload healing ligamentous, tendinous, or osseous structures during post-operative recovery.} {+ Sport or Return-to-Activity Use: External support protects the ankle complex during transitional athletic activity and uneven-surface ambulation without limiting required sagittal progression.}\n\nFunctional Assessment \u0026 Patient Education:\nIn-office gait evaluation confirmed improved ankle stability, secure footwear integration, and absence of focal pressure or migration. He/she was instructed on proper strap sequencing, progressive break-in schedule, hinge inspection, footwear pairing, and daily skin checks (reporting any redness lasting longer than 20 minutes). {+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; strap tension, cuff height, and footwear compatibility were verified for safe mobility at school, play, and age-appropriate ADLs.} {+ Caregiver Present: Caregiver was present and instructed on proper donning, strap sequencing, and daily skin inspection.} {+ Include HCPCS Summary: Delivered HCPCS Coding: L1971.} Follow-up scheduled in {Follow-Up: 2 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200005000},
+  {"id":"smo-evaluation","lcodes":[],"title":"SMO evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Pt. seen at the North/South office for left/right evaluation for a custom supramalleolar orthosis(es).\n\nCHIEF COMPLAINT \u0026 FUNCTIONAL DEFICIT:\nPatient presents with {*Pathology: severe bilateral pes planovalgus / hypotonia / subtalar joint instability / pronation with dynamic arch collapse / dynamic calcaneal valgus / calcaneal varus and forefoot supination / toe walking / severe in-toeing}. He/she demonstrates difficulty with {*Functional Deficits: delayed gross motor development / frequent tripping and loss of balance / toe-walking / gait fatigue / painful stance phase alignment}.\n\nPHYSICAL ASSESSMENT \u0026 BIOMECHANICS:\n* Subtalar \u0026 Midtarsal Alignment: {Subtalar Alignment: Severe calcaneal eversion reducible to neutral / Calcaneal valgus with forefoot abduction / Rigid pes valgus / Significant midfoot sag / calcaneal varus with forefoot supination}.\n* Tone \u0026 Range of Motion: {Tone: Hypotonia / mild hypotonia / hypertonia / Mild hypertonia / Normal tone}. Ankle dorsiflexion is {DF ROM: Full passive DF / Restricted DF with gastrocnemius tightness / Neutral}.\n* Triplanar Flexibility: {Flexibility: Deformity is fully reducible with manual correction / Partially reducible / Fixed}.\n* Skin Integrity / Edema: Skin is intact without breakdown over medial malleolus and navicular. {Edema: No edema / Mild fluctuating edema}.\n\nGAIT OBSERVATION:\nObservational gait analysis demonstrates {*Gait Deviations: excessive pronation and arch flattening at midstance / lack of stable base of support / dynamic valgus thrust / out-toeing with medial heel whip / delayed push-off / in-toeing with lateral whip/ toe walking / ambulating with excessive lateral weight bearing}.  {+ Gait Evaluated: Observational gait assessment performed barefoot and in supportive footwear.}\n\nMEDICAL NECESSITY \u0026 CUSTOM JUSTIFICATION:\nA custom-fabricated SMO is medically necessary to provide circumferential, triplanar control of the subtalar and midtarsal joints while allowing full sagittal plane ankle motion. Prefabricated arch supports or off-the-shelf orthoses were considered but are insufficient due to {*Custom Justification: need for intimate hydrostatic compression and midfoot realignment / disproportionate pediatric foot dimensions / severe calcaneal valgus requiring specific triplanar correction / pediatric instability requiring total-contact inner boot containment}. {+ Molded Inner Boot: A custom-molded flexible inner boot within the rigid outer shell is medically necessary to provide intimate, total-contact hydrostatic compression and triplanar control of the calcaneus and midfoot, stabilize flexible ligamentous laxity or dynamic tone, distribute pressure evenly over prominent malleoli and navicular landmarks to reduce shear and skin breakdown risk, and improve orthotic tolerance and donning during daily activities.} \n\nCASTING, CUSTOM MEASURING:\n{+ 3d Scanned: Detailed anatomical impression obtained via 3D optical scanning.}{+ Fiber cast: Pt. was cast in subtalar neutral position with fiberglass wrap.} {+ Cust. Measure.: Detailed anatomical measurements were taken for custom made devices.}\n\nThe goal of the device is to align the hindfoot/forefoot complex, stabilize the base of support during dynamic stance, improve balance, and facilitate proper gait kinematics.\n\nTREATMENT GOALS \u0026 EXPECTED OUTCOMES:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot/ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living (ADLs).\n{+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; orthotic design accommodates anticipated growth, pediatric footwear integration, and developmental, school, and play mobility demands.}\n{+ Parent Present: Parent/guardian was present during the evaluation and agreed with the treatment goals.}\n{+ Patient Educated: Caregiver/patient instructed on expected outcomes and custom fabrication process.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200004000},
   {"id":"bk-supplies-delivery","lcodes":["L5679","L5679","L5685","L5685","L8420"],"title":"BK supplies delivery","category":"Foot \u0026 Ankle","price":1888.63,"fabricationType":"prefab","text":"Pt. seen at North/South office for delivery of Left/Right prosthetic replacement supplies consisting of {+ 2x locking liners: 2 x locking liners}{+ 2 x cushion liners: , cushion liners x 2}{+ Suspension sleeves x 2: 2 x suspension sleeves}{+ single ply socks: , 6 x single ply socks}{+ Multi ply socks: , 6 x multi ply socks}{+ Liner liners: , 6 x liner liners}. Items fit and delivered to replace worn consumables and maintain socket fit/suspension.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis/components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"smo-delivery","lcodes":["L1907","L1907","L2820","L2820","L2275","L2275"],"title":"SMO Delivery","category":"Foot \u0026 Ankle","price":2006.62,"fabricationType":"custom","text":"Pt. seen at the North/South office for the final delivery and fitting of left/right Custom Supramalleolar Orthosis(es) (L1907).\n\nFITTING \u0026 STRUCTURAL ASSESSMENT:\nThe custom SMO was fit to the patient\u0027s left/right lower extremity(ies). \n* Total Contact \u0026 Contour: Device demonstrates intimate total contact along the longitudinal arch, sustentaculum tali, and medial and lateral malleoli with no localized high-pressure areas.\n* Alignment: Calcaneus is stabilized in {Alignment: neutral / corrected subtalar alignment / reduced valgus / reduced varus}.\n* Strapping \u0026 Suspension: Straps and closures secure the foot firmly into the heel cup without impingement on the anterior ankle crease or dorsal foot structures.\n* Trimlines: Trimlines allow full active/passive sagittal dorsiflexion and plantarflexion while providing rigid medial and lateral supramalleolar stabilization. {+ Toe walking mod: Extended height design with posterior strap helps to control toe walking.}\n\nDYNAMIC TRIAL \u0026 GAIT:\nPatient ambulated in office with the SMO fit inside supportive footwear. Visual gait analysis demonstrated {Gait Outcome: immediate improvement in arch height and base of support / corrected calcaneal alignment / reduction of dynamic pronation / reduction of dynamic supination and lateral weight bearing / reduction of in-toeing/ smoother transition through stance phase}. No abnormal pressure points, migration, or heel pistoning observed.\n\nEDUCATION \u0026 INSTRUCTIONS:\n* Break-in Schedule: Provided verbal and written gradual break-in schedule (starting 1-2 hours per day and increasing gradually).\n* Skin Protocol: Patient/caregiver instructed to inspect skin after each removal; any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up.\n* Footwear \u0026 Care: Educated on appropriate footwear fitting and orthosis cleaning with mild soap and water.\n\nDISPOSITION:\nThe custom SMO (L1907) fits properly, achieves desired functional correction, and is delivered to the patient. Follow-up scheduled in {Follow-up: 2-3 weeks / 4-6 weeks / PRN as needed}.\n\nTREATMENT GOALS \u0026 FUNCTIONAL OUTCOMES:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).\n{+ Parent Present: Parent/caregiver attended the fitting and demonstrated independent donning/doffing proficiency.}\n{+ Patient Educated: Patient/caregiver verbalized full understanding of wear guidelines and safety precautions.}\n{+ Donning/Doffing Mastered: Patient/caregiver demonstrated proficient independent application and strap fastening.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"mackie-ankle-delivery","lcodes":["L1971"],"title":"Mackie ankle delivery","category":"Foot \u0026 Ankle","price":582.34,"fabricationType":"prefab","text":"Pt. seen at North/South office for delivery of Left/Right Mackie dynamic stretching ankle brace. Fit with size {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} Mackie brace. Provides low-load prolonged stretch to plantarflexors/Achilles to increase ankle dorsiflexion ROM and manage contracture.","excludeAutoPrice":false,"isTemplate":true},
@@ -6711,7 +6711,7 @@ const PERMANENT_TEMPLATES = [
         'E0118': 'Leg walker / knee scooter, wheeled'
     };
 
-    let yearlyTotal = parseInt(localStorage.getItem('yearlyTotal')) || 0;
+    let yearlyTotal = Math.round((parseFloat(localStorage.getItem('yearlyTotal')) || 0) * 100) / 100;
     let buttonPresses = {};
     let actionHistory = [];
     let currentAnalyticsFilter = 'week';
@@ -7483,6 +7483,76 @@ const PERMANENT_TEMPLATES = [
                 localStorage.setItem('migrated_walking_boot_addons_v2', '1');
                 localStorage.setItem('migrated_walking_boot_addons_v1', '1');
             }
+            if (localStorage.getItem('migrated_afo_unified_v5') !== '1') {
+                const retiredAfoIds = ['afo-az-eval', 'afo-solid-delivery', 'afo-arizona-del', 'afo-articulated-del', 'afo-dafo-delivery', 'afo-carbon-eval', 'afo-carbon-del', 'custom-1768422111071', 'custom-1769624127547'];
+                const retiredAfoEvalIds = ['afo-az-eval', 'afo-carbon-eval'];
+                const retiredAfoDeliveryIds = ['afo-solid-delivery', 'afo-arizona-del', 'afo-articulated-del', 'afo-dafo-delivery', 'afo-carbon-del', 'custom-1768422111071', 'custom-1769624127547'];
+                try {
+                    let favs = JSON.parse(localStorage.getItem('favoriteNoteIds') || '[]');
+                    if (Array.isArray(favs)) {
+                        let favChanged = false;
+                        if (retiredAfoEvalIds.some(id => favs.includes(id)) && !favs.includes('afo-evaluation')) {
+                            favs.push('afo-evaluation');
+                            favChanged = true;
+                        }
+                        if (retiredAfoDeliveryIds.some(id => favs.includes(id)) && !favs.includes('afo-delivery')) {
+                            favs.push('afo-delivery');
+                            favChanged = true;
+                        }
+                        const cleanedFavs = favs.filter(id => !retiredAfoIds.includes(id));
+                        if (favChanged || cleanedFavs.length !== favs.length) {
+                            localStorage.setItem('favoriteNoteIds', JSON.stringify(cleanedFavs));
+                        }
+                    }
+                } catch(e){}
+                try {
+                    let dIds = JSON.parse(localStorage.getItem('deletedTemplateIds') || '[]');
+                    if (Array.isArray(dIds)) {
+                        const filteredD = dIds.filter(id => id !== 'afo-evaluation' && id !== 'afo-delivery');
+                        if (filteredD.length !== dIds.length) {
+                            localStorage.setItem('deletedTemplateIds', JSON.stringify(filteredD));
+                        }
+                    }
+                } catch(e){}
+                let afoChanged = false;
+                retiredAfoIds.forEach(rid => {
+                    if (cn[rid]) {
+                        delete cn[rid];
+                        afoChanged = true;
+                    }
+                });
+                const permAfoEval = PERMANENT_TEMPLATES.find(p => p.id === 'afo-evaluation');
+                const permAfoDel = PERMANENT_TEMPLATES.find(p => p.id === 'afo-delivery');
+                const permSmoEval = PERMANENT_TEMPLATES.find(p => p.id === 'smo-evaluation');
+                if (permAfoEval) {
+                    cn['afo-evaluation'] = { ...permAfoEval, isTemplate: true };
+                    afoChanged = true;
+                }
+                if (permAfoDel) {
+                    cn['afo-delivery'] = { ...permAfoDel, isTemplate: true };
+                    afoChanged = true;
+                }
+                if (permSmoEval) {
+                    cn['smo-evaluation'] = { ...permSmoEval, isTemplate: true };
+                    afoChanged = true;
+                }
+                if (afoChanged) {
+                    localStorage.setItem('customNotes', JSON.stringify(cn));
+                }
+                localStorage.setItem('migrated_afo_unified_v5', '1');
+                localStorage.setItem('migrated_afo_unified_v4', '1');
+                localStorage.setItem('migrated_afo_unified_v3', '1');
+                localStorage.setItem('migrated_afo_unified_v2', '1');
+                localStorage.setItem('migrated_afo_unified_v1', '1');
+            }
+            if (localStorage.getItem('migrated_tayco_lcode_v1') !== '1') {
+                const permTayco = PERMANENT_TEMPLATES.find(p => p.id === 'tayco-brace-delivery');
+                if (permTayco) {
+                    cn['tayco-brace-delivery'] = { ...permTayco, isTemplate: true };
+                    localStorage.setItem('customNotes', JSON.stringify(cn));
+                }
+                localStorage.setItem('migrated_tayco_lcode_v1', '1');
+            }
         } catch(e){}
 
         const CURRENT_APP_BUILD_VERSION = '4.4_20261205_01';
@@ -7516,7 +7586,16 @@ const PERMANENT_TEMPLATES = [
                     'bk-suction-prosthesis-w-all-pro-foot-delivery', // Replaced by prosthetic-lower-delivery
                     'bk-socket-lock-delivery', // Replaced by prosthetic-lower-delivery
                     'custom-1775743637752',   // Legacy ID of bk-socket-lock-delivery
-                    'ultrasling'              // Covered by abduction-sling
+                    'ultrasling',             // Covered by abduction-sling
+                    'afo-az-eval',            // Consolidated into afo-evaluation
+                    'afo-solid-delivery',     // Consolidated into afo-delivery
+                    'afo-arizona-del',        // Consolidated into afo-delivery
+                    'afo-articulated-del',    // Consolidated into afo-delivery
+                    'afo-dafo-delivery',      // Consolidated into afo-delivery
+                    'afo-carbon-eval',        // Consolidated into afo-evaluation
+                    'afo-carbon-del',         // Consolidated into afo-delivery
+                    'custom-1768422111071',   // Legacy ID of afo-solid-delivery
+                    'custom-1769624127547'    // Legacy ID of afo-dafo-delivery
                 ];
                 obsoleteDuplicateIds.forEach(obsId => {
                     if (customNotes[obsId]) {
@@ -7527,7 +7606,7 @@ const PERMANENT_TEMPLATES = [
                 PERMANENT_TEMPLATES.forEach(p => {
                     const normPerm = normalizeLcodes({ ...p, excludeAutoPrice: !!(p.excludeAutoPrice || (Array.isArray(p.lcodes) && p.lcodes.includes('L2999'))), isTemplate: true });
                     const existing = customNotes[p.id];
-                    if (existing && existing.text && (p.id === 'smo-delivery' || p.id === 'afo-arizona-del')) {
+                    if (existing && existing.text && p.id === 'smo-delivery') {
                         existing.text = existing.text
                             .replace(/medial\/lateral malleoli/gi, 'medial and lateral malleoli')
                             .replace(/medial\/lateral supramalleolar stabilization/gi, 'medial and lateral supramalleolar stabilization')
@@ -7588,7 +7667,16 @@ const PERMANENT_TEMPLATES = [
         'diabetic-shoe-del',
         'toe-filler-delivery',
         'diabetic-shoe-toe-filler-eval',
-        'ultrasling'
+        'ultrasling',
+        'afo-az-eval',
+        'afo-solid-delivery',
+        'afo-arizona-del',
+        'afo-articulated-del',
+        'afo-dafo-delivery',
+        'afo-carbon-eval',
+        'afo-carbon-del',
+        'custom-1768422111071',
+        'custom-1769624127547'
     ];
 
     function escapeSyncHtml(str) {
@@ -7904,7 +7992,7 @@ const PERMANENT_TEMPLATES = [
             const rawR = remoteNotes[key];
             if (!rawR || typeof rawR !== 'object') return;
             const r = { ...rawR };
-            if ((key === 'smo-delivery' || key === 'afo-arizona-del') && r.text) {
+            if (key === 'smo-delivery' && r.text) {
                 r.text = cleanLegacyDeliveryStrings(r.text);
             }
 
@@ -8047,7 +8135,7 @@ const PERMANENT_TEMPLATES = [
             }
         });
 
-        ['smo-delivery', 'afo-arizona-del'].forEach(k => {
+        ['smo-delivery'].forEach(k => {
             if (mergedSafe[k] && mergedSafe[k].text) {
                 const cleaned = cleanLegacyDeliveryStrings(mergedSafe[k].text);
                 if (cleaned !== mergedSafe[k].text) {
@@ -8432,8 +8520,6 @@ const PERMANENT_TEMPLATES = [
         const ID_MIGRATION_MAP = {
             'custom-1768324613082': 'met-pad-bar',
             'custom-1768346959331': 'compression-glove',
-            'custom-1768422111071': 'afo-solid-delivery',
-            'custom-1769624127547': 'afo-dafo-delivery',
             'custom-1770154434611': 'tayco-brace-delivery',
             'custom-1771341757135': 'smo-evaluation',
             'custom-1776120755962': 'bk-supplies-delivery',
@@ -8466,8 +8552,8 @@ const PERMANENT_TEMPLATES = [
             try { localStorage.setItem('customNotes', JSON.stringify(customNotes)); } catch(e) {}
         }
 
-        // Retire superseded BK prosthesis delivery templates and ultrasling (covered by abduction-sling)
-        ['bk-suction-prosthesis-w-all-pro-foot-delivery', 'bk-socket-lock-delivery', 'custom-1775743637752', 'ultrasling'].forEach(retiredId => {
+        // Retire superseded BK prosthesis delivery templates, ultrasling, and legacy AFO splits
+        ['bk-suction-prosthesis-w-all-pro-foot-delivery', 'bk-socket-lock-delivery', 'custom-1775743637752', 'ultrasling', 'afo-az-eval', 'afo-solid-delivery', 'afo-arizona-del', 'afo-articulated-del', 'afo-dafo-delivery', 'afo-carbon-eval', 'afo-carbon-del', 'custom-1768422111071', 'custom-1769624127547'].forEach(retiredId => {
             if (customNotes[retiredId]) {
                 delete customNotes[retiredId];
             }
@@ -8572,7 +8658,7 @@ const PERMANENT_TEMPLATES = [
                     if (finalText && finalText.includes('{Contralateral Deformities: intact contralateral')) {
                         finalText = finalText.replace('{Contralateral Deformities: intact contralateral', '{*Contralateral Deformities: intact contralateral');
                     }
-                    if (finalText && (template.id === 'smo-delivery' || template.id === 'afo-arizona-del')) {
+                    if (finalText && template.id === 'smo-delivery') {
                         finalText = finalText
                             .replace(/medial\/lateral malleoli/gi, 'medial and lateral malleoli')
                             .replace(/medial\/lateral supramalleolar stabilization/gi, 'medial and lateral supramalleolar stabilization')
@@ -8795,7 +8881,13 @@ const PERMANENT_TEMPLATES = [
         }
         btn.classList.add('active');
         const rawText = getCurrentCustRawText();
-        if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler/i.test(rawText)) {
+        if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler|AFO Type|Custom Justification/i.test(rawText)) {
+            if (currentCustNoteId === 'afo-delivery' && /^\{AFO\s*Type:/i.test(fullTag)) {
+                syncAfoSoftInterfaceDefault(rawText, val);
+            }
+            if (currentCustNoteId === 'afo-delivery' || currentCustNoteId === 'afo-evaluation') {
+                renderOptionalPhrasesContainer(rawText);
+            }
             renderCustomPickersContainer(rawText);
         }
         updateCustNotePreview();
@@ -8893,8 +8985,22 @@ const PERMANENT_TEMPLATES = [
             return;
         }
         const grids = detectSiteGrids(rawText);
+        const afoCtx = (currentCustNoteId === 'afo-delivery') ? getAfoDeliveryContext(rawText) : null;
+        const afoEvalCtx = (currentCustNoteId === 'afo-evaluation') ? getAfoEvalContext(rawText) : null;
+        const filteredOptPhrases = afoCtx
+            ? optPhrases.filter(p => {
+                if (afoCtx.isDafo && /Molded Inner Boot/i.test(p.label)) return false;
+                if (afoCtx.isArizona && /Custom Molded Lacer/i.test(p.label)) return false;
+                return true;
+            })
+            : (afoEvalCtx
+                ? optPhrases.filter(p => {
+                    if (afoEvalCtx.hasInnerBoot && /Molded Inner Boot/i.test(p.label)) return false;
+                    return true;
+                })
+                : optPhrases);
         const activeDrawersHtml = [];
-        const pillsHtml = optPhrases.map(p => {
+        const pillsHtml = filteredOptPhrases.map(p => {
             const safeTag = p.fullTag.replace(/'/g, "\\'");
             const isActive = !!(currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
             if (isActive) {
@@ -9266,7 +9372,7 @@ const PERMANENT_TEMPLATES = [
                 return `<button type="button" class="cust-pill-btn ${isActive ? 'active' : ''}" onclick="togglePairedQuickDevice('${id}')" style="font-size:11px; padding:3px 9px;">${isActive ? '&#10003; ' : '+ '}${escapeSyncHtml(n.title)}${pStr}</button>`;
             }).join('');
 
-        const excludedSpecialIds = new Set(['custom-1793910253778', 'custom-1795449959103', 'prosthetic-lower-delivery']);
+        const excludedSpecialIds = new Set(['custom-1793910253778', 'custom-1795449959103', 'prosthetic-lower-delivery', 'afo-delivery']);
         const grouped = {};
         Object.values(customNotes).forEach(n => {
             if (!n || !n.id || n.id === currentCustNoteId || excludedSpecialIds.has(n.id)) return;
@@ -9683,12 +9789,257 @@ const PERMANENT_TEMPLATES = [
         };
     }
 
+    function getAfoEvalContext(rawText) {
+        const text = rawText || getCurrentCustRawText();
+        const pickers = detectCustomPickers(text);
+        const devPicker = pickers.find(x => /^device$/i.test(x.label));
+        let devVal = '';
+        if (devPicker) {
+            const v = (currentCustOptions.customPickers && currentCustOptions.customPickers[devPicker.fullTag] !== undefined)
+                ? currentCustOptions.customPickers[devPicker.fullTag]
+                : devPicker.options[0];
+            devVal = Array.isArray(v) ? (v[0] || '') : String(v || '');
+        }
+        const isSpiralCarbon = /L1951|spiral\s*carbon/i.test(devVal);
+        const isAnteriorCarbon = /L1932|anterior\s*carbon/i.test(devVal);
+        const isCarbon = isSpiralCarbon || isAnteriorCarbon;
+        const hasInnerBoot = /L2280|molded\s*inner\s*boot/i.test(devVal);
+        return { device: devVal, isSpiralCarbon, isAnteriorCarbon, isCarbon, hasInnerBoot };
+    }
+
+    function syncAfoSoftInterfaceDefault(rawText, afoTypeVal) {
+        const pickers = detectCustomPickers(rawText);
+        const softPicker = pickers.find(x => /^soft\s*interface$/i.test(x.label));
+        if (!softPicker) return;
+        currentCustOptions.customPickers = currentCustOptions.customPickers || {};
+        const isCarbonSel = /L1951|L1932|spiral\s*carbon|anterior\s*carbon/i.test(String(afoTypeVal || ''));
+        currentCustOptions.customPickers[softPicker.fullTag] = isCarbonSel ? 'None' : 'Included (L2820)';
+    }
+
+    function getAfoDeliveryContext(rawText) {
+        const text = rawText || getCurrentCustRawText();
+        const pickers = detectCustomPickers(text);
+        const getVal = (labelRe) => {
+            const p = pickers.find(x => labelRe.test(x.label));
+            if (!p) return '';
+            const v = (currentCustOptions.customPickers && currentCustOptions.customPickers[p.fullTag] !== undefined)
+                ? currentCustOptions.customPickers[p.fullTag]
+                : p.options[0];
+            return Array.isArray(v) ? (v[0] || '') : String(v || '');
+        };
+        const afoType = getVal(/^afo\s*type$/i) || 'Solid AFO (L1960)';
+        const jointType = getVal(/^ankle\s*joint\s*type$/i) || 'Tamarack Flexure Dorsiflexion Assist (L2210 x 2)';
+        const softInterface = getVal(/^soft\s*interface$/i) || 'Included (L2820)';
+        const sideVal = (currentCustOptions.side || 'right').toLowerCase();
+        const sideMult = sideVal === 'bilateral' ? 2 : 1;
+
+        const isSpiralCarbon = /L1951|spiral\s*carbon/i.test(afoType);
+        const isAnteriorCarbon = /L1932|anterior\s*carbon/i.test(afoType);
+        const isCarbon = isSpiralCarbon || isAnteriorCarbon;
+        const isArizona = !isCarbon && /L1940|arizona/i.test(afoType);
+        const isArticulated = !isCarbon && !isArizona && /L1970|articulated/i.test(afoType);
+        const isDafo = !isCarbon && !isArizona && /dafo|L2280/i.test(afoType);
+        const isSolid = !isCarbon && !isArizona && !isArticulated;
+
+        const optPhrases = detectOptionalPhrases(text);
+        const hasActiveOpt = (re) => optPhrases.some(p => re.test(p.label) && currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
+
+        return {
+            afoType,
+            jointType,
+            softInterface,
+            sideVal,
+            sideMult,
+            isSpiralCarbon,
+            isAnteriorCarbon,
+            isCarbon,
+            isArizona,
+            isArticulated,
+            isDafo,
+            isSolid,
+            isPediatric: hasActiveOpt(/Pediatric Patient/i),
+            hasSoftInterface: isArizona || !isNegativeNoneOption(softInterface),
+            hasInnerBoot: isDafo || hasActiveOpt(/Molded Inner Boot/i),
+            hasLacer: isArizona || hasActiveOpt(/Custom Molded Lacer/i),
+            hasVarusValgus: hasActiveOpt(/Varus\/Valgus T-Strap|Varus\/Valgus Corrective Strap/i),
+            hasVarusValgusPlasticMod: hasActiveOpt(/Varus\/Valgus Plastic Mod|Bony Prominence Relief/i),
+            hasPreTibialShell: hasActiveOpt(/Pre-Tibial Shell/i)
+        };
+    }
+
+    function computeAfoDeliveryBilling(noteId, note) {
+        const rawText = (note && note.text && note.text.trim()) ? note.text : getCurrentCustRawText();
+        const ctx = getAfoDeliveryContext(rawText);
+        const mult = ctx.sideMult;
+
+        let cmsPriceMap = {};
+        try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
+        const fallbacks = {
+            L1932: 1108.65, L1940: 568.30, L1951: 1043.45,
+            L1960: 636.95, L1970: 859.02,
+            L2200: 72.84, L2210: 102.99, L2220: 121.93,
+            L2270: 67.76, L2275: 171.17, L2280: 520.33,
+            L2330: 497.33, L2340: 513.58, L2820: 133.05
+        };
+        const getUnitPrice = (code) => {
+            if (cmsPriceMap[code] !== undefined && !isNaN(cmsPriceMap[code])) return Number(cmsPriceMap[code]);
+            if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[code] !== undefined) return Number(BUILTIN_CMS_PRICE_MAP[code]);
+            return fallbacks[code] || 0;
+        };
+
+        const codeCounts = [];
+        const addCode = (code, qty) => {
+            if (qty > 0) codeCounts.push({ code, qty });
+        };
+
+        if (ctx.isSpiralCarbon) addCode('L1951', mult);
+        else if (ctx.isAnteriorCarbon) addCode('L1932', mult);
+        else if (ctx.isArizona) addCode('L1940', mult);
+        else if (ctx.isArticulated) addCode('L1970', mult);
+        else addCode('L1960', mult);
+
+        if (ctx.hasInnerBoot) addCode('L2280', mult);
+        if (ctx.hasLacer) addCode('L2330', mult);
+
+        if (ctx.isArticulated) {
+            if (/L2210/i.test(ctx.jointType)) addCode('L2210', 2 * mult);
+            else if (/L2200/i.test(ctx.jointType)) addCode('L2200', 2 * mult);
+            else if (/L2220/i.test(ctx.jointType)) addCode('L2220', 2 * mult);
+        }
+
+        if (ctx.hasSoftInterface) addCode('L2820', mult);
+        if (ctx.hasVarusValgus) addCode('L2270', mult);
+        if (ctx.hasVarusValgusPlasticMod) addCode('L2275', mult);
+        if (ctx.hasPreTibialShell) addCode('L2340', mult);
+
+        const lcodes = [];
+        const lineBreakdown = codeCounts.map(({ code, qty }) => {
+            for (let i = 0; i < qty; i++) lcodes.push(code);
+            const unitPrice = getUnitPrice(code);
+            const lineTotal = Math.round(unitPrice * qty * 100) / 100;
+            return { code, qty, unitPrice, lineTotal };
+        });
+
+        const baseCodePrice = Math.round(lineBreakdown.reduce((s, r) => s + r.lineTotal, 0) * 100) / 100;
+        const { addonTotal, addonLabels } = computeOptionalPhraseAddons(noteId, note);
+        const primaryPrice = Math.round((baseCodePrice + addonTotal) * 100) / 100;
+        const { appendedTotal, appendedLabels, appendedItems } = computeAppendedDevicesBilling(noteId);
+        const totalPrice = Math.round((primaryPrice + appendedTotal) * 100) / 100;
+
+        const codeSummary = lineBreakdown.map(r => `${r.code}×${r.qty}`).join(' + ');
+        const extraSummary = [...addonLabels, ...appendedLabels];
+        const summary = extraSummary.length ? `${codeSummary} • ${extraSummary.join(', ')}` : codeSummary;
+
+        return {
+            lcodes,
+            lineBreakdown,
+            codeSummary,
+            price: totalPrice,
+            primaryPrice,
+            appendedItems,
+            isEval: false,
+            summary,
+            sideMult: mult
+        };
+    }
+
+    function renderAfoBillingBar() {
+        const bar = document.getElementById('cust-afo-billing-bar');
+        if (!bar) return;
+        if (currentCustNoteId !== 'afo-delivery') {
+            bar.style.display = 'none';
+            bar.innerHTML = '';
+            return;
+        }
+        const customNotes = initializeTemplateNotes();
+        const note = customNotes['afo-delivery'] || {};
+        const billing = computeAfoDeliveryBilling('afo-delivery', note);
+        const sideLabel = currentCustOptions.side === 'bilateral'
+            ? 'Bilateral (×2)'
+            : (currentCustOptions.side === 'left' ? 'Left (×1)' : 'Right (×1)');
+
+        bar.style.display = 'block';
+        bar.innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
+                <span style="font-size:10px; font-weight:bold; color:#007BFF; text-transform:uppercase;">Auto-Coded HCPCS &amp; Quantity &middot; ${sideLabel}</span>
+                <span style="font-size:11.5px; font-weight:bold; color:#198754;">$${billing.primaryPrice.toFixed(2)}</span>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:4px;">
+                ${billing.lineBreakdown.map(r => `
+                    <span style="font-size:11px; background:rgba(0,123,255,0.1); border:1px solid rgba(0,123,255,0.22); border-radius:4px; padding:2px 6px; font-weight:600; color:var(--text);">
+                        ${r.code} &times;${r.qty} <span style="color:var(--muted); font-weight:normal;">($${r.lineTotal.toFixed(2)})</span>
+                    </span>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function formatAfoDeliverySpecsBlock(rawText) {
+        const ctx = getAfoDeliveryContext(rawText);
+        const isBilat = ctx.sideMult === 2;
+        const devNoun = ctx.isCarbon
+            ? (isBilat ? 'prefabricated carbon AFOs' : 'prefabricated carbon AFO')
+            : (isBilat ? 'custom-molded AFOs' : 'custom-molded AFO');
+        const parts = [];
+
+        if (ctx.isSpiralCarbon) {
+            parts.push(`The ${devNoun} ${isBilat ? 'were' : 'was'} trimmed, contoured, and custom-fitted using a lightweight spiral carbon-composite strut with posterior band designed to deliver dynamic energy return and flexible ankle control while fitting low-profile inside standard footwear. ${isBilat ? 'Footplates were' : 'Footplate was'} positioned inside the patient's standard footwear with fibular head and peroneal nerve clearance verified.`);
+        } else if (ctx.isAnteriorCarbon) {
+            parts.push(`The ${devNoun} ${isBilat ? 'were' : 'was'} trimmed, contoured, and custom-fitted featuring a rigid anterior tibial carbon-fiber shell and dynamic energy-storing strut to support anterior tibial progression and assist swing-phase toe clearance. ${isBilat ? 'Footplates were' : 'Footplate was'} positioned inside the patient's standard footwear with proximal tibial contour and fibular head clearance verified.`);
+        } else if (ctx.isArizona) {
+            parts.push(`The ${devNoun} ${isBilat ? 'were' : 'was'} fabricated with ${isBilat ? 'molded thermoplastic internal frames' : 'a molded thermoplastic internal frame'}, custom-molded leather lace-up gauntlet ${isBilat ? 'shells' : 'shell'}, and high medial and lateral longitudinal arch reinforcements.`);
+        } else if (ctx.isDafo && ctx.isArticulated) {
+            parts.push(`Each custom articulated DAFO features a rigid molded polypropylene outer shell paired with a custom-molded flexible inner boot for intimate total-contact foot and heel-cup containment, and bilateral articulated ankle joints (${ctx.jointType.replace(/\s*\(L[\d\sx]+\)/i, '').trim()}).`);
+        } else if (ctx.isDafo) {
+            parts.push(`Each custom solid DAFO features a rigid molded polypropylene outer frame paired with a custom-molded flexible inner boot for intimate total-contact triplanar foot and ankle containment.`);
+        } else if (ctx.isArticulated) {
+            parts.push(`The ${devNoun} ${isBilat ? 'feature lightweight molded polypropylene/carbon shells' : 'features a lightweight molded polypropylene/carbon shell'} and bilateral articulated ankle joints (${ctx.jointType.replace(/\s*\(L[\d\sx]+\)/i, '').trim()}).`);
+        } else {
+            parts.push(`The ${devNoun} ${isBilat ? 'were fabricated from rigid polypropylene' : 'was fabricated from a rigid polypropylene'} posterior solid-ankle shell designed to maintain the ankle-foot complex in neutral alignment.`);
+        }
+
+        if (ctx.hasSoftInterface) {
+            parts.push('A total-contact soft interface lining was integrated to cushion bony prominences and reduce shear.');
+        }
+
+        parts.push(`${ctx.isAnteriorCarbon ? 'Anterior tibial pad' : `Proximal calf ${isBilat ? 'bands' : 'band'}`}, strapping closures, and ${isBilat ? 'footplates' : 'footplate'} were inspected, with minor distal trimline and bony relief adjustments performed for optimal footwear integration and toe clearance. In-office gait evaluation confirmed improved coronal and sagittal stability, proper alignment, and safe ambulation without focal pressure.`);
+
+        return parts.join(' ');
+    }
+
+    function formatAfoDeliveryNecessityBlock(rawText) {
+        const ctx = getAfoDeliveryContext(rawText);
+        const isBilat = ctx.sideMult === 2;
+        const noun = ctx.isCarbon
+            ? (isBilat ? 'prefabricated custom-fitted carbon Ankle-Foot Orthoses are' : 'prefabricated custom-fitted carbon Ankle-Foot Orthosis is')
+            : (isBilat ? 'custom-molded Ankle-Foot Orthoses are' : 'custom-molded Ankle-Foot Orthosis is');
+        if (ctx.isSpiralCarbon) {
+            return `The ${noun} reasonable and medically necessary to provide dynamic dorsiflexion assist for swing-phase clearance, control mild-to-moderate medial-lateral instability via the spiral posterior band design, improve stride symmetry, and reduce fall risk during functional ambulation.`;
+        }
+        if (ctx.isAnteriorCarbon) {
+            return `The ${noun} reasonable and medically necessary to provide rigid anterior tibial support for stance-phase stability and control of knee-ankle progression, assist swing-phase foot clearance, store and return energy during push-off, and reduce fall risk during community ambulation.`;
+        }
+        if (ctx.isArizona) {
+            return `The ${noun} reasonable and medically necessary to immobilize and stabilize the subtalar, talocalcaneal, and midtarsal joints across the sagittal, coronal, and transverse planes, offload compromised tendon and joint structures, prevent progressive hindfoot collapse, and restore functional ambulation.`;
+        }
+        if (ctx.isDafo) {
+            return `The ${noun} reasonable and medically necessary to provide intimate total-contact triplanar control of the calcaneus, midfoot, and ankle complex, prevent inversion/eversion collapse, ${ctx.isArticulated ? 'assist swing-phase dorsiflexion clearance, ' : ''}reduce pain and fatigue, and improve gait stability during daily activities.`;
+        }
+        if (ctx.isArticulated) {
+            return `The ${noun} reasonable and medically necessary to control sagittal ankle kinematics (${ctx.jointType.replace(/\s*\(L[\d\sx]+\)/i, '').trim()}), prevent foot drop or plantarflexion instability, maintain coronal subtalar alignment, improve gait symmetry, and reduce fall risk during community ambulation.`;
+        }
+        return `The ${noun} reasonable and medically necessary to immobilize the ankle and subtalar complex in neutral alignment, prevent foot drop and hazardous coronal/sagittal instability, offload painful joint motion, and prevent falls during functional ambulation.`;
+    }
+
     function computeDynamicCustBilling(noteId, note) {
         const basePrice = (note && note.price !== undefined) ? Number(note.price) : 0;
         const baseLcodes = (note && Array.isArray(note.lcodes)) ? [...note.lcodes] : [];
 
-        if (noteId === 'diabetic-shoe-eval') {
+        if (noteId === 'diabetic-shoe-eval' || noteId === 'afo-evaluation') {
             return { lcodes: [], price: 0, primaryPrice: 0, appendedItems: [], isEval: true, summary: 'Evaluation' };
+        }
+        if (noteId === 'afo-delivery') {
+            return computeAfoDeliveryBilling(noteId, note);
         }
         if (noteId !== 'diabetic-shoe-delivery' && noteId !== 'toe-filler-delivery') {
             const { addonTotal, addonLabels } = computeOptionalPhraseAddons(noteId, note);
@@ -9882,6 +10233,7 @@ const PERMANENT_TEMPLATES = [
         });
 
         renderOptionalPhrasesContainer(rawText);
+        renderAfoBillingBar();
 
         const appWrapper = document.getElementById('cust-appended-devices-wrapper');
         if (appWrapper) {
@@ -9896,6 +10248,7 @@ const PERMANENT_TEMPLATES = [
         const titleElem = document.getElementById('cust-popup-title');
         if (titleElem) titleElem.textContent = `Customize Note: ${note.title}`;
 
+        renderAfoBillingBar();
         refreshCustPriceBadge();
 
         const isKneeNote = (note.category === 'Knee') || (perm && perm.category === 'Knee') || /knee|unloader|acl/i.test(note.title || '');
@@ -10110,6 +10463,15 @@ const PERMANENT_TEMPLATES = [
             const idx = pickerIdx++;
             if (/affected\s*sensory\s*areas/i.test(p.label) && hideSensoryAreas) {
                 return '';
+            }
+            if (currentCustNoteId === 'afo-delivery') {
+                const afoCtx = getAfoDeliveryContext(rawText);
+                if (/^ankle\s*joint\s*type$/i.test(p.label) && !afoCtx.isArticulated) return '';
+                if (/^soft\s*interface$/i.test(p.label) && afoCtx.isArizona) return '';
+            }
+            if (currentCustNoteId === 'afo-evaluation' && /^custom\s*justification$/i.test(p.label)) {
+                const afoEvalCtx = getAfoEvalContext(rawText);
+                if (afoEvalCtx.isCarbon) return '';
             }
             currentCustOptions.multiPickerModes = currentCustOptions.multiPickerModes || {};
             const isMulti = currentCustOptions.multiPickerModes[p.fullTag] !== undefined
@@ -10399,7 +10761,13 @@ const PERMANENT_TEMPLATES = [
             if (writeInInput) writeInInput.style.display = 'none';
             currentCustOptions.customPickers[fullTag] = val;
             const rawText = getCurrentCustRawText();
-            if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler/i.test(rawText)) {
+            if (/\{(?:grid|sub|subgrid):|Protective Sensation|Shoes Delivered|Inserts Delivered|Toe Filler|AFO Type|Custom Justification/i.test(rawText)) {
+                if (currentCustNoteId === 'afo-delivery' && /^\{AFO\s*Type:/i.test(fullTag)) {
+                    syncAfoSoftInterfaceDefault(rawText, val);
+                }
+                if (currentCustNoteId === 'afo-delivery' || currentCustNoteId === 'afo-evaluation') {
+                    renderOptionalPhrasesContainer(rawText);
+                }
                 renderCustomPickersContainer(rawText);
             }
         }
@@ -11313,6 +11681,12 @@ const PERMANENT_TEMPLATES = [
         const grids = detectSiteGrids(rawText);
         const consumedSubgridTags = new Set();
 
+        const customNotesAll = initializeTemplateNotes();
+        const currNoteObj = customNotesAll[currentCustNoteId];
+        const afoDelivBilling = (currentCustNoteId === 'afo-delivery')
+            ? computeAfoDeliveryBilling(currentCustNoteId, currNoteObj)
+            : null;
+
         // Process Optional Phrase Toggles {+ Button Label: Phrase text} (linking {subgrid} or [SubField])
         const phraseToggles = detectOptionalPhrases(result);
         phraseToggles.forEach(p => {
@@ -11405,8 +11779,6 @@ const PERMANENT_TEMPLATES = [
         // 1. Process Custom Option Pickers {Label: Opt1/Opt2/Opt3} or {*Label: Opt1/Opt2/Opt3}
         const customPickers = detectCustomPickers(rawText);
         const sensoryIntact = isProtectiveSensationIntactActive(rawText);
-        const customNotesAll = initializeTemplateNotes();
-        const currNoteObj = customNotesAll[currentCustNoteId];
         const delivBilling = (currentCustNoteId === 'diabetic-shoe-delivery' || currentCustNoteId === 'toe-filler-delivery')
             ? computeDynamicCustBilling(currentCustNoteId, currNoteObj)
             : null;
@@ -11436,7 +11808,10 @@ const PERMANENT_TEMPLATES = [
                 combined = combined.map(s => String(s).trim()).filter(Boolean);
 
                 if (combined.length > 0) {
-                    displayVal = combined.join(', ');
+                    const useNaturalAnd = /^(diagnosis|indication|gait\s*deviations?|functional\s*(impacts?|deficits?)|pathology)$/i.test(p.label);
+                    if (useNaturalAnd && combined.length === 2) displayVal = `${combined[0]} and ${combined[1]}`;
+                    else if (useNaturalAnd && combined.length > 2) displayVal = `${combined.slice(0, -1).join(', ')}, and ${combined[combined.length - 1]}`;
+                    else displayVal = combined.join(', ');
                 } else if (/location/i.test(p.label)) {
                     displayVal = '';
                 } else {
@@ -11456,6 +11831,29 @@ const PERMANENT_TEMPLATES = [
                         const bVal = currentCustOptions.customPickers[brannockPicker.fullTag] || brannockPicker.options[0];
                         displayVal = Array.isArray(bVal) ? (bVal[0] || '') : String(bVal || '');
                     }
+                }
+            }
+
+            if (currentCustNoteId === 'afo-evaluation' && /^custom\s*justification$/i.test(p.label)) {
+                const afoEvalCtx = getAfoEvalContext(rawText);
+                if (afoEvalCtx.isCarbon) {
+                    result = result.replace(new RegExp(escapedTag + '\\.?', 'g'), '');
+                    return;
+                }
+            }
+
+            // Delivery smart formatting for AFO Delivery
+            if (afoDelivBilling) {
+                if (/^afo\s*type$/i.test(p.label)) {
+                    const afoCtxForType = getAfoDeliveryContext(rawText);
+                    const cleanAfo = displayVal.replace(/\s*\(L[\d+\sL]+\)/gi, '').trim();
+                    const prefix = afoCtxForType.isCarbon ? 'prefabricated ' : 'custom-molded ';
+                    result = result.replace(new RegExp(escapedTag, 'g'), wrapHighlight(prefix + cleanAfo));
+                    return;
+                }
+                if (/^ankle\s*joint\s*type$/i.test(p.label) || /^soft\s*interface$/i.test(p.label)) {
+                    result = result.replace(new RegExp(escapedTag, 'g'), '');
+                    return;
                 }
             }
 
@@ -11611,6 +12009,53 @@ const PERMANENT_TEMPLATES = [
         // Comprehensive Pronoun replacements matching all capitalization patterns
         result = applyPronounReplacements(result, isMale, wrapHighlight);
 
+        if (result.includes('<<AUTO_AFO_EVAL_FAB>>')) {
+            const afoEvalCtx = getAfoEvalContext(rawText);
+            result = result.replace(/<<AUTO_AFO_EVAL_FAB>>/g, afoEvalCtx.isCarbon ? 'prefabricated custom-fitted' : 'custom');
+        }
+        if (result.includes('<<AUTO_AFO_EVAL_JUST_HEADER>>')) {
+            const afoEvalCtx = getAfoEvalContext(rawText);
+            result = result.replace(/<<AUTO_AFO_EVAL_JUST_HEADER>>/g, afoEvalCtx.isCarbon ? 'CARBON-FIBER DYNAMIC AFO JUSTIFICATION:' : 'CUSTOM-FABRICATION JUSTIFICATION:');
+        }
+        if (result.includes('<<AUTO_AFO_EVAL_JUST_BODY>>')) {
+            const afoEvalCtx = getAfoEvalContext(rawText);
+            const sidePhrase = sideVal === 'bilateral' ? 'bilateral lower extremities' : `the ${sideCapText} lower extremity`;
+            const bodyTxt = afoEvalCtx.isCarbon
+                ? 'Standard rigid polypropylene AFOs are insufficient due to the patient\'s need for dynamic energy storage and return during stance-to-swing transition to reduce gait fatigue, improve swing-phase toe clearance, and stabilize the ankle complex. Patient demonstrates functional ambulatory status, adequate proximal knee and hip strength to manage dynamic propulsion, and absence of severe fixed equinus deformity or severe fluctuating lower extremity edema that would contraindicate a prefabricated carbon-fiber orthosis.'
+                : `A prefabricated orthosis is contraindicated and insufficient for ${sidePhrase} due to`;
+            result = result.replace(/<<AUTO_AFO_EVAL_JUST_BODY>>/g, bodyTxt);
+        }
+        if (result.includes('<<AUTO_AFO_EVAL_INNER_BOOT>>')) {
+            const afoEvalCtx = getAfoEvalContext(rawText);
+            const hasManualInnerBoot = detectOptionalPhrases(rawText).some(p => /Molded Inner Boot/i.test(p.label) && currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
+            const innerBootJust = (afoEvalCtx.hasInnerBoot && !hasManualInnerBoot)
+                ? ' A custom-molded flexible inner boot within the rigid outer shell is medically necessary to provide intimate, total-contact hydrostatic compression and triplanar control of the calcaneus and midfoot, stabilize flexible ligamentous laxity or dynamic tone, distribute pressure evenly over prominent malleoli and navicular landmarks to reduce shear and skin breakdown risk, and improve orthotic tolerance and donning during daily activities.'
+                : '';
+            result = result.replace(/<<AUTO_AFO_EVAL_INNER_BOOT>>/g, innerBootJust);
+        }
+
+        if (result.includes('<<AUTO_AFO_FAB_NOTE>>')) {
+            const afoCtxForFab = getAfoDeliveryContext(rawText);
+            const fabNote = afoCtxForFab.isCarbon
+                ? ', trimmed, contoured, and custom-fitted to the patient\'s anatomy'
+                : ' custom fabricated from a positive anatomical model';
+            result = result.replace(/<<AUTO_AFO_FAB_NOTE>>/g, fabNote);
+        }
+
+        if (result.includes('<<AUTO_AFO_CODES>>')) {
+            result = result.replace(/<<AUTO_AFO_CODES>>/g, (afoDelivBilling && afoDelivBilling.codeSummary) ? afoDelivBilling.codeSummary : '');
+        }
+
+        // Populate dynamic AFO Delivery specifications & medical necessity blocks
+        if (result.includes('{{AUTO_AFO_SPECS}}')) {
+            const specsText = formatAfoDeliverySpecsBlock(rawText);
+            result = result.replace(/\{\{AUTO_AFO_SPECS\}\}/g, wrapHighlight(specsText));
+        }
+        if (result.includes('{{AUTO_AFO_NECESSITY}}')) {
+            const necText = formatAfoDeliveryNecessityBlock(rawText);
+            result = result.replace(/\{\{AUTO_AFO_NECESSITY\}\}/g, wrapHighlight(necText));
+        }
+
         // Process Additional Delivered Devices (Opt-in Multi-Device Co-Delivery)
         if (currentCustOptions.appendedDevices && currentCustOptions.appendedDevices.length > 0) {
             const goalsRegex = /(?:\r?\n){1,2}((?:\*)?Treatment Goals & (?:Functional|Expected) Outcomes:[\s\S]*)$/;
@@ -11671,6 +12116,7 @@ const PERMANENT_TEMPLATES = [
         const perm = PERMANENT_TEMPLATES.find(p => p.id === currentCustNoteId);
         const rawText = (note.text && note.text.trim()) ? note.text : (perm ? perm.text : '');
 
+        renderAfoBillingBar();
         refreshCustPriceBadge();
 
         const previewElem = document.getElementById('cust-note-preview');
@@ -11739,7 +12185,7 @@ const PERMANENT_TEMPLATES = [
                 extraIds: extraItems.map(x => x.id),
                 logCount: 1 + extraItems.length
             });
-            yearlyTotal += price;
+            yearlyTotal = Math.round((yearlyTotal + price) * 100) / 100;
             buttonPresses[currentCustNoteId] = (buttonPresses[currentCustNoteId] || 0) + 1;
 
             let logs = getEncounterLogs();
@@ -11751,7 +12197,7 @@ const PERMANENT_TEMPLATES = [
             });
             try { localStorage.setItem('encounterLogs', JSON.stringify(logs)); } catch(e){}
 
-            try { localStorage.setItem('yearlyTotal', yearlyTotal); } catch(e){}
+            try { localStorage.setItem('yearlyTotal', yearlyTotal.toFixed(2)); } catch(e){}
             try { localStorage.setItem(`${currentCustNoteId}-presses`, buttonPresses[currentCustNoteId]); } catch(e){}
 
             if (formattedText) {
@@ -11808,7 +12254,7 @@ const PERMANENT_TEMPLATES = [
                 extraIds: extraItems.map(x => x.id),
                 logCount: 1 + extraItems.length
             });
-            yearlyTotal += price;
+            yearlyTotal = Math.round((yearlyTotal + price) * 100) / 100;
             buttonPresses[currentCustNoteId] = (buttonPresses[currentCustNoteId] || 0) + 1;
 
             let logs = getEncounterLogs();
@@ -11820,7 +12266,7 @@ const PERMANENT_TEMPLATES = [
             });
             try { localStorage.setItem('encounterLogs', JSON.stringify(logs)); } catch(e){}
 
-            try { localStorage.setItem('yearlyTotal', yearlyTotal); } catch(e){}
+            try { localStorage.setItem('yearlyTotal', yearlyTotal.toFixed(2)); } catch(e){}
             try { localStorage.setItem(`${currentCustNoteId}-presses`, buttonPresses[currentCustNoteId]); } catch(e){}
 
             if (rawText) {
@@ -11867,9 +12313,14 @@ const PERMANENT_TEMPLATES = [
         loadAllNotes();
     }
 
+    function formatMoneyVal(num) {
+        const val = Math.round((Number(num) || 0) * 100) / 100;
+        return val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
     function updateDisplay() {
         const yt = document.getElementById('yearly-total');
-        if (yt) yt.textContent = yearlyTotal.toLocaleString();
+        if (yt) yt.textContent = formatMoneyVal(yearlyTotal);
         
         let totalCount = 0;
         for (let id in buttonPresses) {
@@ -11890,7 +12341,7 @@ const PERMANENT_TEMPLATES = [
             return logStr === todayStr;
         }).forEach(l => todayRev += (l.price || 0));
         const tt = document.getElementById('today-total');
-        if (tt) tt.textContent = todayRev.toLocaleString();
+        if (tt) tt.textContent = formatMoneyVal(todayRev);
     }
 
     function undoLastAction() {
@@ -11913,7 +12364,7 @@ const PERMANENT_TEMPLATES = [
         }
         try { localStorage.setItem('encounterLogs', JSON.stringify(logs)); } catch(e){}
 
-        try { localStorage.setItem('yearlyTotal', yearlyTotal); } catch(e){}
+        try { localStorage.setItem('yearlyTotal', (Math.round(yearlyTotal * 100) / 100).toFixed(2)); } catch(e){}
         try { localStorage.setItem(`${last.id}-presses`, buttonPresses[last.id]); } catch(e){}
         updateDisplay();
         if (actionHistory.length === 0) document.getElementById('undo-button').disabled = true;
@@ -11933,43 +12384,134 @@ const PERMANENT_TEMPLATES = [
     function archiveAndReset() {
         const now = new Date();
         const defaultYear = (now.getMonth() <= 5) ? (now.getFullYear() - 1) : now.getFullYear();
-        const yearInput = prompt("Enter the calendar year for this archive:", defaultYear);
+        const yearInput = prompt("Enter the calendar year for this archive (e.g. 2026):", defaultYear);
         if (yearInput === null) return;
-        
-        const archiveYear = parseInt(yearInput.trim()) || defaultYear;
-        if (!confirm(`Archive current yearly total ($${yearlyTotal.toLocaleString()}) for Year ${archiveYear} and reset for the new year?`)) return;
+
+        const trimmedYear = yearInput.trim();
+        if (!/^\d{4}$/.test(trimmedYear)) {
+            alert("Please enter a valid 4-digit calendar year (e.g., 2026). No changes were made.");
+            return;
+        }
+        const archiveYear = parseInt(trimmedYear, 10);
+        if (archiveYear < 2000 || archiveYear > 2100) {
+            alert("Please enter a calendar year between 2000 and 2100. No changes were made.");
+            return;
+        }
+
+        const allLogs = getEncounterLogs();
+        const logsToArchive = [];
+        const logsToKeep = [];
+        allLogs.forEach(l => {
+            const logYear = new Date(l.timestamp).getFullYear();
+            if (!isNaN(logYear) && logYear > archiveYear && !l.isHistoricalMigrated) {
+                logsToKeep.push(l);
+            } else {
+                logsToArchive.push(l);
+            }
+        });
+
+        const round2 = (n) => Math.round((Number(n) || 0) * 100) / 100;
+        const keptRevenue = round2(logsToKeep.reduce((s, l) => s + (Number(l.price) || 0), 0));
+        const archiveLogsRevenue = round2(logsToArchive.reduce((s, l) => s + (Number(l.price) || 0), 0));
+        const archiveTotal = logsToKeep.length > 0
+            ? Math.max(archiveLogsRevenue, round2(yearlyTotal - keptRevenue))
+            : round2(yearlyTotal);
+        const newYearlyTotal = logsToKeep.length > 0 ? keptRevenue : 0;
 
         let archives = [];
         try { archives = JSON.parse(localStorage.getItem('yearlyArchives') || '[]'); } catch(e) {}
-        archives.push({ year: archiveYear, total: yearlyTotal, date: now.toLocaleDateString() });
-        try { localStorage.setItem('yearlyArchives', JSON.stringify(archives)); } catch(e){}
+        if (!Array.isArray(archives)) archives = [];
+        const existingIdx = archives.findIndex(a => Number(a.year) === archiveYear);
 
-        const currentRevenue = yearlyTotal;
-        yearlyTotal = 0;
+        const encLabel = logsToArchive.length > 0
+            ? `${logsToArchive.length} encounter${logsToArchive.length === 1 ? '' : 's'}`
+            : (archiveTotal > 0 ? 'revenue-only total' : '0 encounters');
+        let confirmMsg = `Archive $${formatMoneyVal(archiveTotal)} (${encLabel}) under Year ${archiveYear}`;
+        if (logsToKeep.length > 0) {
+            confirmMsg += `?\n\n${logsToKeep.length} newer-year encounter${logsToKeep.length === 1 ? '' : 's'} ($${formatMoneyVal(newYearlyTotal)}) dated after ${archiveYear} will be kept active!`;
+        } else {
+            confirmMsg += ` and reset counters to $0.00 for the new year?`;
+        }
+        if (existingIdx !== -1) {
+            confirmMsg += `\n\nNote: Year ${archiveYear} already has an archive ($${formatMoneyVal(archives[existingIdx].total)}). Confirming will combine this amount into the existing Year ${archiveYear} entry.`;
+        }
+        if (!confirm(confirmMsg)) return;
+
+        // Preserve historical logs in archivedEncounterLogs without losing detail
+        let archivedLogsMap = {};
+        try { archivedLogsMap = JSON.parse(localStorage.getItem('archivedEncounterLogs') || '{}'); } catch(e){}
+        if (!archivedLogsMap || typeof archivedLogsMap !== 'object' || Array.isArray(archivedLogsMap)) archivedLogsMap = {};
+        const prevArchivedLogs = Array.isArray(archivedLogsMap[String(archiveYear)]) ? archivedLogsMap[String(archiveYear)] : [];
+        archivedLogsMap[String(archiveYear)] = [...prevArchivedLogs, ...logsToArchive];
+
+        if (existingIdx !== -1) {
+            const prev = archives[existingIdx];
+            archives[existingIdx] = {
+                year: archiveYear,
+                total: round2((Number(prev.total) || 0) + archiveTotal),
+                encounterCount: (Number(prev.encounterCount) || 0) + logsToArchive.length,
+                date: now.toLocaleDateString()
+            };
+        } else {
+            archives.push({
+                year: archiveYear,
+                total: archiveTotal,
+                encounterCount: logsToArchive.length,
+                date: now.toLocaleDateString()
+            });
+        }
+        archives.sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
+
+        yearlyTotal = newYearlyTotal;
         buttonPresses = {};
         actionHistory = [];
         try {
-            localStorage.setItem('yearlyTotal', 0);
-            for (let key in localStorage) {
+            localStorage.setItem('yearlyArchives', JSON.stringify(archives));
+            localStorage.setItem('archivedEncounterLogs', JSON.stringify(archivedLogsMap));
+            localStorage.setItem('encounterLogs', JSON.stringify(logsToKeep));
+            localStorage.setItem('yearlyTotal', yearlyTotal.toFixed(2));
+            Object.keys(localStorage).forEach(key => {
                 if (key.endsWith('-presses')) localStorage.removeItem(key);
-            }
+            });
+            logsToKeep.forEach(l => {
+                if (!l || !l.id) return;
+                buttonPresses[l.id] = (buttonPresses[l.id] || 0) + 1;
+            });
+            Object.entries(buttonPresses).forEach(([id, cnt]) => {
+                localStorage.setItem(`${id}-presses`, cnt);
+            });
         } catch(e){}
+
+        const undoBtn = document.getElementById('undo-button');
+        if (undoBtn) undoBtn.disabled = true;
+
         renderArchives();
         updateDisplay();
         loadAllNotes();
-        alert(`Successfully archived $${currentRevenue.toLocaleString()} under Year ${archiveYear}!`);
+        const analyticsEl = document.getElementById('analytics-popup');
+        if (analyticsEl && analyticsEl.classList.contains('open')) renderAnalytics();
+
+        const keptNote = logsToKeep.length > 0
+            ? `\nKept ${logsToKeep.length} post-${archiveYear} encounter(s) ($${formatMoneyVal(newYearlyTotal)}) active.`
+            : `\nActive counters have been reset to $0.00.`;
+        alert(`Successfully archived $${formatMoneyVal(archiveTotal)} (${encLabel}) under Year ${archiveYear}!${keptNote}`);
     }
 
     function renderArchives() {
         let archives = [];
         try { archives = JSON.parse(localStorage.getItem('yearlyArchives') || '[]'); } catch(e) {}
+        if (!Array.isArray(archives)) archives = [];
+        archives.sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
         const list = document.getElementById('archives-list');
         if (!list) return;
         if (archives.length === 0) {
             list.innerHTML = '<p style="font-size:12px; color:var(--muted); margin:0;">No archived years yet.</p>';
             return;
         }
-        list.innerHTML = archives.map(a => `<div class="archive-item"><span>Year ${a.year} (${a.date})</span> <strong>$${a.total.toLocaleString()}</strong></div>`).join('');
+        list.innerHTML = archives.map(a => {
+            const cntLabel = Number(a.encounterCount) > 0 ? ` &middot; ${a.encounterCount} encounters` : '';
+            return `<div class="archive-item"><span>Year ${a.year}${cntLabel} (${a.date})</span> <strong>$${formatMoneyVal(a.total)}</strong></div>`;
+        }).join('');
     }
 
     /* ANALYTICS LOGIC */
@@ -12029,8 +12571,38 @@ const PERMANENT_TEMPLATES = [
             filtered = logs.filter(l => l.timestamp >= startTime);
         }
 
-        let periodRevenue = 0;
-        let periodEncounters = filtered.length;
+        let allTimeArchiveFallbackRev = 0;
+        let allTimeArchiveFallbackCount = 0;
+        if (currentAnalyticsFilter === 'all') {
+            let archives = [];
+            let archivedLogsMap = {};
+            try { archives = JSON.parse(localStorage.getItem('yearlyArchives') || '[]'); } catch(e){}
+            try { archivedLogsMap = JSON.parse(localStorage.getItem('archivedEncounterLogs') || '{}'); } catch(e){}
+            const archivedLogsAll = [];
+            if (archivedLogsMap && typeof archivedLogsMap === 'object' && !Array.isArray(archivedLogsMap)) {
+                Object.values(archivedLogsMap).forEach(arr => {
+                    if (Array.isArray(arr)) archivedLogsAll.push(...arr);
+                });
+            }
+            if (Array.isArray(archives)) {
+                archives.forEach(a => {
+                    const yrKey = String(a.year);
+                    const hasLogs = Array.isArray(archivedLogsMap[yrKey]) && archivedLogsMap[yrKey].length > 0;
+                    const logsSum = hasLogs ? archivedLogsMap[yrKey].reduce((s, l) => s + (Number(l.price) || 0), 0) : 0;
+                    const unloggedRev = Math.round(((Number(a.total) || 0) - logsSum) * 100) / 100;
+                    if (unloggedRev > 0.01) {
+                        allTimeArchiveFallbackRev += unloggedRev;
+                    }
+                    if (!hasLogs) {
+                        allTimeArchiveFallbackCount += (Number(a.encounterCount) || 0);
+                    }
+                });
+            }
+            filtered = [...archivedLogsAll, ...logs];
+        }
+
+        let periodRevenue = allTimeArchiveFallbackRev;
+        let periodEncounters = filtered.length + allTimeArchiveFallbackCount;
         const braceCounts = {};
         const categoryRev = {};
 
@@ -12041,7 +12613,7 @@ const PERMANENT_TEMPLATES = [
             categoryRev[cat] = (categoryRev[cat] || 0) + (l.price || 0);
         });
 
-        document.getElementById('kpi-revenue').textContent = `$${periodRevenue.toLocaleString()}`;
+        document.getElementById('kpi-revenue').textContent = `$${formatMoneyVal(periodRevenue)}`;
         document.getElementById('kpi-encounters').textContent = periodEncounters;
 
         const topBraceArr = Object.entries(braceCounts).sort((a,b) => b[1] - a[1]);
@@ -12174,11 +12746,20 @@ const PERMANENT_TEMPLATES = [
             if (titleText) titleText.textContent = 'All-Time Yearly Archives & Current Revenue';
             let archives = [];
             try { archives = JSON.parse(localStorage.getItem('yearlyArchives') || '[]'); } catch(e){}
-            buckets = archives.map(a => ({ label: `Year ${a.year}`, rev: a.total }));
-            const currentYearLabel = `Year ${new Date().getFullYear()}`;
+            if (!Array.isArray(archives)) archives = [];
+            archives.sort((a, b) => (Number(a.year) || 0) - (Number(b.year) || 0));
+            const archivedYearsSet = new Set(archives.map(a => Number(a.year)));
+            buckets = archives.map(a => ({ label: `Year ${a.year}`, rev: Math.round((Number(a.total) || 0) * 100) / 100 }));
+            const curYear = new Date().getFullYear();
             let curRev = 0;
-            logs.forEach(l => curRev += (l.price || 0));
-            buckets.push({ label: currentYearLabel, rev: curRev });
+            logs.forEach(l => {
+                const lYear = new Date(l.timestamp).getFullYear();
+                if (lYear === curYear) curRev += (Number(l.price) || 0);
+            });
+            curRev = Math.round(curRev * 100) / 100;
+            if (!archivedYearsSet.has(curYear) || curRev > 0) {
+                buckets.push({ label: archivedYearsSet.has(curYear) ? `Current (${curYear})` : `Year ${curYear}`, rev: curRev });
+            }
         }
 
         const maxRev = Math.max(...buckets.map(b => b.rev), 1);
@@ -14074,6 +14655,14 @@ const PERMANENT_TEMPLATES = [
                     if (!map[up].some(t => t.id === id)) map[up].push({ id, title: n.title || id });
                 });
             });
+            if (notes['afo-delivery']) {
+                ['L1932','L1940','L1951','L1960','L1970','L2200','L2210','L2220','L2270','L2275','L2280','L2330','L2340','L2820'].forEach(c => {
+                    if (!map[c]) map[c] = [];
+                    if (!map[c].some(t => t.id === 'afo-delivery')) {
+                        map[c].push({ id: 'afo-delivery', title: notes['afo-delivery'].title || 'AFO Delivery' });
+                    }
+                });
+            }
         } catch(e){}
         return map;
     }
@@ -14275,6 +14864,15 @@ const PERMANENT_TEMPLATES = [
         });
     }
 
+    function clearLcodeSearch() {
+        const input = document.getElementById('lcode-search-input');
+        if (input) {
+            input.value = '';
+            input.focus();
+        }
+        renderLcodesReferenceView();
+    }
+
     function renderLcodesReferenceView() {
         const container = document.getElementById('lcode-groups-container');
         const catPillsEl = document.getElementById('lcode-cat-pills');
@@ -14283,7 +14881,12 @@ const PERMANENT_TEMPLATES = [
 
         if (!cachedLcodeCatalog) cachedLcodeCatalog = buildLcodeCatalog();
 
-        const query = (document.getElementById('lcode-search-input')?.value || '').trim().toLowerCase();
+        const rawQuery = document.getElementById('lcode-search-input')?.value || '';
+        const query = rawQuery.trim().toLowerCase();
+        const lcodeClearBtn = document.getElementById('lcode-search-clear');
+        if (lcodeClearBtn) {
+            lcodeClearBtn.style.display = rawQuery.length > 0 ? 'flex' : 'none';
+        }
         const fabFilter = document.getElementById('lcode-fab-filter')?.value || 'all';
         const sortBy = document.getElementById('lcode-sort-select')?.value || 'code';
         const scheduleLabel = localStorage.getItem('priceMapLabel') || 'CMS JUL 26 (CO NR)';
