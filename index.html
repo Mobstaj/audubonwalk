@@ -704,8 +704,26 @@ body { background-color: var(--bg); font-family: Arial, Helvetica, sans-serif; p
         }
 
         .button-container { display: flex; justify-content: center; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
-        .action-btn { padding: 10px 18px; color: white; border: none; cursor: pointer; border-radius: 8px; font-weight: bold; transition: opacity 0.2s; }
-        .action-btn:hover { opacity: 0.9; }
+        .action-btn {
+            padding: 10px 18px; color: white; border: none; cursor: pointer; border-radius: 8px; font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.12);
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease, opacity 0.12s ease;
+        }
+        .action-btn:hover:not(:disabled) {
+            filter: brightness(0.88);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+        .action-btn:active:not(:disabled) {
+            filter: brightness(0.82);
+            transform: translateY(1px) scale(0.96);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.25);
+        }
+        .action-btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
 
         .popup-overlay {
             display: none;
@@ -6626,8 +6644,7 @@ const PERMANENT_TEMPLATES = [
   {"id":"compression-glove","lcodes":["L2999"],"title":"Compression glove","category":"Upper Extremity","price":15,"fabricationType":"prefab","text":"Pt. seen at North/South office for fitting and delivery of Left/Right compression glove. Fit with a {Size: Ped./XXS/XSmall/Small/Med/Large/XL/2XL/3XL/4XL} compression glove. Device is reasonable and necessary to provide therapeutic edema control, manage swelling, and reduce pain in hand/digits.","excludeAutoPrice":true,"isTemplate":true},
   {"id":"tayco-brace-delivery","lcodes":["L1971"],"title":"Tayco Brace Delivery","category":"Foot \u0026 Ankle","price":582.34,"fabricationType":"prefab","text":"{Visit Type: Delivery / Measurement Only}\nPatient was seen at the North/South office for \u003c\u003cAUTO_TAYCO_OPEN\u003e\u003e a Left/Right prefabricated custom-fitted Tayco external ankle brace ({Model: RecoverX / AthleticX / AcuteX / External Ankle Brace}) for {*Indication: Chronic Ankle Instability / Lateral Ankle Sprain (Grade II or III) / High Ankle Sprain (Syndesmotic) / Peroneal Tendinitis or Tear / Posterior Tibial Tendon Dysfunction (PTTD) / Ankle Osteoarthritis / Subtalar Joint Instability / Post-Fracture or Post-Surgical Protection}.\n\n\u003c\u003cAUTO_TAYCO_SECTION_HDR\u003e\u003e\nSize: {Size: Small / Medium / Large / XL / 2XL / Custom Measurement}. Mounting interface: {Mounting Style: over-the-shoe strap mounting / athletic cleat mounting / low-profile external footwear mounting}. Hinge configuration: {Hinge Setting: free motion (unrestricted sagittal DF and PF) / fixed immobilization (locked neutral) / limited ROM (restricted DF and PF)}.\n\nMedical Necessity \u0026 Biomechanical Function:\nThe prefabricated articulated ankle-foot orthosis (L1971) is reasonable and medically necessary to provide rigid coronal-plane medial and lateral ankle stabilization, prevent recurrent inversion/eversion sprains or painful joint translation, protect compromised ligamentous and tendinous structures, and allow safe functional ambulation during Activities of Daily Living (ADLs). {+ Post-Surgical Protection: Orthosis is additionally necessary to offload healing ligamentous, tendinous, or osseous structures during post-operative recovery.} {+ Sport or Return-to-Activity Use: External support protects the ankle complex during transitional athletic activity and uneven-surface ambulation without limiting required sagittal progression.}\n\n\u003c\u003cAUTO_TAYCO_EDU_SECTION\u003e\u003e\n{+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; strap tension, cuff height, and footwear compatibility were verified for safe mobility at school, play, and age-appropriate ADLs.} {+ Caregiver Present: Caregiver was present and instructed on proper donning, strap sequencing, and daily skin inspection.} {+ Include HCPCS Summary: Delivered HCPCS Coding: L1971.} Follow-up scheduled in {Follow-Up: 2 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieves intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrates improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200007000},
   {"id":"smo-evaluation","lcodes":[],"title":"SMO evaluation","category":"Foot \u0026 Ankle","price":0,"fabricationType":"custom","text":"Pt. seen at the North/South office for left/right evaluation for a custom supramalleolar orthosis(es).\n\nCHIEF COMPLAINT \u0026 FUNCTIONAL DEFICIT:\nPatient presents with {*Pathology: severe bilateral pes planovalgus / hypotonia / subtalar joint instability / pronation with dynamic arch collapse / dynamic calcaneal valgus / calcaneal varus and forefoot supination / toe walking / severe in-toeing}. He/she demonstrates difficulty with {*Functional Deficits: delayed gross motor development / frequent tripping and loss of balance / toe-walking / gait fatigue / painful stance phase alignment}.\n\nPHYSICAL ASSESSMENT \u0026 BIOMECHANICS:\n* Subtalar \u0026 Midtarsal Alignment: {Subtalar Alignment: Severe calcaneal eversion reducible to neutral / Calcaneal valgus with forefoot abduction / Rigid pes valgus / Significant midfoot sag / calcaneal varus with forefoot supination}.\n* Tone \u0026 Range of Motion: {Tone: Hypotonia / mild hypotonia / hypertonia / Mild hypertonia / Normal tone}. Ankle dorsiflexion is {DF ROM: Full passive DF / Restricted DF with gastrocnemius tightness / Neutral}.\n* Triplanar Flexibility: {Flexibility: Deformity is fully reducible with manual correction / Partially reducible / Fixed}.\n* Skin Integrity / Edema: Skin is intact without breakdown over medial malleolus and navicular. {Edema: No edema / Mild fluctuating edema}.\n\nGAIT OBSERVATION:\nObservational gait analysis demonstrates {*Gait Deviations: excessive pronation and arch flattening at midstance / lack of stable base of support / dynamic valgus thrust / out-toeing with medial heel whip / delayed push-off / in-toeing with lateral whip/ toe walking / ambulating with excessive lateral weight bearing}.  {+ Gait Evaluated: Observational gait assessment performed barefoot and in supportive footwear.}\n\nMEDICAL NECESSITY \u0026 CUSTOM JUSTIFICATION:\nA custom-fabricated SMO is medically necessary to provide circumferential, triplanar control of the subtalar and midtarsal joints while allowing full sagittal plane ankle motion. Prefabricated arch supports or off-the-shelf orthoses were considered but are insufficient due to {*Custom Justification: need for intimate hydrostatic compression and midfoot realignment / disproportionate pediatric foot dimensions / severe calcaneal valgus requiring specific triplanar correction / pediatric instability requiring total-contact inner boot containment}. {+ Molded Inner Boot: A custom-molded flexible inner boot within the rigid outer shell is medically necessary to provide intimate, total-contact hydrostatic compression and triplanar control of the calcaneus and midfoot, stabilize flexible ligamentous laxity or dynamic tone, distribute pressure evenly over prominent malleoli and navicular landmarks to reduce shear and skin breakdown risk, and improve orthotic tolerance and donning during daily activities.} \n\nCASTING, CUSTOM MEASURING:\n{+ 3d Scanned: Detailed anatomical impression obtained via 3D optical scanning.}{+ Fiber cast: Pt. was cast in subtalar neutral position with fiberglass wrap.} {+ Cust. Measure.: Detailed anatomical measurements were taken for custom made devices.}\n\nThe goal of the device is to align the hindfoot/forefoot complex, stabilize the base of support during dynamic stance, improve balance, and facilitate proper gait kinematics.\n\nTREATMENT GOALS \u0026 EXPECTED OUTCOMES:\nTreatment Goals: Provide biomechanical alignment and stabilization of the foot/ankle complex, redistribute plantar and bony pressures, protect soft tissue and skin integrity, and reduce pain during weight-bearing.\nExpected Functional Outcomes: Improve gait stability and balance, prevent skin breakdown or deformity progression, reduce fall risk, and support safe participation in mobility-related Activities of Daily Living (ADLs).\n{+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; orthotic design accommodates anticipated growth, pediatric footwear integration, and developmental, school, and play mobility demands.}\n{+ Parent Present: Parent/guardian was present during the evaluation and agreed with the treatment goals.}\n{+ Patient Educated: Caregiver/patient instructed on expected outcomes and custom fabrication process.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200004000},
-  {"id":"bk-supplies-delivery","lcodes":["L5679","L5679","L5685","L5685","L8420"],"title":"Prosthetic Supplies Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"prefab","text":"Patient was seen at the North/South office for \u003c\u003cAUTO_PROSTH_SUP_MODE\u003e\u003e Left/Right {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD) / Partial Foot or Symes / Bilateral Lower Extremity} prosthetic supplies consisting of \u003c\u003cAUTO_PROSTH_SUP_LIST\u003e\u003e.\n{+ 2x Locking Liners: 2 x locking gel liners}{+ 2x Cushion Liners: 2 x cushion gel liners}{+ 2x Suspension Sleeves: 2 x suspension sleeves}{+ 6x Single-Ply Socks: 6 x single-ply prosthetic socks}{+ 6x Multi-Ply Socks: 6 x multi-ply prosthetic socks}{+ 6x Liner Liners: 6 x liner liners/sheaths}{+ Foot Shell: 1 x prosthetic foot shell}{+ Shrinker Sock: 1 x residual limb shrinker sock}\nPurpose / Medical Necessity: {Supply Purpose: Routine replacement of worn consumables to maintain intimate socket fit, suspension integrity, and residual limb skin protection / Replacement due to residual limb volume change / Initial supply issue for current prosthesis / Replacement of damaged or warranty-covered items}.\n{+ Exact Parts / Model Numbers: Delivered part and model details: [Parts, Sizes \u0026 Model Numbers].}\n{+ Mailed to Patient: Items were packaged and mailed directly to the patient's residence (Carrier / Tracking: [Carrier / Tracking #]); patient was instructed to contact the clinic upon receipt with any sizing, fit, or skin-irritation concerns.}\n{+ Caregiver Present: Caregiver was present and instructed on proper application, care, and daily residual limb skin inspection.}\n{+ Proof of Delivery Signed: Proof of Delivery signed and placed in chart.}\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthetic supplies and components support intimate fit and reliable suspension without focal pressure or skin compromise; patient maintains safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200008000},
-  {"id":"smo-delivery","lcodes":["L1907","L1907","L2820","L2820","L2275","L2275"],"title":"SMO Delivery","category":"Foot \u0026 Ankle","price":2006.62,"fabricationType":"custom","text":"Pt. seen at the North/South office for the final delivery and fitting of left/right Custom Supramalleolar Orthosis(es) (L1907).\n\nFITTING \u0026 STRUCTURAL ASSESSMENT:\nThe custom SMO was fit to the patient\u0027s left/right lower extremity(ies). \n* Total Contact \u0026 Contour: Device demonstrates intimate total contact along the longitudinal arch, sustentaculum tali, and medial and lateral malleoli with no localized high-pressure areas.\n* Alignment: Calcaneus is stabilized in {Alignment: neutral / corrected subtalar alignment / reduced valgus / reduced varus}.\n* Strapping \u0026 Suspension: Straps and closures secure the foot firmly into the heel cup without impingement on the anterior ankle crease or dorsal foot structures.\n* Trimlines: Trimlines allow full active/passive sagittal dorsiflexion and plantarflexion while providing rigid medial and lateral supramalleolar stabilization. {+ Toe walking mod: Extended height design with posterior strap helps to control toe walking.}\n\nDYNAMIC TRIAL \u0026 GAIT:\nPatient ambulated in office with the SMO fit inside supportive footwear. Visual gait analysis demonstrated {Gait Outcome: immediate improvement in arch height and base of support / corrected calcaneal alignment / reduction of dynamic pronation / reduction of dynamic supination and lateral weight bearing / reduction of in-toeing/ smoother transition through stance phase}. No abnormal pressure points, migration, or heel pistoning observed.\n\nEDUCATION \u0026 INSTRUCTIONS:\n* Break-in Schedule: Provided verbal and written gradual break-in schedule (starting 1-2 hours per day and increasing gradually).\n* Skin Protocol: Patient/caregiver instructed to inspect skin after each removal; any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up.\n* Footwear \u0026 Care: Educated on appropriate footwear fitting and orthosis cleaning with mild soap and water.\n\nDISPOSITION:\nThe custom SMO (L1907) fits properly, achieves desired functional correction, and is delivered to the patient. Follow-up scheduled in {Follow-up: 2-3 weeks / 4-6 weeks / PRN as needed}.\n\nTREATMENT GOALS \u0026 FUNCTIONAL OUTCOMES:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).\n{+ Parent Present: Parent/caregiver attended the fitting and demonstrated independent donning/doffing proficiency.}\n{+ Patient Educated: Patient/caregiver verbalized full understanding of wear guidelines and safety precautions.}\n{+ Donning/Doffing Mastered: Patient/caregiver demonstrated proficient independent application and strap fastening.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
+  {"id":"smo-delivery","lcodes":["L1907","L2820"],"title":"SMO Delivery","category":"Foot \u0026 Ankle","price":832.14,"fabricationType":"custom","text":"Pt. seen at the North/South office for the final delivery and fitting of left/right Custom Supramalleolar Orthosis(es) (L1907).\n\nFITTING \u0026 STRUCTURAL ASSESSMENT:\nThe custom SMO was fit to the patient's left/right lower extremity(ies). \n* Total Contact \u0026 Contour: Device demonstrates intimate total contact along the longitudinal arch, sustentaculum tali, and medial and lateral malleoli with no localized high-pressure areas.\n* Alignment: Calcaneus is stabilized in {Alignment: neutral / corrected subtalar alignment / reduced valgus / reduced varus}.\n* Strapping \u0026 Suspension: Straps and closures secure the foot firmly into the heel cup without impingement on the anterior ankle crease or dorsal foot structures. {Soft Interface: Included (L2820) / None} {+ Varus/Valgus Plastic Mod (+L2275): Varus/valgus correction plastic modification with padded/lined relief was fabricated to control frontal-plane calcaneal alignment and offload bony prominences.} {+ Varus/Valgus T-Strap (+L2270): Varus/valgus correction padded T-strap was positioned and tensioned to control frontal-plane calcaneal alignment.} {+ Molded Inner Boot (+L2280): Custom-molded flexible inner boot was fitted within the rigid SMO outer frame for intimate total-contact hydrostatic containment, tone/laxity stabilization, and bony landmark relief.}\n* Trimlines: Trimlines allow full active/passive sagittal dorsiflexion and plantarflexion while providing rigid medial and lateral supramalleolar stabilization. {+ Toe walking mod: Extended height design with posterior strap helps to control toe walking.}\n\nDYNAMIC TRIAL \u0026 GAIT:\nPatient ambulated in office with the SMO fit inside supportive footwear. Visual gait analysis demonstrated {Gait Outcome: immediate improvement in arch height and base of support / corrected calcaneal alignment / reduction of dynamic pronation / reduction of dynamic supination and lateral weight bearing / reduction of in-toeing/ smoother transition through stance phase}. No abnormal pressure points, migration, or heel pistoning observed.\n\nEDUCATION \u0026 INSTRUCTIONS:\n* Break-in Schedule: Provided verbal and written gradual break-in schedule (starting 1-2 hours per day and increasing gradually).\n* Skin Protocol: Patient/caregiver instructed to inspect skin after each removal; any redness lasting longer than 20-30 minutes requires immediate discontinuation and clinic follow-up.\n* Footwear \u0026 Care: Educated on appropriate footwear fitting and orthosis cleaning with mild soap and water.\n\nDISPOSITION:\nThe custom SMO (L1907) fits properly, achieves desired functional correction, and is delivered to the patient. Follow-up scheduled in {Follow-up: 2-3 weeks / 4-6 weeks / PRN as needed}.\n\nTREATMENT GOALS \u0026 FUNCTIONAL OUTCOMES:\nTreatment Goals: Stabilize and align the ankle-foot complex in the prescribed planes of motion, control pathological joint instability or contracture, offload compromised structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved intimate anatomical fit without localized pressure or neurovascular compromise; patient demonstrated improved lower extremity stability, safer gait mechanics, and functional mobility for Activities of Daily Living (ADLs).\n{+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; orthosis trimlines, padding, and footwear clearance accommodate anticipated growth and safe mobility for school, play, and age-appropriate ADLs.}\n{+ Include HCPCS Summary: Delivered HCPCS Coding: \u003c\u003cAUTO_AFO_CODES\u003e\u003e.}\n{+ Parent Present: Parent/caregiver attended the fitting and demonstrated independent donning/doffing proficiency.}\n{+ Patient Educated: Patient/caregiver verbalized full understanding of wear guidelines and safety precautions.}\n{+ Donning/Doffing Mastered: Patient/caregiver demonstrated proficient independent application and strap fastening.}","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200010000},
   {"id":"mackie-ankle-delivery","lcodes":["L1971"],"title":"Mackie Ankle Delivery","category":"Foot \u0026 Ankle","price":582.34,"fabricationType":"prefab","text":"{Visit Type: Delivery / Measurement Only}\nPatient was seen at the North/South office for \u003c\u003cAUTO_MACKIE_OPEN\u003e\u003e a Left/Right prefabricated Mackie static progressive ankle-foot orthosis/splint (L1971) for {*Indication: Ankle Dorsiflexion Contracture or Stiffness / Achilles or Gastrocnemius-Soleus Tightness / Equinus Deformity / Post-Fracture or Post-Immobilization Stiffness / Post-Surgical Ankle Stiffness / Chronic Plantar Fasciitis / Spasticity-Related Plantarflexion Contracture / Toe Walking}.\n\n\u003c\u003cAUTO_MACKIE_SECTION_HDR\u003e\u003e\nSize: {Size: Pediatric / Small / Medium / Large / XL / Custom Measurement}. Stretch direction: {Stretch Direction: Dorsiflexion (posterior plantarflexors and Achilles) / Plantarflexion (anterior ankle capsule and dorsiflexors)}. Initial end-range holding angle: {Initial Angle: 0° (neutral) / 5° plantarflexion / 10° plantarflexion / 15° plantarflexion / 5° dorsiflexion / End-range tolerated} per patient tolerance. {+ Anti-Rotation Bar: Anti-rotation bar/kickstand positioned to prevent external hip rotation and offload the heel during supine rest.} {+ Baseline ROM Noted: Baseline passive ankle dorsiflexion measured at [Initial ROM] degrees with knee extended.}\n\nMedical Necessity \u0026 Biomechanical Function:\nThe prefabricated articulated static progressive AFO/splint (L1971) is reasonable and medically necessary to apply a controlled, non-elastic, low-load prolonged stretch (stress-relaxation principle) across the ankle joint at end-range tolerance. By locking incrementally at progressive angles as soft-tissue extensibility improves, the device safely elongates contracted capsular and musculotendinous structures, increases passive and functional ankle range of motion, reduces stiffness and pain, and prevents progressive contracture deformity. {+ Failed Conservative Care: Prior conservative stretching, home exercise programs, and/or standard night splinting alone were insufficient to maintain end-range ankle mobility.}\n\n\u003c\u003cAUTO_MACKIE_EDU_SECTION\u003e\u003e\nPrescribed wear schedule: {Wear Protocol: 30 minutes 2 to 3 times daily, progressing as tolerated / 30 to 60 minutes daily / Nighttime wear as tolerated / Per therapy or physician protocol}. {+ Pediatric Patient: Patient is a pediatric patient accompanied by parent/guardian; cuff contours, padding, and progression schedule were tailored for growth, comfort, and caregiver-assisted wear at home.} {+ Caregiver Present: Caregiver was present and demonstrated proficiency with donning, strap sequencing, joint angle adjustment, and daily skin inspection.} {+ Include HCPCS Summary: Delivered HCPCS Coding: L1971.} Follow-up scheduled in {Follow-Up: 2 weeks / 4 weeks / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore and maintain functional ankle range of motion via controlled static progressive stretching, reduce musculotendinous and capsular contracture, alleviate stiffness/pain, and support improved gait mechanics.\nFunctional Outcomes: Static progressive AFO/splint achieves secure anatomical fit with proper joint-axis alignment, heel seating, and zero neurovascular compromise; patient/caregiver demonstrates safe understanding of non-weightbearing wear precautions.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200007000},
   {"id":"scoliosis-tlso","lcodes":[],"title":"Scoliosis TLSO","category":"Spine / LSO","price":0,"fabricationType":"custom","text":"Pt. seen at North/South office for delivery of custom Scoliosis TLSO. Custom molded thoracic-lumbar-sacral orthosis donned in centered position. Trimlines modified for comfort and arm clearance. TLSO is reasonable and necessary to correct spinal curvature, prevent progression of idiopathic scoliosis, and stabilize spine.","excludeAutoPrice":false,"isTemplate":true},
   {"id":"shoe-lift-lld","lcodes":["L2999"],"title":"Shoe/heel lift LLD","category":"Foot \u0026 Ankle","price":27,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right shoe lift modification. Measured non-weightbearing and weightbearing at _________ leg length discrepancy. Lift added to footwear to restore pelvis symmetry, reduce spinal tilt, and improve gait mechanics.","excludeAutoPrice":true,"isTemplate":true},
@@ -6645,8 +6662,8 @@ const PERMANENT_TEMPLATES = [
   {"id":"custom-1792017337239","title":"Soft cervical collar","price":30.5,"category":"Spine / LSO","lcodes":["L0120"],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a prefabricated soft cervical collar from {Brand / Manufacturer: EZwrap/ Breg / DonJoy/ ProCare}. \n\nClinical Indications \u0026 Subjective Evaluation:\nPatient presents with neck pain and stiffness secondary to {Indication: Acute Cervical Strain/Sprain (Whiplash) / Cervical Radiculopathy with muscle spasm / Cervical Spondylosis flare-up / Post-Operative soft tissue support/ Degenerative disc disease/ severe arthritis}. {+ Muscle Spasm \u0026 Strain: Patient demonstrates significant paracervical and upper trapezius muscle spasms with palpable tenderness and guarded cervical range of motion that impairs daily functional activities.} {+ Radiculopathy Symptoms: Patient reports radiating pain and paresthesias into the upper extremity aggravated by cervical extension/rotation and relieved with neutral alignment.}\n\nFitting, Measurement \u0026 Adjustments:\nHe/she was fit with a {Collar Height: 2 inch/ 2.5 inch / 3.0 inch / 3.5 inch / 4.0 inch} height) {Collar Style: Contoured Foam Cervical Collar / Universal Soft Foam Collar / High-Density Cervical Collar}. The collar was positioned under the mandible and contoured along the jawline down to the sternal notch and clavicles. Rear contact closures were adjusted to provide supportive alignment in neutral cervical posture without restricting swallowing, airway exchange, or vascular structures.\n\nMedical Necessity:\nThe flexible cervical orthosis is reasonable and medically necessary to support fatigued paracervical musculature, provide a kinesthetic reminder to restrict end-range cervical flexion, extension, and rotation, relieve painful muscle spasms, and promote soft tissue healing during functional recovery.\n\nPatient Education \u0026 Safety Guidelines:\nHe/she demonstrated independence with proper donning, doffing, and alignment. {+ Weaning \u0026 Safety Protocol: Patient was instructed on a progressive weaning schedule to avoid muscle atrophy or dependence, limiting wear to acute symptom flare-ups, travel, or resting periods as directed by the physician.} {+ Stockinette Cover: An additional breathable cotton stockinette cover was provided along with laundering instructions for skin protection and hygiene.} Verbal and written care instructions provided; follow-up PRN.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Provide external spinal/trunk or joint stabilization, restrict contraindicated planes of motion, maintain anatomical alignment, protect healing structures, and reduce pain.\nFunctional Outcomes: Orthosis achieved proper anatomical contour and fit without respiratory, neurovascular, or skin compromise; patient demonstrated improved postural stability and safe functional mobility during transfers and Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1792706500000},
   {"id":"custom-1793749554684","title":"Cane delivery","price":28,"category":"General","lcodes":[],"text":"Patient was seen at the North/South office for evaluation, fitting, and delivery of a single-point cane to assist with functional ambulation.\n\nCLINICAL INDICATION \u0026 MEDICAL NECESSITY:\nA single-point cane is medically necessary to provide an expanded base of support, partially offload weight-bearing forces from the affected Left/Right lower extremity, reduce fall risk, and improve stability during household and community ambulation.\n\nTECHNICAL FITTING \u0026 CALIBRATION:\nHe/She was fitted with an adjustable single-point aluminum cane.\nHeight Adjustment: With patient standing upright in standard supportive footwear and arms relaxed at sides, overall cane height was adjusted via push-button telescoping shaft so the handle rests at the level of the patient\u0027s greater trochanter / ulnar styloid process.\n\nBiomechanical Verification: Elbow flexion verified at approximately 15°–20° with hand on the grip.\n\nHardware \u0026 Integrity: Brass locking pin securely engaged, anti-rattle safety collar tightened, and slip-resistant rubber tip inspected for secure seating and full floor contact.\n\nGAIT TRAINING \u0026 PATIENT EDUCATION:\nhe/she was instructed on proper gait kinematics, positioning, and safety:\n\nGait Technique: Instructed to hold the cane in the hand opposite the affected Left/Right lower extremity, advancing the cane concurrently with the affected leg, followed by the sound leg.\n\nStair Navigation: Educated on step navigation (\"up with the good, down with the bad\"), leading with the unaffected leg when ascending and the cane alongside the affected leg when descending.\n\nInspection \u0026 Care: Educated on routine maintenance, including monitoring the rubber tip for wear, checking pin engagement before use, and navigating wet or uneven terrain.\n\nHe/She demonstrated independent, steady gait with the device and verbalized understanding of all safety instructions. Manufacturer warranty information provided and delivery documentation completed. Follow-up PRN.","excludeAutoPrice":false,"isTemplate":false,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1793749554690},
   {"id":"custom-1793910253778","title":"Prosthetic Lower Evaluation","price":0,"category":"Lower Prosthetics","lcodes":[],"fabricationType":"custom","text":"Patient was seen at the North/South office for a comprehensive Left/Right lower extremity prosthetic evaluation for an {Evaluation Case: Initial Prosthesis / Replacement Prosthesis / Replacement Socket Only / Preparatory Prosthesis} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Etiology, Medical History \u0026 Prior Prosthetic Use:\n- Primary Etiology \u0026 Date: {Etiology: Dysvascular peripheral arterial disease / Diabetic complications / Traumatic injury / Oncologic resection / Congenital limb difference / Post-infectious revision} (Date of Amputation: [Amputation Date]).\n- Medical Necessity Basis: {Necessity Basis: Initial definitive or preparatory prosthesis following healed residual limb maturation / Replacement required due to irreversible physiological volume atrophy and bottoming out / Replacement required due to structural fatigue and non-repairable component wear / Documented change in patient functional mobility and residual limb contours}.\n- Comorbidities Affecting Ambulation: {Comorbidities: None significant affecting safe prosthetic ambulation / Type 2 diabetes mellitus with peripheral neuropathy / Peripheral vascular disease (PVD) / Controlled cardiopulmonary disease / Musculoskeletal pain or osteoarthritis / History of falls or balance impairment}.\n- Prior Prosthetic \u0026 Mobility History: {Prior Prosthetic History: Primary prosthetic candidate with no prior prosthesis / Experienced prosthetic user transitioning to updated design / Previous prosthesis over 5 years old or structurally fatigued}. Patient is currently {Assistive Devices: ambulating with an existing worn prosthesis and single-point cane / transferring and ambulating with rolling walker / participating in gait-training physical therapy / utilizing wheelchair prior to fitting}.\n{+Prior Prosthesis Failure Details: Existing prosthesis ([Prior Device \u0026 Age]) exhibits [Socket or Component Deficit], resulting in unsafe fit and compromised ambulation.}\n{+Limb Volume Change Details: Residual limb volume has changed by [Circumferential Change (Increase or Decrease)] with [Sock Ply Count or Change], resulting in compromised socket fit and requiring replacement.}\n\n*Functional K-Level, Motivation \u0026 Environment:\n- Current Functional Level: {Current K-Level: K3 (Community ambulator — variable cadence) / K2 (Limited community ambulator — curbs and stairs) / K1 (Household ambulator — transfers and level surfaces) / K0 (Non-ambulatory — initial post-op fitting or no current prosthesis) / K4 (High-activity ambulator — high impact demands)}.\n- Expected Functional Potential: {Expected K-Level: K3 (Community ambulator — variable cadence and environmental barriers) / K2 (Limited community ambulator — curbs, stairs, and uneven terrain) / K1 (Household ambulator — level surfaces and fixed cadence) / K4 (High-impact activity — exceeds basic ambulation skills)}.\n- K-Level Rationale: {K-Level Progression Rationale: Current and expected functional K-levels are concordant / Expected higher K-level is supported by documented rehabilitation potential, physical therapy participation, intact upper-body strength, and patient motivation}.\n- Motivation \u0026 Goals: {Patient Motivation: Patient expresses a strong desire and motivation to ambulate independently with a prosthesis / Patient expresses motivation to perform safe household transfers and assisted ambulation / Patient is motivated to resume community, vocational, and daily living activities}.\n- Home \u0026 Community Demands: {Home \u0026 Community Environment: Single-story home with entry steps and outdoor uneven terrain / Multi-level home with interior stairs and railings / Regular community ambulation involving curbs, ramps, slopes, and uneven surfaces / Active vocational or caregiving demands requiring prolonged standing and variable cadence}.\n{+Outcome Measures (AMPPRO, TUG, Walk Test): Objective functional testing completed ([Outcome Tool \u0026 Score]), supporting the assigned K-level and balance capacity.}\n{+K2 MPK Fall-Risk Criteria (L5856): Patient satisfies K2 microprocessor knee criteria with documented fall-risk reduction on slopes, stairs, and uneven terrain plus cognitive ability to utilize stumble recovery.}\n\n*Residual Limb \u0026 Contralateral Limb Exam:\n- Shape \u0026 Volume Stability: Residual limb shape is {Limb Shape: conical / cylindrical / bulbous post-op with shrinker compliance / irregular with redundant distal soft tissue}, demonstrating {Volume Stability: stable mature limb volume / moderate diurnal volume fluctuations / active post-operative edema managed with shrinker}.\n- Incision \u0026 Skin Integrity: Surgical incision is {Incision Status: fully healed without erythema or drainage / mature well-healed scar / adherent distal scar requiring elastomeric shear protection}. Skin condition is {Skin Condition: intact without lesions or pressure breakdown / thin fragile scar tissue over bony prominences / localized callusing over pressure-tolerant areas / history of skin grafts or healed ulceration}.\n- Sensation \u0026 Phantom Status: {Sensation \u0026 Phantom Pain: intact protective sensation without limiting phantom pain / diminished distal sensation / mild intermittent non-limiting phantom sensation / localized distal neuroma tenderness accommodated in socket relief}.\n- Proximal ROM \u0026 Strength: Proximal joint range of motion shows {Joint ROM: full anatomical ROM without flexion contracture / mild 5-10 degree flexion contracture accommodated in bench alignment / moderate flexion contracture accommodated biomechanically}. Residual limb MMT is {Limb MMT: 5 of 5 throughout / 4+ of 5 proximal musculature / 4 of 5 with strengthening}; upper-extremity strength and balance are sufficient for safe donning and doffing.\n- Contralateral (Sound) Limb: {Contralateral Limb: intact skin, palpable pulses, full weight-bearing tolerance, and stable single-limb balance / diabetic peripheral neuropathy present requiring protective footwear / mild osteoarthritis or vascular disease benefiting from energy-return shock reduction / bilateral amputee — both lower extremities evaluated}.\n{+Residual Limb Measurements: - Residual Limb Measurements: Length [Limb Length], Circumferences [Limb Circumferences].}\n\n*Impression, Coding \u0026 Component Justification:\n- Impression Method: {Impression Method: 3D digital optical topography scan / Plaster wrap cast / Fiberglass cast / Anatomical caliper measurements}.\n{{AUTO_PROSTH_CODES}}\n\n*Physician Concurrence, Treatment Goals \u0026 Plan:\n- Physician Concurrence: {Physician Concurrence: Ordering physician has evaluated the patient, documented matching K-level and medical necessity in concurrent records, and will co-sign the Detailed Written Order (DWO) / Pending ordering physician face-to-face concurrence records and signed Standard Written Order (SWO) prior to delivery}.\n- Treatment Goals \u0026 Expected Outcomes: Restore comfortable total-contact weight-bearing, optimize triplanar alignment and limb symmetry, prevent shear breakdown, and achieve independent donning, sock-ply management, and safe K-level ambulation. Follow-up scheduled for diagnostic test socket / definitive delivery.","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796780000000},
-  {"id":"prosthetic-lower-delivery","lcodes":[],"title":"Prosthetic Lower Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right {Delivery Type: definitive lower extremity prosthesis / preparatory lower extremity prosthesis / custom replacement prosthetic socket mounted to existing components} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Delivered Prosthesis \u0026 Components:\n- Socket \u0026 Interface Design: {Socket Design: Custom laminated carbon fiber total surface bearing socket with flexible inner liner / Custom laminated total surface bearing socket / Custom ischial containment socket with flexible inner liner / Custom sub-ischial socket with flexible inner liner / Custom thermoplastic diagnostic or preparatory socket}.\n- Suspension System: {Suspension System: Suction suspension with sealing sleeve and expulsion valve / Elevated vacuum suspension system / Shuttle lock pin suspension with locking gel liner / Lanyard or strap suspension / Silesian belt or TES belt auxiliary suspension}.\n{{AUTO_PROSTH_DELIVERY_COMPONENTS}}\n\n*Static \u0026 Dynamic Fit, Alignment \u0026 Gait Verification:\n- Socket Fit \u0026 Suspension: Socket demonstrated intimate total-contact weight-bearing with appropriate relief over bony prominences and secure suspension without pistoning, rotation, or focal pressure points.\n- Static \u0026 Dynamic Alignment: Bench, static, and dynamic triplanar alignment were optimized for balanced limb length, smooth rollover, and symmetrical stance-to-swing progression. {+ Knee Unit Verification: Prosthetic knee stance stability, swing phase cadence response, and flexion/extension stops were verified and fine-tuned.}\n- Gait Assessment: Patient ambulated comfortably over {Ambulation Distance: 300 feet / 150 feet / 50 feet / clinic hallway with assistive device} demonstrating {Gait Quality: safe, stable, symmetrical ambulation without significant gait deviations / stable household ambulation with assistive device and steady balance / safe community-level ambulation with variable cadence}.\n- Post-Ambulation Skin Inspection: Residual limb inspected immediately following trial ambulation; skin remained intact without blanching, abrasion, or excessive erythema.\n\n*Supplies Issued, Patient Education \u0026 Follow-Up:\n- Supplies \u0026 Accessories Issued: {*Supplies Issued: Prosthetic ply socks (1-ply, 3-ply, 5-ply) / Gel liners / Suspension sleeves / Liner sheaths / Shrinker or donning aid / Manufacturer charger and documentation (MPK)}.\n- Patient Education: He/she {+ Caregiver Present: and caregiver present }received comprehensive verbal and written instructions covering proper donning and doffing sequence, sock-ply volume management, liner and socket hygiene, progressive wearing schedule, daily skin inspection (reporting any redness lasting longer than 15-20 minutes), and warranty/maintenance protocols. {+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n- Follow-Up: Scheduled follow-up {Follow-Up: in 2 weeks for fit and alignment check / in 1 week for initial wear check / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis and delivered components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796800000000},
-  {"id":"custom-1795449959103","lcodes":[],"title":"Prosthetic Supplies Misc","category":"Lower Prosthetics","price":0,"fabricationType":"prefab","text":"Patient was seen at the North/South office for fitting and delivery of Left/Right {Amputation Level: Transtibial (BK) / Transfemoral (AK)} prosthetic replacement supplies and components.\n\n*Delivered Prosthetic Supplies \u0026 Components:\n{{AUTO_PROSTH_SUPPLIES}}\n\n*Clinical Fit, Verification \u0026 Medical Necessity:\n- Replacement Rationale: {Replacement Rationale: Routine replacement of worn prosthetic consumables to maintain intimate socket fit, suspension integrity, and residual limb skin protection / Residual limb volume change requiring updated liners, sleeves, or sock plies / Structural wear or damage to prosthetic foot shell or componentry requiring replacement to maintain safe ambulation}.\n- Fit \u0026 Function Check: {Fit Verification: Delivered items were donned and verified in clinic for proper sizing, intimate total-contact fit, secure suspension, and safe ambulation without focal pressure or pistoning / Delivered supplies were sized to match existing prosthetic system specifications; patient verbalized comfort and demonstrated proper application}.\n- Residual Limb Skin Check: {Skin Check: Residual limb skin inspected and noted intact without erythema, breakdown, or irritation / No acute skin concerns reported by patient}.\n\n*Patient Education \u0026 Follow-Up:\n- Care \u0026 Hygiene Instructions: He/she {+ Caregiver Present: and caregiver present }was educated on proper donning and doffing, daily liner/sleeve washing and drying, sock-ply volume management, routine inspection of components for wear, and daily residual limb skin checks (reporting any redness lasting longer than 15-20 minutes). {+ Proof of Delivery Signed: Proof of Delivery signed by patient and placed in chart.}\n- Follow-Up: Follow-up {Follow-Up: PRN / in 2 weeks if fit or volume issues arise}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthetic supplies and components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1796810000000}
+  {"id":"prosthetic-lower-delivery","lcodes":[],"title":"Prosthetic Lower Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"custom","text":"Patient was seen at the North/South office for fitting and delivery of a Left/Right {Delivery Type: definitive lower extremity prosthesis / preparatory lower extremity prosthesis / custom replacement prosthetic socket mounted to existing components} at the {Amputation Level: Transtibial (BK) / Transfemoral (AK) / Knee Disarticulation (KD)} level.\n\n*Delivered Prosthesis \u0026 Components:\n- Socket \u0026 Interface Design: {Socket Design: Custom laminated carbon fiber total surface bearing socket with flexible inner liner / Custom laminated total surface bearing socket / Custom ischial containment socket with flexible inner liner / Custom sub-ischial socket with flexible inner liner / Custom thermoplastic diagnostic or preparatory socket}.\n- Suspension System: {Suspension System: Suction suspension with sealing sleeve and expulsion valve / Elevated vacuum suspension system / Shuttle lock pin suspension with locking gel liner / Lanyard or strap suspension / Silesian belt or TES belt auxiliary suspension}.\n{{AUTO_PROSTH_DELIVERY_COMPONENTS}}\n\n*Static \u0026 Dynamic Fit, Alignment \u0026 Gait Verification:\n- Socket Fit \u0026 Suspension: Socket demonstrated intimate total-contact weight-bearing with appropriate relief over bony prominences and secure suspension without pistoning, rotation, or focal pressure points.\n- Static \u0026 Dynamic Alignment: Bench, static, and dynamic triplanar alignment were optimized for balanced limb length, smooth rollover, and symmetrical stance-to-swing progression. {+ Knee Unit Verification: Prosthetic knee stance stability, swing phase cadence response, and flexion/extension stops were verified and fine-tuned.}\n- Gait Assessment: Patient ambulated comfortably over {Ambulation Distance: 300 feet / 150 feet / 50 feet / clinic hallway with assistive device} demonstrating {Gait Quality: safe, stable, symmetrical ambulation without significant gait deviations / stable household ambulation with assistive device and steady balance / safe community-level ambulation with variable cadence}.\n- Post-Ambulation Skin Inspection: Residual limb inspected immediately following trial ambulation; skin remained intact without blanching, abrasion, or excessive erythema.\n\n*Supplies Issued, Patient Education \u0026 Follow-Up:\n- Supplies \u0026 Accessories Issued: {*Supplies Issued: Prosthetic ply socks (1-ply, 3-ply, 5-ply) / Gel liners / Suspension sleeves / Liner sheaths / Shrinker or donning aid / Manufacturer charger and documentation (MPK)}.\n- Patient Education: He/she received {+ Caregiver Present: (with caregiver present)} comprehensive verbal and written instructions covering proper donning and doffing sequence, sock-ply volume management, liner and socket hygiene, progressive wearing schedule, daily skin inspection (reporting any redness lasting longer than 15-20 minutes), and warranty/maintenance protocols. {+ Proof of Delivery Signed: Proof of Delivery and warranty documentation signed by patient and placed in chart.}\n- Follow-Up: Scheduled follow-up {Follow-Up: in 2 weeks for fit and alignment check / in 1 week for initial wear check / PRN}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthesis and delivered components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200013000},
+  {"id":"custom-1795449959103","lcodes":[],"title":"Prosthetic Supplies Delivery","category":"Lower Prosthetics","price":0,"fabricationType":"prefab","text":"Patient was seen at the North/South office for \u003c\u003cAUTO_PROSTH_SUP_MODE\u003e\u003e Left/Right {Amputation Level: Transtibial (BK) / Transfemoral (AK)} prosthetic replacement supplies and components.\n\n*Delivered Prosthetic Supplies \u0026 Components:\n{{AUTO_PROSTH_SUPPLIES}}\n\n*Clinical Fit, Verification \u0026 Medical Necessity:\n- Replacement Rationale: {Replacement Rationale: Routine replacement of worn prosthetic consumables to maintain intimate socket fit, suspension integrity, and residual limb skin protection / Residual limb volume change requiring updated liners, sleeves, or sock plies / Structural wear or damage to prosthetic foot shell or componentry requiring replacement to maintain safe ambulation}.\n- Fit \u0026 Function Check: {Fit Verification: Delivered items were donned and verified in clinic for proper sizing, intimate total-contact fit, secure suspension, and safe ambulation without focal pressure or pistoning / Delivered supplies were sized to match existing prosthetic system specifications; patient verbalized comfort and demonstrated proper application}.\n- Residual Limb Skin Check: {Skin Check: Residual limb skin inspected and noted intact without erythema, breakdown, or irritation / No acute skin concerns reported by patient}.\n\n\u003c\u003cAUTO_PROSTH_SUP_MAILED\u003e\u003e\n*Patient Education \u0026 Follow-Up:\n- Care \u0026 Hygiene Instructions: He/she was educated {+ Caregiver Present: (with caregiver present)} on proper donning and doffing, daily liner/sleeve washing and drying, sock-ply volume management, routine inspection of components for wear, and daily residual limb skin checks (reporting any redness lasting longer than 15-20 minutes). {+ Proof of Delivery Signed: Proof of Delivery signed by patient and placed in chart.}\n- Follow-Up: Follow-up {Follow-Up: PRN / in 2 weeks if fit or volume issues arise}.\n\nTreatment Goals \u0026 Functional Outcomes:\nTreatment Goals: Restore total-contact socket fit, secure prosthetic suspension, optimal biomechanical alignment, and residual limb tissue protection.\nFunctional Outcomes: Prosthetic supplies and components achieved intimate fit and reliable suspension without focal pressure or skin compromise; patient demonstrated safe, stable weight-bearing ambulation and functional independence in Activities of Daily Living (ADLs).","excludeAutoPrice":false,"isTemplate":true,"isCustomEdited":true,"userCustomizedText":true,"userCustomizedPrice":true,"lastUpdated":1797200013000},
 ];
 
     const BUILTIN_DESCRIPTIONS = {
@@ -7562,13 +7579,32 @@ const PERMANENT_TEMPLATES = [
                 localStorage.setItem('migrated_mackie_lcode_v1', '1');
             }
             if (localStorage.getItem('migrated_l1971_and_prosth_sup_v2') !== '1') {
-                ['mackie-ankle-delivery', 'tayco-brace-delivery', 'bk-supplies-delivery'].forEach(tid => {
+                ['mackie-ankle-delivery', 'tayco-brace-delivery'].forEach(tid => {
                     const permT = PERMANENT_TEMPLATES.find(p => p.id === tid);
                     if (permT) cn[tid] = { ...permT, isTemplate: true };
                 });
                 localStorage.setItem('customNotes', JSON.stringify(cn));
                 localStorage.setItem('migrated_l1971_and_prosth_sup_v2', '1');
                 localStorage.setItem('migrated_l1971_and_prosth_sup_v1', '1');
+            }
+            if (localStorage.getItem('migrated_smo_and_prosth_sup_v3') !== '1') {
+                try {
+                    let favs = JSON.parse(localStorage.getItem('favoriteNoteIds') || '[]');
+                    if (Array.isArray(favs) && favs.includes('bk-supplies-delivery')) {
+                        if (!favs.includes('custom-1795449959103')) favs.push('custom-1795449959103');
+                        favs = favs.filter(id => id !== 'bk-supplies-delivery');
+                        localStorage.setItem('favoriteNoteIds', JSON.stringify(favs));
+                    }
+                } catch(e){}
+                if (cn['bk-supplies-delivery']) delete cn['bk-supplies-delivery'];
+                ['smo-delivery', 'custom-1795449959103', 'prosthetic-lower-delivery'].forEach(tid => {
+                    const permT = PERMANENT_TEMPLATES.find(p => p.id === tid);
+                    if (permT) cn[tid] = { ...permT, isTemplate: true };
+                });
+                localStorage.setItem('customNotes', JSON.stringify(cn));
+                localStorage.setItem('migrated_smo_and_prosth_sup_v3', '1');
+                localStorage.setItem('migrated_smo_and_prosth_sup_v2', '1');
+                localStorage.setItem('migrated_smo_and_prosth_sup_v1', '1');
             }
         } catch(e){}
 
@@ -7611,6 +7647,7 @@ const PERMANENT_TEMPLATES = [
                     'afo-dafo-delivery',      // Consolidated into afo-delivery
                     'afo-carbon-eval',        // Consolidated into afo-evaluation
                     'afo-carbon-del',         // Consolidated into afo-delivery
+                    'bk-supplies-delivery',   // Consolidated into custom-1795449959103 (Prosthetic Supplies Delivery)
                     'custom-1768422111071',   // Legacy ID of afo-solid-delivery
                     'custom-1769624127547'    // Legacy ID of afo-dafo-delivery
                 ];
@@ -7692,6 +7729,7 @@ const PERMANENT_TEMPLATES = [
         'afo-dafo-delivery',
         'afo-carbon-eval',
         'afo-carbon-del',
+        'bk-supplies-delivery',
         'custom-1768422111071',
         'custom-1769624127547'
     ];
@@ -8570,7 +8608,7 @@ const PERMANENT_TEMPLATES = [
         }
 
         // Retire superseded BK prosthesis delivery templates, ultrasling, and legacy AFO splits
-        ['bk-suction-prosthesis-w-all-pro-foot-delivery', 'bk-socket-lock-delivery', 'custom-1775743637752', 'ultrasling', 'afo-az-eval', 'afo-solid-delivery', 'afo-arizona-del', 'afo-articulated-del', 'afo-dafo-delivery', 'afo-carbon-eval', 'afo-carbon-del', 'custom-1768422111071', 'custom-1769624127547'].forEach(retiredId => {
+        ['bk-suction-prosthesis-w-all-pro-foot-delivery', 'bk-socket-lock-delivery', 'custom-1775743637752', 'ultrasling', 'afo-az-eval', 'afo-solid-delivery', 'afo-arizona-del', 'afo-articulated-del', 'afo-dafo-delivery', 'afo-carbon-eval', 'afo-carbon-del', 'bk-supplies-delivery', 'custom-1768422111071', 'custom-1769624127547'].forEach(retiredId => {
             if (customNotes[retiredId]) {
                 delete customNotes[retiredId];
             }
@@ -9963,17 +10001,82 @@ const PERMANENT_TEMPLATES = [
         };
     }
 
+    function computeSmoDeliveryBilling(noteId, note) {
+        const rawText = (note && note.text && note.text.trim()) ? note.text : getCurrentCustRawText();
+        const pickers = detectCustomPickers(rawText);
+        const softPicker = pickers.find(x => /^soft\s*interface$/i.test(x.label));
+        let softVal = 'Included (L2820)';
+        if (softPicker) {
+            const v = (currentCustOptions.customPickers && currentCustOptions.customPickers[softPicker.fullTag] !== undefined)
+                ? currentCustOptions.customPickers[softPicker.fullTag]
+                : softPicker.options[0];
+            softVal = Array.isArray(v) ? (v[0] || '') : String(v || '');
+        }
+        const sideVal = (currentCustOptions.side || 'right').toLowerCase();
+        const mult = sideVal === 'bilateral' ? 2 : 1;
+
+        const optPhrases = detectOptionalPhrases(rawText);
+        const hasActiveOpt = (re) => optPhrases.some(p => re.test(p.label) && currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
+
+        let cmsPriceMap = {};
+        try { cmsPriceMap = JSON.parse(localStorage.getItem('cmsPriceMap') || '{}'); } catch(e){}
+        const fallbacks = { L1907: 699.09, L2270: 67.76, L2275: 171.17, L2280: 520.33, L2820: 133.05 };
+        const getUnitPrice = (code) => {
+            if (cmsPriceMap[code] !== undefined && !isNaN(cmsPriceMap[code])) return Number(cmsPriceMap[code]);
+            if (typeof BUILTIN_CMS_PRICE_MAP !== 'undefined' && BUILTIN_CMS_PRICE_MAP[code] !== undefined) return Number(BUILTIN_CMS_PRICE_MAP[code]);
+            return fallbacks[code] || 0;
+        };
+
+        const codeCounts = [{ code: 'L1907', qty: mult }];
+        if (!isNegativeNoneOption(softVal)) codeCounts.push({ code: 'L2820', qty: mult });
+        if (hasActiveOpt(/Varus\/Valgus Plastic Mod/i)) codeCounts.push({ code: 'L2275', qty: mult });
+        if (hasActiveOpt(/Varus\/Valgus T-Strap/i)) codeCounts.push({ code: 'L2270', qty: mult });
+        if (hasActiveOpt(/Molded Inner Boot/i)) codeCounts.push({ code: 'L2280', qty: mult });
+
+        const lcodes = [];
+        const lineBreakdown = codeCounts.map(({ code, qty }) => {
+            for (let i = 0; i < qty; i++) lcodes.push(code);
+            const unitPrice = getUnitPrice(code);
+            const lineTotal = Math.round(unitPrice * qty * 100) / 100;
+            return { code, qty, unitPrice, lineTotal };
+        });
+
+        const baseCodePrice = Math.round(lineBreakdown.reduce((s, r) => s + r.lineTotal, 0) * 100) / 100;
+        const { addonTotal, addonLabels } = computeOptionalPhraseAddons(noteId, note);
+        const primaryPrice = Math.round((baseCodePrice + addonTotal) * 100) / 100;
+        const { appendedTotal, appendedLabels, appendedItems } = computeAppendedDevicesBilling(noteId);
+        const totalPrice = Math.round((primaryPrice + appendedTotal) * 100) / 100;
+
+        const codeSummary = lineBreakdown.map(r => `${r.code}×${r.qty}`).join(' + ');
+        const extraSummary = [...addonLabels, ...appendedLabels];
+        const summary = extraSummary.length ? `${codeSummary} • ${extraSummary.join(', ')}` : codeSummary;
+
+        return {
+            lcodes,
+            lineBreakdown,
+            codeSummary,
+            price: totalPrice,
+            primaryPrice,
+            appendedItems,
+            isEval: false,
+            summary,
+            sideMult: mult
+        };
+    }
+
     function renderAfoBillingBar() {
         const bar = document.getElementById('cust-afo-billing-bar');
         if (!bar) return;
-        if (currentCustNoteId !== 'afo-delivery') {
+        if (currentCustNoteId !== 'afo-delivery' && currentCustNoteId !== 'smo-delivery') {
             bar.style.display = 'none';
             bar.innerHTML = '';
             return;
         }
         const customNotes = initializeTemplateNotes();
-        const note = customNotes['afo-delivery'] || {};
-        const billing = computeAfoDeliveryBilling('afo-delivery', note);
+        const note = customNotes[currentCustNoteId] || {};
+        const billing = currentCustNoteId === 'smo-delivery'
+            ? computeSmoDeliveryBilling('smo-delivery', note)
+            : computeAfoDeliveryBilling('afo-delivery', note);
         const sideLabel = currentCustOptions.side === 'bilateral'
             ? 'Bilateral (×2)'
             : (currentCustOptions.side === 'left' ? 'Left (×1)' : 'Right (×1)');
@@ -10159,8 +10262,8 @@ const PERMANENT_TEMPLATES = [
         if (noteId === 'afo-delivery') {
             return computeAfoDeliveryBilling(noteId, note);
         }
-        if (noteId === 'bk-supplies-delivery') {
-            return computeProsthSupplyDeliveryBilling(noteId, note);
+        if (noteId === 'smo-delivery') {
+            return computeSmoDeliveryBilling(noteId, note);
         }
         if (noteId !== 'diabetic-shoe-delivery' && noteId !== 'toe-filler-delivery') {
             const { addonTotal, addonLabels } = computeOptionalPhraseAddons(noteId, note);
@@ -10465,9 +10568,9 @@ const PERMANENT_TEMPLATES = [
         const hideSensoryAreas = isProtectiveSensationIntactActive(rawText);
         const hideCallusGrid = isSkinWithoutCallusActive(rawText);
 
-        customPickersContainer.innerHTML = controls.map((ctrl) => {
+        const renderedItems = controls.map((ctrl) => {
             if (ctrl.kind === 'section') {
-                return `<div class="cust-section-header">${ctrl.data.label}</div>`;
+                return { kind: 'section', html: `<div class="cust-section-header">${ctrl.data.label}</div>` };
             }
 
             if (ctrl.kind === 'optphrase') {
@@ -10694,7 +10797,24 @@ const PERMANENT_TEMPLATES = [
                     `;
                 }
             }
-        }).join('');
+        });
+
+        const finalHtmlParts = [];
+        for (let i = 0; i < renderedItems.length; i++) {
+            const item = renderedItems[i];
+            if (item && typeof item === 'object' && item.kind === 'section') {
+                let hasVisibleChild = false;
+                for (let j = i + 1; j < renderedItems.length; j++) {
+                    const next = renderedItems[j];
+                    if (next && typeof next === 'object' && next.kind === 'section') break;
+                    if (next && String(next).trim()) { hasVisibleChild = true; break; }
+                }
+                if (hasVisibleChild) finalHtmlParts.push(item.html);
+            } else if (item && String(item).trim()) {
+                finalHtmlParts.push(item);
+            }
+        }
+        customPickersContainer.innerHTML = finalHtmlParts.join('');
 
         if (leftCol) leftCol.scrollTop = prevScroll;
     }
@@ -11969,6 +12089,11 @@ const PERMANENT_TEMPLATES = [
                 }
             }
 
+            if (currentCustNoteId === 'smo-delivery' && /^soft\s*interface$/i.test(p.label)) {
+                result = result.replace(new RegExp(escapedTag, 'g'), '');
+                return;
+            }
+
             if (currentCustNoteId === 'afo-evaluation' && /^custom\s*justification$/i.test(p.label)) {
                 const afoEvalCtx = getAfoEvalContext(rawText);
                 if (afoEvalCtx.isCarbon) {
@@ -12165,12 +12290,22 @@ const PERMANENT_TEMPLATES = [
         }
 
         if (result.includes('<<AUTO_PROSTH_SUP_MODE>>')) {
-            const mailedActive = detectOptionalPhrases(rawText).some(p => /Mailed to Patient/i.test(p.label) && currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
+            const supStateObj = (typeof window.getProsthSuppliesState === 'function') ? window.getProsthSuppliesState() : null;
+            const isBuilderMailed = (currentCustNoteId === 'custom-1795449959103' && !!(supStateObj && supStateObj.mailed));
+            const mailedActive = isBuilderMailed || detectOptionalPhrases(rawText).some(p => /Mailed to Patient/i.test(p.label) && currentCustOptions.optionalPhrases && currentCustOptions.optionalPhrases[p.fullTag]);
             const modeVerb = mailedActive ? 'shipment/mailing of' : 'fitting and delivery of';
-            const modeLoc = mailedActive ? 'chart/order' : `${isNorth ? 'North' : 'South'} office`;
             result = result.replace(/<<AUTO_PROSTH_SUP_MODE>>/g, modeVerb);
             if (mailedActive) {
                 result = result.replace(/seen at the (?:<mark class="cust-highlight">)?(?:North|South)(?:<\/mark>)? office for/i, 'documented for');
+            }
+            if (result.includes('<<AUTO_PROSTH_SUP_MAILED>>')) {
+                if (isBuilderMailed) {
+                    const trk = String(supStateObj.tracking || '').trim();
+                    const trkPart = trk ? ` (Carrier / Tracking: ${trk})` : '';
+                    result = result.replace(/<<AUTO_PROSTH_SUP_MAILED>>/g, wrapHighlight(`Items were packaged and mailed directly to the patient's residence${trkPart}; patient was instructed to contact the clinic upon receipt with any sizing, fit, or skin-irritation concerns.`));
+                } else {
+                    result = result.replace(/\n?<<AUTO_PROSTH_SUP_MAILED>>/g, '');
+                }
             }
         }
 
@@ -12260,7 +12395,10 @@ const PERMANENT_TEMPLATES = [
         }
 
         if (result.includes('<<AUTO_AFO_CODES>>')) {
-            result = result.replace(/<<AUTO_AFO_CODES>>/g, (afoDelivBilling && afoDelivBilling.codeSummary) ? afoDelivBilling.codeSummary : '');
+            const codeSum = (afoDelivBilling && afoDelivBilling.codeSummary)
+                ? afoDelivBilling.codeSummary
+                : (currentCustNoteId === 'smo-delivery' ? computeSmoDeliveryBilling('smo-delivery', currNoteObj).codeSummary : '');
+            result = result.replace(/<<AUTO_AFO_CODES>>/g, codeSum);
         }
 
         // Populate dynamic AFO Delivery specifications & medical necessity blocks
@@ -14880,6 +15018,14 @@ const PERMANENT_TEMPLATES = [
                     }
                 });
             }
+            if (notes['smo-delivery']) {
+                ['L1907','L2270','L2275','L2280','L2820'].forEach(c => {
+                    if (!map[c]) map[c] = [];
+                    if (!map[c].some(t => t.id === 'smo-delivery')) {
+                        map[c].push({ id: 'smo-delivery', title: notes['smo-delivery'].title || 'SMO Delivery' });
+                    }
+                });
+            }
         } catch(e){}
         return map;
     }
@@ -15567,12 +15713,14 @@ const PERMANENT_TEMPLATES = [
     function createDefaultProsthSuppliesState() {
         return {
             level: 'transtibial',
+            mailed: false,
+            tracking: '',
             liners: { qty: 0, type: 'L5673', note: '' },
             sleeves: { qty: 0, note: '' },
-            sheaths: { qty: 0, note: '' },
-            singlePly: { qty: 0, note: '' },
-            multiPly: { qty: 0, note: '' },
-            shrinkers: { qty: 0, note: '' },
+            sheaths: { qty: 0, width: '', length: '', note: '' },
+            singlePly: { qty: 0, width: '', length: '', ply: '1-ply', note: '' },
+            multiPly: { qty: 0, width: '', length: '', ply: '3-ply', note: '' },
+            shrinkers: { qty: 0, size: '', length: '', note: '' },
             footShell: { qty: 0, note: '' },
             spectraSock: { qty: 0, note: '', unitPrice: 0 },
             miscItems: []
@@ -15656,6 +15804,39 @@ const PERMANENT_TEMPLATES = [
         ];
     }
 
+    const PROSTH_SUPPLY_INLINE_SPECS = {
+        sheaths: {
+            width: ['Narrow', 'Reg', 'Wide'],
+            length: ['XS', 'Short', 'Med', 'Long']
+        },
+        singlePly: {
+            width: ['Narrow', 'Reg', 'Wide'],
+            length: ['XS', 'Short', 'Med', 'Long'],
+            ply: ['1-ply', '2-ply']
+        },
+        multiPly: {
+            width: ['Narrow', 'Reg', 'Wide'],
+            length: ['XS', 'Short', 'Med', 'Long'],
+            ply: ['2-ply', '3-ply', '4-ply', '5-ply', '6-ply']
+        },
+        shrinkers: {
+            size: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+            length: ['Short', 'Med', 'Long']
+        }
+    };
+
+    function formatProsthSupplySpecNote(def, st) {
+        const parts = [];
+        if (st.width) parts.push(st.width);
+        if (st.size) parts.push(st.size);
+        if (st.length) parts.push(st.length);
+        if (st.ply) parts.push(st.ply);
+        const noteTrim = String(st.note || '').trim();
+        if (parts.length && noteTrim) return `${parts.join(', ')}; ${noteTrim}`;
+        if (parts.length) return parts.join(', ');
+        return noteTrim;
+    }
+
     function computeProsthSuppliesSummary() {
         const defs = getProsthSupplyCatalogDefs(prosthSuppliesState.level);
         const items = [];
@@ -15677,7 +15858,7 @@ const PERMANENT_TEMPLATES = [
                 label: def.itemLabel,
                 code: def.code,
                 qty,
-                note: String(st.note || '').trim(),
+                note: formatProsthSupplySpecNote(def, st),
                 unitPrice,
                 lineTotal
             });
@@ -15699,7 +15880,7 @@ const PERMANENT_TEMPLATES = [
                 label: desc,
                 code: cleanCode,
                 qty,
-                note: '',
+                note: String(m.note || '').trim(),
                 unitPrice,
                 lineTotal
             });
@@ -15774,6 +15955,18 @@ const PERMANENT_TEMPLATES = [
                 ? (def.code ? `${def.code} • $${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}` : `$${unit.toFixed(2)} ea = $${(unit * qty).toFixed(2)}`)
                 : (def.code ? `${def.code} • $${unit.toFixed(2)}/ea` : 'No code • set $ if billed');
 
+            const specCfg = PROSTH_SUPPLY_INLINE_SPECS[def.key];
+            const inlineSpecsHtml = (qty > 0 && specCfg)
+                ? `<div style="display:flex; flex-direction:column; gap:3px; margin-top:4px; padding:5px 7px; border-radius:6px; background:rgba(0,123,255,0.05); border:1px solid rgba(0,123,255,0.16);">
+                    ${Object.entries(specCfg).map(([field, opts]) => `
+                        <div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">
+                            <span style="font-size:10px; font-weight:bold; color:var(--muted); text-transform:uppercase; min-width:42px;">${field}:</span>
+                            ${opts.map(opt => `<button type="button" class="prosth-sup-pill ${st[field] === opt ? 'active' : ''}" style="font-size:10.5px; padding:2px 6px;" onclick="setProsthSupplySpec('${def.key}', '${field}', '${opt}')">${opt}</button>`).join('')}
+                        </div>
+                    `).join('')}
+                   </div>`
+                : '';
+
             return `
                 <div class="prosth-sup-row ${qty > 0 ? 'is-active' : ''}" data-sup-row="${def.key}">
                     <div class="prosth-sup-row-top">
@@ -15785,18 +15978,30 @@ const PERMANENT_TEMPLATES = [
                         ${linerSelect}
                         ${priceInput}
                     </div>
+                    ${inlineSpecsHtml}
                     <input type="text" class="prosth-sup-input" value="${escapeSyncHtml(st.note || '')}" placeholder="${escapeSyncHtml(def.placeholder)}" style="width:100%;" oninput="setProsthSupplyNote('${def.key}', this.value)">
                 </div>
             `;
         }).join('');
 
+        const getMiscNotePlaceholder = (code) => {
+            const c = String(code || '').toUpperCase().trim();
+            if (c === 'L7700') return 'Seal ring brand, size & part # (e.g. Ossur Seal-In X5 size 38)...';
+            if (c === 'L5671') return 'Lock / pin brand, model & part # (e.g. Coyote locking pin kit)...';
+            if (c === 'L8417') return 'Gel sock brand, thickness, width & length...';
+            if (c === 'L7520') return 'Repair details & parts replaced...';
+            return 'Brand / model / size / part # / details...';
+        };
         const miscRows = (prosthSuppliesState.miscItems || []).map(m => `
-            <div class="prosth-sup-misc-row">
-                <input type="text" class="prosth-sup-input" placeholder="Component / Brand / Part #" value="${escapeSyncHtml(m.desc || '')}" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'desc', this.value)">
-                <input type="text" class="prosth-sup-input" placeholder="L-code" value="${escapeSyncHtml(m.code || '')}" style="font-family:Consolas,monospace; text-transform:uppercase;" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'code', this.value)">
-                <input type="number" class="prosth-sup-input" min="1" value="${m.qty || 1}" title="Qty" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'qty', this.value)">
-                <input type="number" class="prosth-sup-input" min="0" step="0.01" placeholder="$" data-misc-price-id="${escapeSyncHtml(m.id)}" value="${m.unitPrice || ''}" title="Unit $" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'unitPrice', this.value)">
-                <button type="button" class="action-btn" style="background:#dc3545; padding:2px 6px; font-size:11px;" onclick="removeProsthMiscSupply('${escapeSyncHtml(m.id)}')" title="Remove">&times;</button>
+            <div style="display:flex; flex-direction:column; gap:3px; padding:4px 0; border-bottom:1px dashed rgba(0,0,0,0.08);">
+                <div class="prosth-sup-misc-row">
+                    <input type="text" class="prosth-sup-input" placeholder="Component name" value="${escapeSyncHtml(m.desc || '')}" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'desc', this.value)">
+                    <input type="text" class="prosth-sup-input" placeholder="L-code" value="${escapeSyncHtml(m.code || '')}" style="font-family:Consolas,monospace; text-transform:uppercase;" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'code', this.value)">
+                    <input type="number" class="prosth-sup-input" min="1" value="${m.qty || 1}" title="Qty" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'qty', this.value)">
+                    <input type="number" class="prosth-sup-input" min="0" step="0.01" placeholder="$" data-misc-price-id="${escapeSyncHtml(m.id)}" value="${m.unitPrice || ''}" title="Unit $" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'unitPrice', this.value)">
+                    <button type="button" class="action-btn" style="background:#dc3545; padding:2px 6px; font-size:11px;" onclick="removeProsthMiscSupply('${escapeSyncHtml(m.id)}')" title="Remove">&times;</button>
+                </div>
+                <input type="text" class="prosth-sup-input" style="width:100%;" placeholder="${escapeSyncHtml(getMiscNotePlaceholder(m.code))}" value="${escapeSyncHtml(m.note || '')}" oninput="updateProsthMiscSupply('${escapeSyncHtml(m.id)}', 'note', this.value)">
             </div>
         `).join('');
 
@@ -15807,6 +16012,12 @@ const PERMANENT_TEMPLATES = [
                     <button type="button" class="prosth-level-btn ${prosthSuppliesState.level === 'transtibial' ? 'active' : ''}" style="padding:3px 9px; font-size:11px;" onclick="setProsthSuppliesLevel('transtibial')">Below Knee (BK)</button>
                     <button type="button" class="prosth-level-btn ${prosthSuppliesState.level === 'transfemoral' ? 'active' : ''}" style="padding:3px 9px; font-size:11px;" onclick="setProsthSuppliesLevel('transfemoral')">Above Knee (AK)</button>
                 </div>
+            </div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; padding:5px 8px; border-radius:6px; background:rgba(0,0,0,0.025); border:1px solid rgba(0,0,0,0.08);">
+                <span style="font-size:10.5px; font-weight:bold; color:var(--muted); text-transform:uppercase;">Delivery:</span>
+                <button type="button" class="prosth-sup-pill ${!prosthSuppliesState.mailed ? 'active' : ''}" onclick="setProsthSuppliesMailed(false)">In-Office</button>
+                <button type="button" class="prosth-sup-pill ${prosthSuppliesState.mailed ? 'active' : ''}" onclick="setProsthSuppliesMailed(true)">&#128230; Mailed to Patient</button>
+                ${prosthSuppliesState.mailed ? `<input type="text" id="prosth-sup-tracking-input" class="prosth-sup-input" style="flex:1; min-width:150px;" placeholder="Carrier / Tracking # (optional)..." value="${escapeSyncHtml(prosthSuppliesState.tracking || '')}" oninput="setProsthSuppliesTracking(this.value)">` : ''}
             </div>
             <div style="display:flex; gap:4px; flex-wrap:wrap;">
                 <button type="button" class="prosth-sup-pill" onclick="applyProsthSupplyQuickBundle('locking2')">+ 2x Locking Liners</button>
@@ -15833,6 +16044,30 @@ const PERMANENT_TEMPLATES = [
         `;
         refreshProsthSuppliesOutputs();
     }
+
+    window.getProsthSuppliesState = function() {
+        return prosthSuppliesState;
+    };
+
+    window.setProsthSuppliesMailed = function(isMailed) {
+        prosthSuppliesState.mailed = !!isMailed;
+        if (currentCustNoteId === 'custom-1795449959103') {
+            const rawText = getCurrentCustRawText();
+            const pickers = detectCustomPickers(rawText);
+            const fitPicker = pickers.find(x => /^fit\s*verification$/i.test(x.label));
+            if (fitPicker && fitPicker.options.length >= 2) {
+                currentCustOptions.customPickers = currentCustOptions.customPickers || {};
+                currentCustOptions.customPickers[fitPicker.fullTag] = prosthSuppliesState.mailed ? fitPicker.options[1] : fitPicker.options[0];
+                renderCustomPickersContainer(rawText);
+            }
+        }
+        renderProsthSuppliesPanel();
+    };
+
+    window.setProsthSuppliesTracking = function(val) {
+        prosthSuppliesState.tracking = String(val || '');
+        if (typeof updateCustNotePreview === 'function') updateCustNotePreview();
+    };
 
     window.setProsthSuppliesLevel = function(lvl, fromExam = false) {
         const normLvl = (lvl === 'transfemoral') ? 'transfemoral' : 'transtibial';
@@ -15861,6 +16096,12 @@ const PERMANENT_TEMPLATES = [
 
     window.setProsthSupplyLinerType = function(code) {
         prosthSuppliesState.liners.type = code || 'L5673';
+        renderProsthSuppliesPanel();
+    };
+
+    window.setProsthSupplySpec = function(key, field, val) {
+        if (!prosthSuppliesState[key]) return;
+        prosthSuppliesState[key][field] = (prosthSuppliesState[key][field] === val) ? '' : val;
         renderProsthSuppliesPanel();
     };
 
@@ -15907,7 +16148,8 @@ const PERMANENT_TEMPLATES = [
             desc: String(presetDesc || ''),
             code: cleanCode,
             qty: 1,
-            unitPrice: price
+            unitPrice: price,
+            note: ''
         });
         renderProsthSuppliesPanel();
     };
@@ -16312,7 +16554,7 @@ const PERMANENT_TEMPLATES = [
         const title = String((note && note.title) || '');
         const cat = String((note && note.category) || '');
         if (/\beval/i.test(noteId) || /\bevaluat/i.test(title)) return false;
-        if ([PROSTH_DELIVERY_ID, 'bk-supplies-delivery'].includes(noteId)) return true;
+        if ([PROSTH_DELIVERY_ID].includes(noteId)) return true;
         if (/^Lower Prosthetics$/i.test(cat)) return true;
         return /\b(?:prosth|bk\s+supplies|ak\s+supplies)\b/i.test(title);
     }
